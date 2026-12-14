@@ -2073,7 +2073,7 @@ button.award-scan-btn{
    v24.1 · Decisions from 14.12.2026 review with Lia
    ============================================================================ */
 
-/* 1. Remove scroll-pin sticks everywhere; crisp highlighter on light & rising underline on dark */
+/* 1. Remove scroll-pin sticks everywhere; crisp rising highlighter from thin underline on hover */
 .rk-pin{display:none!important}
 .foot a:not(.pill):not(.brand),
 .hero a.caption,
@@ -2086,28 +2086,40 @@ button.award-scan-btn{
 .hero a.caption,
 .hero a.line .page-marker-text,
 .hero a.marker-link .page-marker-text{
-  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-image:linear-gradient(rgba(209,227,75,.85),rgba(209,227,75,.85))!important;
   background-repeat:no-repeat!important;
   background-position:0 100%!important;
   background-size:100% 1.5px!important;
-  padding-bottom:2px;
-  transition:background-size 220ms var(--ease-out),color 180ms ease!important;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  padding:0 1px 1px;
+  transition:background-size 260ms var(--ease-out),background-image 220ms ease,color 180ms ease!important;
 }
 .foot .footer-address a:is(:hover,:focus-visible) .page-marker-text,
 .foot .footbase a:is(:hover,:focus-visible) .page-marker-text,
 .hero a.caption:is(:hover,:focus-visible),
 .hero a.line:is(:hover,:focus-visible) .page-marker-text,
 .hero a.marker-link:is(:hover,:focus-visible) .page-marker-text{
-  background-size:100% 4px!important;
+  background-image:linear-gradient(rgba(209,227,75,.34),rgba(209,227,75,.34))!important;
+  background-size:100% .46em!important;
   color:#fff!important;
 }
 
-/* 2. Calm project card click/hover (3rd approved variant: no bounce, no strike-through, subtle bottom highlighter) */
+/* 2. Calm project/article card hover: rising bottom highlighter from 0 up to .44em (not sliding sideways) */
+.card-hl{
+  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-repeat:no-repeat!important;
+  background-position:0 100%!important;
+  background-size:100% 0px!important;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  transition:background-size 260ms var(--ease-out)!important;
+}
 .pc:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl,
 .focus-hcard:is(:hover,:focus-within) .card-hl,
 .ed-spread-link:is(:hover,:focus-within) .card-hl,
 .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl{
-  background-size:100% .38em!important;
+  background-size:100% .44em!important;
 }
 .pc:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .arr-inline,
 .focus-hcard:is(:hover,:focus-within) .arr-inline,
@@ -2115,6 +2127,30 @@ button.award-scan-btn{
 .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .arr-inline{
   opacity:1!important;
   transform:translate(3px,-3px)!important;
+}
+
+/* Light inline links (paragraphs, contact modal, about, cooperation): thin 2px underline rises up into .44em highlighter */
+.edition main p a[href]:not(.pill):not(.line):not(.pc-tag),
+.rk-cm .cd a:not(.pill):not(.sn),
+.about-copy a[href],
+.partner-card p a[href],
+.coop-team-link a[href]{
+  text-decoration:none!important;
+  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-repeat:no-repeat!important;
+  background-position:0 100%!important;
+  background-size:100% 2px!important;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  padding-bottom:1px;
+  transition:background-size 260ms var(--ease-out)!important;
+}
+.edition main p a[href]:not(.pill):not(.line):not(.pc-tag):is(:hover,:focus-visible),
+.rk-cm .cd a:not(.pill):not(.sn):is(:hover,:focus-visible),
+.about-copy a[href]:is(:hover,:focus-visible),
+.partner-card p a[href]:is(:hover,:focus-visible),
+.coop-team-link a[href]:is(:hover,:focus-visible){
+  background-size:100% .44em!important;
 }
 
 /* 3. Cooperation: 5-node diagram + 6+6 partner twist switcher + collapsible services + slower colored marquee */

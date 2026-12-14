@@ -500,7 +500,7 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       `<button type="button" class="rk-award-close" aria-label="${en ? 'Close' : 'Закрыть'}" data-no-marker>×</button></div>` +
       `<div class="rk-award-body"><img src="${img}" alt="${title}"></div>` +
       `<div class="rk-award-foot"><span>${en ? 'REIKA Bureau Award' : 'Награда проектного бюро РЕЙКА'}</span>` +
-      (extUrl ? `<a class="rk-award-pdf" href="${extUrl}" target="_blank" rel="noopener noreferrer" data-no-marker>${extLabel || (en ? 'Award page ↗' : 'О премии ↗')}</a>` : '') +
+      (extUrl ? `<a class="rk-award-pdf" href="${extUrl}" target="_blank" rel="noopener noreferrer" data-no-marker>${extLabel ? extLabel + ' ↗' : (en ? 'Award page ↗' : 'О премии ↗')}</a>` : '') +
       `</div></div>`;
     const close = () => { modal.remove(); document.removeEventListener('keydown', onKey); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
