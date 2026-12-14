@@ -2310,3 +2310,44 @@ a.marquee-logo:is(:hover,:focus-visible) img{
   font:450 14.5px/1.45 var(--inter);color:var(--ri);
   min-height:3.2em;display:flex;align-items:center;
 }
+
+
+/* v24.3 · Strict 5-step global typography scale (zero random per-block font sizes) */
+:root{
+  --t-h1: clamp(38px, 4.4vw, 64px);
+  --t-h2: clamp(28px, 2.8vw, 42px);
+  --t-h3: clamp(19px, 1.45vw, 22px);
+  --t-body: 17px;
+  --t-cap: 13.5px;
+}
+.pagehead h1, .coop-hero h1{
+  font-size: var(--t-h1)!important;
+  line-height: 1.04!important;
+  letter-spacing: -.028em!important;
+}
+.sectiontop h2, .coop-hub-grid h2, .partner-top h2, .about-join h2{
+  font-size: var(--t-h2)!important;
+  line-height: 1.12!important;
+  letter-spacing: -.022em!important;
+}
+.partner-card h3, .journey-step h3, .service-col h3, .person-card h3, .pc h3, .focus-hcard h3{
+  font-size: var(--t-h3)!important;
+  line-height: 1.22!important;
+}
+.coop-hero p,
+.coop-hub-grid p,
+.about-copy p:not(.about-lead),
+.about-team-lead p,
+.about-join p,
+.pagehead > p{
+  font-size: var(--t-body)!important;
+  line-height: 1.58!important;
+}
+.coop-hero figcaption,
+.about-routine figcaption,
+.team-intro p,
+.med-caption,
+.sl-note{
+  font-size: var(--t-cap)!important;
+  line-height: 1.48!important;
+}
