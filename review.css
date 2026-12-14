@@ -2245,3 +2245,47 @@ a.marquee-logo:is(:hover,:focus-visible) img{
 @media(max-width:680px){
   .editorial-bento .editorial-entry{grid-column:span 12!important}
 }
+
+
+/* v24.2 · Interactive 5-stakeholder mediator SVG infographic (/cooperation/#project) */
+.coop-mediator{
+  display:flex;flex-direction:column;gap:14px;width:100%;
+}
+.med-svg{
+  width:100%;height:auto;display:block;overflow:visible;
+  font-family:var(--inter);
+}
+.med-line{
+  fill:none;stroke:rgba(64,49,61,.22);stroke-width:1.5;
+  transition:stroke 220ms ease,stroke-width 220ms ease,opacity 220ms ease;
+}
+.coop-mediator.has-focus .med-line{opacity:.28}
+.med-line.is-active{stroke:var(--li)!important;stroke-width:3!important;opacity:1!important}
+.med-out-line{stroke:var(--li);stroke-width:2.5}
+.med-out-dot{fill:var(--li)}
+.med-node{cursor:pointer;outline:none}
+.med-node rect{
+  fill:#fff;stroke:rgba(64,49,61,.2);stroke-width:1.2;
+  transition:fill 200ms ease,stroke 200ms ease;
+}
+.med-ndot{fill:rgba(64,49,61,.28);transition:fill 200ms ease,r 200ms ease}
+.med-ntitle{font-size:13.5px;font-weight:600;fill:var(--ri)}
+.med-nsub{font-size:11px;font-weight:400;fill:var(--stone)}
+.coop-mediator.has-focus .med-node:not(.is-active){opacity:.48}
+.med-node.is-active rect,.med-node:hover rect,.med-node:focus-visible rect{
+  fill:var(--lav);stroke:var(--li);stroke-width:1.8;
+}
+.med-node.is-active .med-ndot,.med-node:hover .med-ndot{fill:var(--li)}
+.med-ring-outer{
+  fill:#fff;stroke:var(--pl);stroke-width:1.6;stroke-dasharray:3 3;
+}
+.med-ring-dot{fill:var(--li)}
+.med-ring-txt{font-size:11.5px;font-weight:700;letter-spacing:.08em;fill:var(--pl)}
+.med-res-title{font-size:15px;font-weight:600;fill:var(--ri)}
+.med-res-sub{font-size:12px;font-weight:400;fill:var(--stone)}
+.med-caption{
+  margin:0;padding:12px 16px;
+  background:var(--lav);border-left:3px solid var(--li);
+  font:450 14.5px/1.45 var(--inter);color:var(--ri);
+  min-height:3.2em;display:flex;align-items:center;
+}

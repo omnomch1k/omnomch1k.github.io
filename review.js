@@ -555,4 +555,26 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     if (location.hash === '#career') setAlt(true);
     window.addEventListener('hashchange', () => { if (location.hash === '#career') setAlt(true); });
   });
+
+  // v24.2 · Interactive 5-stakeholder mediator infographic on /cooperation/#project
+  document.querySelectorAll('[data-mediator]').forEach(wrap => {
+    const nodes = [...wrap.querySelectorAll('.med-node[data-med]')];
+    const lines = [...wrap.querySelectorAll('.med-line[data-med]')];
+    const cap = wrap.querySelector('[data-med-caption]');
+    if (!nodes.length || !cap) return;
+    const def = cap.dataset.default || cap.textContent;
+    const setActive = (id) => {
+      wrap.classList.toggle('has-focus', Boolean(id));
+      nodes.forEach(n => n.classList.toggle('is-active', n.dataset.med === id));
+      lines.forEach(l => l.classList.toggle('is-active', l.dataset.med === id));
+      const hit = nodes.find(n => n.dataset.med === id);
+      cap.textContent = hit ? (hit.dataset.tip || def) : def;
+    };
+    nodes.forEach(n => {
+      n.addEventListener('pointerenter', () => setActive(n.dataset.med));
+      n.addEventListener('focus', () => setActive(n.dataset.med));
+      n.addEventListener('click', () => setActive(n.classList.contains('is-active') ? '' : n.dataset.med));
+    });
+    wrap.addEventListener('pointerleave', () => setActive(''));
+  });
 })();
