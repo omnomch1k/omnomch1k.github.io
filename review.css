@@ -1520,18 +1520,49 @@ header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-h
 
 /* v23.6 · Rebuilt About philosophy block (per Lia Frame 2: inline links + routine working photos) & clean white Contact popup */
 .about-essence{
- display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
  gap:clamp(28px,4.5vw,72px);align-items:start;
- padding-bottom:clamp(44px,6vw,88px);
+ padding-bottom:clamp(40px,5.5vw,76px);
 }
-.about-copy{display:flex;flex-direction:column;gap:18px;max-width:56ch}
-.about-copy .about-lead{font:480 clamp(19px,1.75vw,25px)/1.36 var(--inter);color:var(--ri);letter-spacing:-.016em}
-.about-copy p{font:400 clamp(16px,1.2vw,18px)/1.6 var(--inter);color:var(--stone)}
+.about-copy{display:flex;flex-direction:column;gap:16px;max-width:58ch}
+.about-copy .about-lead{font:480 clamp(20px,1.85vw,26px)/1.34 var(--inter);color:var(--ri);letter-spacing:-.018em;margin-bottom:4px}
+.about-copy p{font:400 clamp(15.5px,1.15vw,17.5px)/1.62 var(--inter);color:var(--stone)}
 .about-copy a{color:var(--ri);font-weight:500}
-.about-routine{display:grid;grid-template-columns:1fr;gap:20px}
+.about-routine{display:grid;grid-template-columns:1fr;gap:22px;position:sticky;top:92px}
 .about-routine figure img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .about-routine figcaption{margin-top:7px;font-size:13px;color:var(--stone)}
-@media(max-width:900px){.about-essence{grid-template-columns:1fr}}
+.about-pillars{padding:0 0 clamp(52px,7vw,96px);display:flex;flex-direction:column}
+.about-pillar{
+ display:grid;grid-template-columns:minmax(180px,.34fr) minmax(0,.66fr);
+ gap:clamp(18px,3.5vw,56px);align-items:start;
+ padding:clamp(28px,3.6vw,44px) 0;
+ border-top:1px solid var(--hair);
+}
+.about-pillar-head{display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.about-pillar-num{font:500 12px/1 var(--inter);letter-spacing:.08em;color:var(--stone)}
+.about-pillar-head h2{font:500 clamp(20px,1.8vw,26px)/1.18 var(--inter);letter-spacing:-.018em;color:var(--ri);margin:0}
+.about-pillar-body{display:flex;flex-direction:column;gap:14px;max-width:62ch}
+.about-pillar-thesis{font:520 clamp(18px,1.5vw,22px)/1.36 var(--inter);letter-spacing:-.014em;color:var(--ri);margin:0}
+.about-pillar-body p:not(.about-pillar-thesis):not(.about-pillar-close){font:400 clamp(15.5px,1.12vw,17px)/1.62 var(--inter);color:var(--stone);margin:0}
+.about-pillar-close{
+ margin:8px 0 0;padding:16px 20px;
+ background:var(--lav);border-left:3px solid var(--li);
+ font:500 clamp(15.5px,1.15vw,17.5px)/1.5 var(--inter);color:var(--ri);
+}
+.about-team-lead{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(18px,2.6vw,34px);
+ margin:-8px 0 clamp(28px,3.6vw,44px);
+ padding-bottom:clamp(22px,2.8vw,32px);
+ border-bottom:1px solid var(--hair);
+}
+.about-team-lead p{font:400 15.5px/1.58 var(--inter);color:var(--stone);margin:0}
+@media(max-width:900px){
+ .about-essence{grid-template-columns:1fr}
+ .about-routine{position:static}
+ .about-pillar{grid-template-columns:1fr;gap:12px}
+ .about-team-lead{grid-template-columns:1fr}
+}
 
 /* Clean white Contact popup everywhere (replaces blinding all-green modal) */
 .rk-cm .cd{background:#fff!important;color:var(--ri)!important;border-top:4px solid var(--li);border-radius:0!important}
