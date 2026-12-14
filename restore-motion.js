@@ -23,7 +23,7 @@ const homeContact = footer.classList.contains('big');
 const contactTitle = en ? 'Get in touch' : 'Напишите нам!';
 const contactIntro = en
  ? 'Write to us about anything — a new project, collaboration, internship or simply a question. You can email or call the bureau.'
- : 'Пишите по любому поводу — обсудить проект, предложить сотрудничество, стажировку или просто задать вопрос. Можно написать на почту или позвонить.';
+ : 'Пишите по любому поводу — обсудить проект, предложить сотрудничество, стажировку или просто задать вопрос. Мы всегда рады пообщаться.';
 const socialNames = en
  ? ['MAX', 'VK', 'Pinterest', 'Behance', 'Telegram']
  : ['MAX', 'ВКонтакте', 'Pinterest', 'Behance', 'Telegram'];

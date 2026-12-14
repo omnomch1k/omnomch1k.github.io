@@ -47,12 +47,7 @@ all('.pc').forEach(card=>{
  const star=card.querySelector('.rk-sym-award');
  if(star)card.addEventListener('pointerenter',()=>{if(!star.classList.contains('is-popping'))playOnce(star,'is-wiggling')});
 });
-all('.focus-card, .focus-hcard').forEach(card=>{
- const dot=card.querySelector('.focus-dot');
- if(!dot)return;
- card.addEventListener('pointerenter',()=>playOnce(dot,'is-bouncing'));
- dot.addEventListener('animationend',()=>dot.classList.remove('is-bouncing'));
-});
+/* Focus dots stay calm (no bounce on hover per 14.12 review) */
 all('.journey-step, .coop-hub-core').forEach(box=>{
  const dot=box.querySelector('.journey-dot, i');
  if(!dot)return;
@@ -78,6 +73,12 @@ all('.foot.big .dot-home').forEach(home=>{
  const trigger=(force)=>{
   if(!force&&dot.classList.contains('jump'))return;
   clearTimeout(landTimer);
+  /* Violet/lilac dot switches color calmly without jumping (per 14.12 review) */
+  if(moods[step]==='lilac'){
+   dot.classList.remove('jump');
+   nextColor();
+   return;
+  }
   if(force){dot.classList.remove('jump');void dot.offsetWidth;}
   dot.classList.add('jump');
   landTimer=setTimeout(nextColor,735);
@@ -340,7 +341,7 @@ if (pageActions) {
   const href = en ? '/en/privacy/' : '/privacy/';
   banner.innerHTML = en
     ? `<p>We use cookies and Yandex Metrica analytics to keep the site running smoothly. <a href="${href}">Privacy &amp; cookie policy</a></p><button type="button" data-no-marker>Got it</button>`
-    : `<p>Мы используем файлы cookie и Яндекс.Метрику, чтобы сайт работал корректно. <a href="${href}">Политика конфиденциальности</a></p><button type="button" data-no-marker>Понятно</button>`;
+    : `<p>Мы используем файлы cookie и Яндекс.Метрику, чтобы сайт работал корректно. <a href="${href}">Политика конфиденциальности</a></p><button type="button" data-no-marker>Принять</button>`;
   banner.querySelector('button').addEventListener('click', () => {
     try { localStorage.setItem(KEY, '1'); } catch {}
     banner.remove();
@@ -406,7 +407,7 @@ if (pageActions) {
   }
   const restart = () => {
     clearInterval(timer);
-    if (!reduce && !paused) timer = setInterval(() => show(idx + 1), 4000);
+    if (!reduce && !paused) timer = setInterval(() => show(idx + 1), 5500);
   };
   hero.addEventListener('pointerenter', () => { paused = true; clearInterval(timer); });
   hero.addEventListener('pointerleave', () => { paused = false; restart(); });
@@ -470,84 +471,20 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
  }));
 });
 
-/* v23.7 · Scroll-Pin hover on all arrow links (↗ fades out while translucent lime scroll with pins unfurls) */
+/* v24.1 · Clean highlighter links (scroll-pins / side sticks removed per 14.12 review) */
 (() => {
-  const upgrade = (a) => {
-    if (!a || a.dataset.rkScrollDone) return;
-    if (a.matches('.pill,.navcta,.lk,.al-link,.al-dark,.ed-spread-link,.issue-card-link,.aw-row,.award-row,[data-no-marker]')) return;
-    if (a.querySelector('img,figure,h1,h2,h3,h4,div,p,.aw-name,.award-name')) return;
-    const isHeroCap = a.matches('.hero a.caption');
-    const isExtLine = a.matches('a.line[target="_blank"]');
-    const rawTxt = (a.textContent || '').trim();
-    const hasArrowChar = /↗\s*$/.test(rawTxt);
-    const arrSvg = a.querySelector('.arr');
-    if (!isHeroCap && !isExtLine && !hasArrowChar && !(arrSvg && getComputedStyle(arrSvg).display !== 'none')) return;
-
-    a.dataset.rkScrollDone = '1';
-    a.classList.add('rk-scroll-link');
-
-    let arrEl = arrSvg;
-    if (arrEl) arrEl.remove();
-
-    const sw = document.createElement('span');
-    sw.className = 'rk-sw';
-    const bg = document.createElement('i');
-    bg.className = 'rk-sbg';
-    bg.setAttribute('aria-hidden', 'true');
-    sw.appendChild(bg);
-
-    while (a.firstChild) sw.appendChild(a.firstChild);
-    if (!arrEl && hasArrowChar) {
-      const walker = document.createTreeWalker(sw, NodeFilter.SHOW_TEXT);
-      let lastText = null;
-      while (walker.nextNode()) {
-        if (walker.currentNode.nodeValue.trim()) lastText = walker.currentNode;
-      }
-      if (lastText) lastText.nodeValue = lastText.nodeValue.replace(/\s*↗\s*$/, '');
-      arrEl = document.createElement('span');
-      arrEl.className = 'rk-sarr';
-      arrEl.setAttribute('aria-hidden', 'true');
-      arrEl.textContent = '↗';
-    }
-    a.appendChild(sw);
-    if (arrEl) a.appendChild(arrEl);
-  };
-
-  const scan = (root) => {
-    if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll('a[href]').forEach(upgrade);
-    root.querySelectorAll('.card-hl, .foot .footer-address a .page-marker-text, .foot .footbase a .page-marker-text, .hero a.line .page-marker-text, .hero a.marker-link:not(.rk-scroll-link) .page-marker-text').forEach(hl => {
-      if (hl.querySelector('.rk-pin')) return;
-      const pinL = document.createElement('i');
-      pinL.className = 'rk-pin rk-pin-l';
-      pinL.setAttribute('aria-hidden', 'true');
-      const pinR = document.createElement('i');
-      pinR.className = 'rk-pin rk-pin-r';
-      pinR.setAttribute('aria-hidden', 'true');
-      hl.prepend(pinL);
-      hl.append(pinR);
-    });
-  };
   const footEl = document.querySelector('footer.foot');
   if (footEl && typeof markPageActions === 'function') markPageActions(footEl);
-  scan(document);
-  new MutationObserver((muts) => {
-    muts.forEach(m => m.addedNodes.forEach(n => {
-      if (n.nodeType === 1) {
-        if (n.matches && n.matches('a[href]')) upgrade(n);
-        scan(n);
-      }
-    }));
-  }).observe(document.body, { childList: true, subtree: true });
 })();
 
-/* v23.8 · Certificate / Award scan lightbox viewer */
+/* v23.8 · Certificate / Award scan lightbox viewer (no PDF download per 14.12 review; optional news/award link only) */
 (() => {
   const openAward = (btn) => {
     const title = btn.dataset.awardTitle || '';
     const sub = btn.dataset.awardSub || '';
     const img = btn.dataset.awardImg || '';
-    const pdf = btn.dataset.awardPdf || '';
+    const extUrl = btn.dataset.awardUrl || '';
+    const extLabel = btn.dataset.awardUrlLabel || '';
     if (!img) return;
     const prev = document.querySelector('.rk-award-modal');
     if (prev) prev.remove();
@@ -562,8 +499,8 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       `<div class="rk-award-head"><div><h3>${title}</h3><p>${sub}</p></div>` +
       `<button type="button" class="rk-award-close" aria-label="${en ? 'Close' : 'Закрыть'}" data-no-marker>×</button></div>` +
       `<div class="rk-award-body"><img src="${img}" alt="${title}"></div>` +
-      `<div class="rk-award-foot"><span>${en ? 'Original bureau certificate' : 'Оригинал документа бюро РЕЙКА'}</span>` +
-      (pdf ? `<a class="rk-award-pdf" href="${pdf}" target="_blank" rel="noopener noreferrer" data-no-marker>${en ? 'Open PDF ↗' : 'Открыть оригинал PDF ↗'}</a>` : '') +
+      `<div class="rk-award-foot"><span>${en ? 'REIKA Bureau Award' : 'Награда проектного бюро РЕЙКА'}</span>` +
+      (extUrl ? `<a class="rk-award-pdf" href="${extUrl}" target="_blank" rel="noopener noreferrer" data-no-marker>${extLabel || (en ? 'Award page ↗' : 'О премии ↗')}</a>` : '') +
       `</div></div>`;
     const close = () => { modal.remove(); document.removeEventListener('keydown', onKey); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -590,12 +527,32 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       preview.dataset.awardTitle = btn.dataset.awardTitle || '';
       preview.dataset.awardSub = btn.dataset.awardSub || '';
       preview.dataset.awardImg = btn.dataset.awardImg || '';
-      preview.dataset.awardPdf = btn.dataset.awardPdf || '';
+      preview.dataset.awardUrl = btn.dataset.awardUrl || '';
+      preview.dataset.awardUrlLabel = btn.dataset.awardUrlLabel || '';
     };
     rows.forEach(btn => {
       btn.addEventListener('pointerenter', () => select(btn));
       btn.addEventListener('focus', () => select(btn));
       btn.addEventListener('click', (e) => { e.preventDefault(); select(btn); openAward(btn); });
     });
+  });
+
+  // v24.1 · Cooperation 6+6 partner mode toggle (core <-> unexpected collaborations & internships)
+  document.querySelectorAll('[data-partner-switcher]').forEach(sec => {
+    const btn = sec.querySelector('[data-partner-toggle]');
+    const mainGrid = sec.querySelector('[data-partner-panel="main"]');
+    const altGrid = sec.querySelector('[data-partner-panel="alt"]');
+    if (!btn || !mainGrid || !altGrid) return;
+    const setAlt = (showAlt) => {
+      mainGrid.hidden = showAlt;
+      altGrid.hidden = !showAlt;
+      btn.setAttribute('aria-pressed', String(showAlt));
+      btn.classList.toggle('is-alt-active', showAlt);
+      const sp = btn.querySelector('span');
+      if (sp) sp.textContent = showAlt ? btn.dataset.labelAlt : btn.dataset.labelMain;
+    };
+    btn.addEventListener('click', () => setAlt(altGrid.hidden));
+    if (location.hash === '#career') setAlt(true);
+    window.addEventListener('hashchange', () => { if (location.hash === '#career') setAlt(true); });
   });
 })();

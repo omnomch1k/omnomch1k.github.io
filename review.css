@@ -1458,15 +1458,15 @@ body:has(.hero) .mast .locale .locale-current{background:var(--li)!important;col
  transition:opacity 240ms var(--ease-out),transform 360ms cubic-bezier(.22,1,.36,1),background 240ms var(--ease-out),visibility 0s linear 260ms!important;
 }
 .mast .locale .locale-other:is(:hover,:focus-visible){background:#ddd6ee!important;color:var(--pl)!important}
-.mast nav a[aria-current="page"],.mast nav a.rk-hl{position:relative;cursor:default;font-weight:400!important}
+.mast nav a[aria-current="page"],.mast nav a.rk-hl{position:relative;cursor:default;font-weight:560!important}
 header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-hl::before{display:none!important;content:none!important}
 .mast nav a[aria-current="page"]::after,.mast nav a.rk-hl::after{
- content:'';position:absolute;left:50%;bottom:-4px;
- width:8px;height:8px;border-radius:50%;background:var(--li);
- transform:translateX(-50%);pointer-events:none;
+ content:'';position:absolute;left:0;right:0;bottom:-3px;
+ height:2px;border-radius:0;background:var(--li);
+ transform:none;pointer-events:none;
 }
 .mast nav a[aria-current="page"] [data-navlink-text],.mast nav a.rk-hl [data-navlink-text]{
- display:inline;font-weight:400!important;color:var(--ri);padding:0;
+ display:inline;font-weight:560!important;color:var(--ri);padding:0;
  background:none!important;background-image:none!important;
 }
 .mast nav a[aria-current="page"] .rk-ni-frame,
@@ -1544,19 +1544,18 @@ header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-h
 .about-pillar-body{display:flex;flex-direction:column;gap:14px;max-width:62ch}
 .about-pillar-thesis{font:520 clamp(18px,1.5vw,22px)/1.36 var(--inter);letter-spacing:-.014em;color:var(--ri);margin:0}
 .about-pillar-body p:not(.about-pillar-thesis):not(.about-pillar-close){font:400 clamp(15.5px,1.12vw,17px)/1.62 var(--inter);color:var(--stone);margin:0}
+.about-copy .about-sub{font:550 clamp(17px,1.4vw,21px)/1.25 var(--inter);color:var(--ri);letter-spacing:-.014em;margin:16px 0 0}
+.about-copy .about-thesis{font:520 clamp(16.5px,1.25vw,19px)/1.45 var(--inter);color:var(--ri);margin:0}
 .about-pillar-close{
  margin:8px 0 0;padding:16px 20px;
  background:var(--lav);border-left:3px solid var(--li);
  font:500 clamp(15.5px,1.15vw,17.5px)/1.5 var(--inter);color:var(--ri);
 }
 .about-team-lead{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:clamp(18px,2.6vw,34px);
- margin:-8px 0 clamp(28px,3.6vw,44px);
- padding-bottom:clamp(22px,2.8vw,32px);
- border-bottom:1px solid var(--hair);
+ max-width:68ch;
+ margin:-6px 0 clamp(20px,2.4vw,28px);
 }
-.about-team-lead p{font:400 15.5px/1.58 var(--inter);color:var(--stone);margin:0}
+.about-team-lead p{font:400 clamp(15.5px,1.15vw,17.5px)/1.62 var(--inter);color:var(--stone);margin:0}
 @media(max-width:900px){
  .about-essence{grid-template-columns:1fr}
  .about-routine{position:static}
@@ -2068,3 +2067,145 @@ button.award-scan-btn{
 .rk-rev-src{font:500 12px/1.2 var(--inter);color:var(--stone)}
 .rk-rev-text{margin:0;font:400 15px/1.55 var(--inter);color:var(--ri)}
 .rk-rev-author{font:560 13.5px/1.2 var(--inter);color:var(--pl)}
+
+
+/* ============================================================================
+   v24.1 · Decisions from 14.12.2026 review with Lia
+   ============================================================================ */
+
+/* 1. Remove scroll-pin sticks everywhere; crisp highlighter on light & rising underline on dark */
+.rk-pin{display:none!important}
+.foot a:not(.pill):not(.brand),
+.hero a.caption,
+.hero a.line,
+.hero a.marker-link{
+  text-decoration:none!important;
+}
+.foot .footer-address a .page-marker-text,
+.foot .footbase a .page-marker-text,
+.hero a.caption,
+.hero a.line .page-marker-text,
+.hero a.marker-link .page-marker-text{
+  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-repeat:no-repeat!important;
+  background-position:0 100%!important;
+  background-size:100% 1.5px!important;
+  padding-bottom:2px;
+  transition:background-size 220ms var(--ease-out),color 180ms ease!important;
+}
+.foot .footer-address a:is(:hover,:focus-visible) .page-marker-text,
+.foot .footbase a:is(:hover,:focus-visible) .page-marker-text,
+.hero a.caption:is(:hover,:focus-visible),
+.hero a.line:is(:hover,:focus-visible) .page-marker-text,
+.hero a.marker-link:is(:hover,:focus-visible) .page-marker-text{
+  background-size:100% 4px!important;
+  color:#fff!important;
+}
+
+/* 2. Calm project card click/hover (3rd approved variant: no bounce, no strike-through, subtle bottom highlighter) */
+.pc:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl,
+.focus-hcard:is(:hover,:focus-within) .card-hl,
+.ed-spread-link:is(:hover,:focus-within) .card-hl,
+.issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl{
+  background-size:100% .38em!important;
+}
+.pc:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .arr-inline,
+.focus-hcard:is(:hover,:focus-within) .arr-inline,
+.ed-spread-link:is(:hover,:focus-within) .arr-inline,
+.issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .arr-inline{
+  opacity:1!important;
+  transform:translate(3px,-3px)!important;
+}
+
+/* 3. Cooperation: 5-node diagram + 6+6 partner twist switcher + collapsible services + slower colored marquee */
+.coop-arch-nodes.is-five{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+}
+@media(max-width:980px){
+  .coop-arch-nodes.is-five{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.partner-top{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:16px 28px;margin-bottom:clamp(22px,3vw,34px);
+}
+.partner-top h2{margin:0}
+.partner-twist-btn{
+  appearance:none;border:0;cursor:pointer;
+  padding:11px 20px;border-radius:999px;
+  background:var(--li);color:var(--pl);
+  font:550 14px/1.2 var(--inter);letter-spacing:-.01em;
+  transition:background 200ms ease,color 200ms ease,transform 200ms var(--ease-out);
+}
+.partner-twist-btn:hover,.partner-twist-btn:focus-visible{
+  background:var(--pl);color:#fff;
+}
+.partner-twist-btn.is-alt-active{
+  background:var(--lav);color:var(--pl);
+}
+.partner-twist-btn.is-alt-active:hover{
+  background:var(--li);color:var(--pl);
+}
+.partner-card.is-alt-card{
+  padding:24px 22px;background:#fff;border:1px solid var(--hair);
+  border-top:3px solid var(--li);
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+}
+.partner-alt-idx{
+  font:500 12px/1 var(--inter);letter-spacing:.08em;color:var(--stone);
+}
+.partner-card p a{color:var(--ri);font-weight:500}
+details.service-col summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+details.service-col summary::-webkit-details-marker{display:none}
+details.service-col summary::after{
+  content:'−';font:400 20px/1 var(--inter);color:var(--stone);
+}
+details.service-col:not([open]) summary::after{content:'+'}
+details.service-col summary h3{margin:0}
+details.service-col ul{margin-top:14px}
+.coop-team-link{margin-top:20px;font:400 15.5px/1.5 var(--inter);color:var(--stone)}
+.coop-team-link a{color:var(--ri);font-weight:500}
+
+/* Slow down partner marquee (~1.8x calmer) + bring color on hover */
+.marquee-row.is-left .marquee-track{animation-duration:84s!important}
+.marquee-row.is-right .marquee-track{animation-duration:92s!important}
+a.marquee-logo{text-decoration:none;cursor:pointer}
+.marquee-logo img{transition:filter 220ms ease,opacity 220ms ease,transform 220ms var(--ease-out)}
+a.marquee-logo:is(:hover,:focus-visible) img{
+  filter:none!important;opacity:1!important;transform:scale(1.04);
+}
+
+/* 4. Editorial (/blog/): align top 3 joints perfectly + unify cards 4+ into uniform 3-column grid */
+.editorial-bento .editorial-entry:nth-child(2),
+.editorial-bento .editorial-entry:nth-child(3){
+  grid-column:span 6!important;
+}
+.editorial-bento .editorial-entry:nth-child(2) .issue-img,
+.editorial-bento .editorial-entry:nth-child(3) .issue-img{
+  aspect-ratio:16/10!important;height:auto!important;
+}
+.editorial-bento .editorial-entry:nth-child(n+4){
+  grid-column:span 4!important;
+}
+.editorial-bento .editorial-entry:nth-child(n+4)>.issue-clean-card{
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+}
+.editorial-bento .editorial-entry:nth-child(n+4) .issue-card-link{
+  display:block!important;
+}
+.editorial-bento .editorial-entry:nth-child(n+4) .issue-img{
+  aspect-ratio:16/10!important;min-height:0!important;grid-row:auto!important;
+}
+.editorial-bento .editorial-entry:nth-child(n+4) .issue-heading{
+  grid-column:auto!important;padding:18px 22px 6px!important;
+}
+.editorial-bento .editorial-entry:nth-child(n+4) .pc-tags{
+  grid-column:auto!important;padding:0 22px 20px!important;align-self:auto!important;
+}
+@media(max-width:1020px){
+  .editorial-bento .editorial-entry:nth-child(n+2){grid-column:span 6!important}
+}
+@media(max-width:680px){
+  .editorial-bento .editorial-entry{grid-column:span 12!important}
+}
