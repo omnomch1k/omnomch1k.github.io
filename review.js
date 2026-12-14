@@ -537,23 +537,25 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     });
   });
 
-  // v24.1 · Cooperation 6+6 partner mode toggle (core <-> unexpected collaborations & internships)
+  // v24.1 · Cooperation 6+6 segmented partner mode switcher (core <-> unexpected collaborations & internships)
   document.querySelectorAll('[data-partner-switcher]').forEach(sec => {
-    const btn = sec.querySelector('[data-partner-toggle]');
+    const tabs = [...sec.querySelectorAll('[data-partner-mode]')];
     const mainGrid = sec.querySelector('[data-partner-panel="main"]');
     const altGrid = sec.querySelector('[data-partner-panel="alt"]');
-    if (!btn || !mainGrid || !altGrid) return;
-    const setAlt = (showAlt) => {
+    if (!tabs.length || !mainGrid || !altGrid) return;
+    const setMode = (mode) => {
+      const showAlt = mode === 'alt';
       mainGrid.hidden = showAlt;
       altGrid.hidden = !showAlt;
-      btn.setAttribute('aria-pressed', String(showAlt));
-      btn.classList.toggle('is-alt-active', showAlt);
-      const sp = btn.querySelector('span');
-      if (sp) sp.textContent = showAlt ? btn.dataset.labelAlt : btn.dataset.labelMain;
+      tabs.forEach(tb => {
+        const on = tb.dataset.partnerMode === mode;
+        tb.classList.toggle('is-active', on);
+        tb.setAttribute('aria-selected', String(on));
+      });
     };
-    btn.addEventListener('click', () => setAlt(altGrid.hidden));
-    if (location.hash === '#career') setAlt(true);
-    window.addEventListener('hashchange', () => { if (location.hash === '#career') setAlt(true); });
+    tabs.forEach(tb => tb.addEventListener('click', () => setMode(tb.dataset.partnerMode)));
+    if (location.hash === '#career') setMode('alt');
+    window.addEventListener('hashchange', () => { if (location.hash === '#career') setMode('alt'); });
   });
 
   // v24.2 · Interactive 5-stakeholder mediator infographic on /cooperation/#project
