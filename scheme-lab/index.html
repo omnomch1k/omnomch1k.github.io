@@ -1,0 +1,218 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#40313d"><title>Варианты схемы — РЕЙКА — РЕЙКА</title><link rel="icon" href="/assets/favicon.svg?v=2"><link rel="stylesheet" href="/tokens/fonts.css"><link rel="stylesheet" href="/review.css?v=272"><link rel="stylesheet" href="/mobile.css?v=238"><script defer src="/review.js?v=265"></script><script defer src="/reika-motion.js?v=238"></script><script defer src="/restore-motion.js?v=2"></script><script defer src="/seasonal-snow.js?v=2"></script><link rel="alternate" hreflang="ru" href="/scheme-lab/"><link rel="alternate" hreflang="en" href="/en/scheme-lab/"></head><body class="edition"><a href="#content" class="skip">К содержанию</a><header class="mast"><div class="bar"></div><div class="wrap navrow"><a class="brand" href="/"><span class="rkmark" aria-hidden="true"><i data-wordmark-dot></i></span><span class="sr">РЕЙКА · на главную</span></a><nav aria-label="Основная навигация"><a href="/about/" ><span data-navlink-text>О бюро</span></a><a href="/projects/" ><span data-navlink-text>Проекты</span></a><a href="/cooperation/" aria-current="page"><span data-navlink-text>Сотрудничество</span></a><a href="/blog/" ><span data-navlink-text>Редакция</span></a></nav><div class="locale" role="group" aria-label="Язык"><button class="locale-current" type="button" lang="ru" aria-current="true" aria-controls="locale-other" aria-label="Текущий язык: русский. Сменить язык">RU</button><a class="locale-other" id="locale-other" href="/en/scheme-lab/" hreflang="en" lang="en" aria-label="English version of this page">EN</a></div><a class="pill bead navcta" href="/contacts/">Обсудить проект <b aria-hidden="true"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></div></header><main id="content"><style>
+    .sl-page{padding-bottom:88px}
+    .sl-grid{display:flex;flex-direction:column;gap:clamp(44px,6vw,76px)}
+    .sl-card{border-top:1px solid var(--hair);padding-top:clamp(28px,3.6vw,44px);display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);gap:clamp(24px,4vw,56px);align-items:start}
+    @media(max-width:960px){.sl-card{grid-template-columns:1fr}}
+    .sl-meta{display:flex;flex-direction:column;gap:12px}
+    .sl-badge{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--inter);letter-spacing:.08em;text-transform:uppercase;color:var(--pl)}
+    .sl-badge i{width:8px;height:8px;border-radius:50%;background:var(--li)}
+    .sl-meta h2{margin:0;font:520 clamp(22px,2vw,30px)/1.16 var(--inter);letter-spacing:-.02em}
+    .sl-meta p{margin:0;font:400 15.5px/1.58 var(--inter);color:var(--stone)}
+    .sl-stage{display:flex;flex-direction:column;gap:16px}
+    .sl-svg{width:100%;max-width:540px;height:auto;display:block;margin:0 auto;font-family:var(--inter);overflow:visible}
+    .sl-note{margin:0;padding:14px 18px;background:var(--lav);border-left:3px solid var(--li);font:450 15px/1.48 var(--inter);color:var(--ri);min-height:3.2em;display:flex;align-items:center}
+
+    /* Variant A: Venn */
+    .sl-venn-item{cursor:pointer;outline:none}
+    .sl-venn-c{fill:rgba(238,236,246,.52);stroke:rgba(64,49,61,.18);stroke-width:1.4;transition:fill 220ms ease,stroke 220ms ease,opacity 220ms ease}
+    .sl-venn-t{font-size:14.5px;font-weight:560;fill:var(--ri);transition:opacity 220ms ease}
+    .sl-venn.has-focus .sl-venn-item:not(.is-active) .sl-venn-c{opacity:.25}
+    .sl-venn.has-focus .sl-venn-item:not(.is-active) .sl-venn-t{opacity:.35}
+    .sl-venn-item.is-active .sl-venn-c,.sl-venn-item:hover .sl-venn-c{fill:rgba(209,227,75,.34);stroke:var(--pl);stroke-width:2}
+    .sl-venn-core circle{fill:var(--li);pointer-events:none}
+    .sl-core-title{font-size:13px;font-weight:650;fill:var(--pl);pointer-events:none}
+    .sl-core-sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;fill:var(--pl);opacity:.8;pointer-events:none}
+
+    /* Variant B: Compass */
+    .sl-sec{cursor:pointer;outline:none;transition:transform 260ms var(--ease-out),opacity 220ms ease}
+    .sl-sec path{fill:var(--lav);stroke:#fff;stroke-width:3;transition:fill 220ms ease}
+    .sl-sec-t{font-size:14px;font-weight:600;fill:var(--ri);pointer-events:none}
+    .sl-sec-s{font-size:11px;fill:var(--stone);pointer-events:none}
+    .sl-compass.has-focus .sl-sec:not(.is-active){opacity:.48}
+    .sl-sec.is-active,.sl-sec:hover{transform:translate(var(--dx),var(--dy))}
+    .sl-sec.is-active path,.sl-sec:hover path{fill:var(--li)}
+    .sl-comp-bg{fill:var(--pl)}
+    .sl-comp-dot{fill:var(--li)}
+    .sl-comp-txt{font-size:12px;font-weight:700;letter-spacing:.08em;fill:#fff}
+    .sl-comp-sub{font-size:10px;fill:rgba(238,236,246,.75)}
+
+    /* Variant C: Pills -> Lime Orb */
+    .sl-pills-wrap{display:grid;grid-template-columns:210px 140px minmax(220px,1fr);align-items:center;gap:0}
+    @media(max-width:720px){.sl-pills-wrap{grid-template-columns:1fr;gap:16px}.sl-pills-svg{display:none}}
+    .sl-pills-col{display:flex;flex-direction:column;gap:12px}
+    .sl-pill{appearance:none;border:0;cursor:pointer;text-align:left;padding:12px 20px;border-radius:999px;background:var(--lav);color:var(--ri);display:flex;flex-direction:column;gap:2px;transition:background 200ms ease,transform 220ms var(--ease-out)}
+    .sl-pill strong{font:560 14.5px/1.2 var(--inter)}
+    .sl-pill span{font:400 12px/1.2 var(--inter);color:var(--stone)}
+    .sl-pill:hover,.sl-pill.is-active{background:var(--li);transform:translateX(6px)}
+    .sl-pills-svg{width:100%;height:372px;display:block;overflow:visible}
+    .sl-arc{fill:none;stroke:rgba(64,49,61,.18);stroke-width:1.6;transition:stroke 200ms ease,stroke-width 200ms ease,opacity 200ms ease}
+    .sl-pills-stage.has-focus .sl-arc:not(.is-active){opacity:.25}
+    .sl-arc.is-active{stroke:var(--li);stroke-width:3.2;opacity:1}
+    .sl-orb{width:260px;height:260px;border-radius:50%;background:var(--li);color:var(--pl);padding:34px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;margin:0 auto;transition:background 240ms ease}
+    .sl-orb-kicker{font:600 11px/1 var(--inter);letter-spacing:.08em;text-transform:uppercase;opacity:.72}
+    .sl-orb strong{font:600 20px/1.15 var(--inter);letter-spacing:-.02em}
+    .sl-orb p{margin:0;font:450 13.5px/1.42 var(--inter);color:var(--pl)}
+
+    /* Variant D: Architectural Plan Layers */
+    .sl-plan-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+    .sl-plan-chips button{appearance:none;border:0;cursor:pointer;padding:9px 16px;border-radius:999px;background:var(--lav);color:var(--pl);font:500 13.5px/1.1 var(--inter);transition:background 180ms ease}
+    .sl-plan-chips button:hover,.sl-plan-chips button.is-active{background:var(--li)}
+    .sl-plan-canvas{background:#fff;border:1px solid var(--hair);padding:12px}
+    .sl-plan-svg{width:100%;height:auto;display:block;font-family:var(--inter)}
+    .pl-lbl{font-size:10px;font-weight:600;letter-spacing:.06em;fill:currentColor}
+    .pl-layer{color:var(--pl);opacity:.72;transition:opacity 240ms ease,color 240ms ease}
+    .sl-plan[data-active-layer="all"] .pl-layer[data-pl="residents"]{color:#6a7c0b;opacity:.92}
+    .sl-plan[data-active-layer="all"] .pl-layer[data-pl="business"]{color:var(--pl);opacity:.85}
+    .sl-plan:not([data-active-layer="all"]) .pl-layer{opacity:.14;color:var(--pl)}
+    .sl-plan[data-active-layer="client"] .pl-layer[data-pl="client"],
+    .sl-plan[data-active-layer="residents"] .pl-layer[data-pl="residents"],
+    .sl-plan[data-active-layer="business"] .pl-layer[data-pl="business"],
+    .sl-plan[data-active-layer="builders"] .pl-layer[data-pl="builders"],
+    .sl-plan[data-active-layer="ops"] .pl-layer[data-pl="ops"]{opacity:1;color:#7a8e0e}
+    </style><div class="pagehead wrap"><h1>Схема «От общей цели к общему результату»</h1><p>4 дизайнерских варианта для раздела «Сотрудничество»: поводите мышкой по каждому, чтобы сравнить пластику и выбрать лучший.</p></div><section class="wrap sl-page"><div class="sl-grid"><article class="sl-card"><div class="sl-meta"><span class="sl-badge"><i></i>Вариант А</span><h2>5 пересекающихся кругов</h2><p>Чистая геометрия без коробочек и стрелок. Все 5 сторон равноправны, а общий результат рождается ровно в точке их пересечения — с тонкой отметкой REIKA.</p></div>
+    <div class="sl-stage sl-venn" data-sl-box>
+      <svg viewBox="0 0 480 430" class="sl-svg">
+        <g class="sl-venn-item" data-sl="client" data-tip="Слышим стратегию и задачи развития территории — переводим их в реализуемый проект и понятные этапы." tabindex="0"><circle class="sl-venn-c" cx="240.0" cy="139.0" r="112" /><text class="sl-venn-t" x="240.0" y="93.0" text-anchor="middle">Заказчик</text></g><g class="sl-venn-item" data-sl="residents" data-tip="Постоянно спрашиваем горожан, изучаем реальные маршруты и закладываем сценарии повседневной жизни." tabindex="0"><circle class="sl-venn-c" cx="312.3" cy="191.5" r="112" /><text class="sl-venn-t" x="357.9" y="177.3" text-anchor="middle">Жители</text></g><g class="sl-venn-item" data-sl="business" data-tip="Учитываем кафе, прокат и локальную коммерцию, чтобы они органично жили в среде и оживляли место." tabindex="0"><circle class="sl-venn-c" cx="284.7" cy="276.5" r="112" /><text class="sl-venn-t" x="312.9" y="313.7" text-anchor="middle">Бизнес</text></g><g class="sl-venn-item" data-sl="builders" data-tip="Чертим так, чтобы узлы и покрытия были технологичны, понятны на стройке и точно воплощались в жизнь." tabindex="0"><circle class="sl-venn-c" cx="195.3" cy="276.5" r="112" /><text class="sl-venn-t" x="167.1" y="313.7" text-anchor="middle">Строители</text></g><g class="sl-venn-item" data-sl="ops" data-tip="Продумываем свет, долговечные материалы и проезд уборочной техники, чтобы объект удобно жил долгие годы." tabindex="0"><circle class="sl-venn-c" cx="167.7" cy="191.5" r="112" /><text class="sl-venn-t" x="122.1" y="177.3" text-anchor="middle">Эксплуатация</text></g>
+        <g class="sl-venn-core">
+          <circle cx="240" cy="215" r="50" />
+          <text class="sl-core-title" x="240" y="211" text-anchor="middle">Общий</text>
+          <text class="sl-core-title" x="240" y="228" text-anchor="middle">результат</text>
+          <text class="sl-core-sub" x="240" y="245" text-anchor="middle">· REIKA ·</text>
+        </g>
+      </svg>
+      <p class="sl-note" data-sl-note data-default="Все 5 сторон равноправны — общий результат рождается ровно там, где их интересы пересекаются.">Все 5 сторон равноправны — общий результат рождается ровно там, где их интересы пересекаются.</p>
+    </div></article><article class="sl-card"><div class="sl-meta"><span class="sl-badge"><i></i>Вариант Б</span><h2>Архитектурный круг-компас</h2><p>Один цельный круг из 5 равных секторов, который держит вместе скромный центр REIKA. Наводишь на сектор — он выдвигается и раскрывает роль участника.</p></div>
+    <div class="sl-stage sl-compass" data-sl-box>
+      <svg viewBox="0 0 480 430" class="sl-svg">
+        <g class="sl-sec" data-sl="client" data-tip="Слышим стратегию и задачи развития территории — переводим их в реализуемый проект и понятные этапы." style="--dx:5.9px;--dy:-8.1px" tabindex="0"><path d="M246.8,37.1 A178,178 0 0,1 407.1,153.5 L294.4,195.0 A58,58 0 0,0 242.2,157.0 Z" /><text class="sl-sec-t" x="311.7" y="112.3" text-anchor="middle">Заказчик</text><text class="sl-sec-s" x="311.7" y="130.3" text-anchor="middle">Цели и стратегия</text></g><g class="sl-sec" data-sl="residents" data-tip="Постоянно спрашиваем горожан, изучаем реальные маршруты и закладываем сценарии повседневной жизни." style="--dx:9.5px;--dy:3.1px" tabindex="0"><path d="M411.3,166.5 A178,178 0 0,1 350.1,354.9 L275.9,260.6 A58,58 0 0,0 295.8,199.2 Z" /><text class="sl-sec-t" x="356.0" y="248.7" text-anchor="middle">Жители</text><text class="sl-sec-s" x="356.0" y="266.7" text-anchor="middle">Живой запрос</text></g><g class="sl-sec" data-sl="business" data-tip="Учитываем кафе, прокат и локальную коммерцию, чтобы они органично жили в среде и оживляли место." style="--dx:0.0px;--dy:10.0px" tabindex="0"><path d="M339.0,362.9 A178,178 0 0,1 141.0,362.9 L207.7,263.2 A58,58 0 0,0 272.3,263.2 Z" /><text class="sl-sec-t" x="240.0" y="333.0" text-anchor="middle">Бизнес</text><text class="sl-sec-s" x="240.0" y="351.0" text-anchor="middle">Кафе и сервисы</text></g><g class="sl-sec" data-sl="builders" data-tip="Чертим так, чтобы узлы и покрытия были технологичны, понятны на стройке и точно воплощались в жизнь." style="--dx:-9.5px;--dy:3.1px" tabindex="0"><path d="M129.9,354.9 A178,178 0 0,1 68.7,166.5 L184.2,199.2 A58,58 0 0,0 204.1,260.6 Z" /><text class="sl-sec-t" x="124.0" y="248.7" text-anchor="middle">Строители</text><text class="sl-sec-s" x="124.0" y="266.7" text-anchor="middle">Понятная рабочка</text></g><g class="sl-sec" data-sl="ops" data-tip="Продумываем свет, долговечные материалы и проезд уборочной техники, чтобы объект удобно жил долгие годы." style="--dx:-5.9px;--dy:-8.1px" tabindex="0"><path d="M72.9,153.5 A178,178 0 0,1 233.2,37.1 L237.8,157.0 A58,58 0 0,0 185.6,195.0 Z" /><text class="sl-sec-t" x="168.3" y="112.3" text-anchor="middle">Эксплуатация</text><text class="sl-sec-s" x="168.3" y="130.3" text-anchor="middle">Жизнь после сдачи</text></g>
+        <g class="sl-comp-core">
+          <circle class="sl-comp-bg" cx="240" cy="215" r="50" />
+          <circle class="sl-comp-dot" cx="216" cy="215" r="4.5" />
+          <text class="sl-comp-txt" x="245" y="219" text-anchor="middle">REIKA</text>
+          <text class="sl-comp-sub" x="240" y="236" text-anchor="middle">медиатор</text>
+        </g>
+      </svg>
+      <p class="sl-note" data-sl-note data-default="Один целостный круг из 5 секторов: убери связующий центр REIKA — и части рассыплются.">Один целостный круг из 5 секторов: убери связующий центр REIKA — и части рассыплются.</p>
+    </div></article><article class="sl-card"><div class="sl-meta"><span class="sl-badge"><i></i>Вариант В</span><h2>Живые пилюли → Лаймовое ядро</h2><p>В языке фирменных чипс сайта: 5 тактильных пилюль слева притягиваются дугами к большому лаймовому кругу «Общий результат» справа.</p></div>
+    <div class="sl-stage sl-pills-stage" data-sl-pills>
+      <div class="sl-pills-wrap">
+        <div class="sl-pills-col"><button type="button" class="sl-pill" data-sl="client" data-tip="Слышим стратегию и задачи развития территории — переводим их в реализуемый проект и понятные этапы." data-title="Заказчик" data-no-marker><strong>Заказчик</strong><span>Цели и стратегия</span></button><button type="button" class="sl-pill" data-sl="residents" data-tip="Постоянно спрашиваем горожан, изучаем реальные маршруты и закладываем сценарии повседневной жизни." data-title="Жители" data-no-marker><strong>Жители</strong><span>Живой запрос</span></button><button type="button" class="sl-pill" data-sl="business" data-tip="Учитываем кафе, прокат и локальную коммерцию, чтобы они органично жили в среде и оживляли место." data-title="Бизнес" data-no-marker><strong>Бизнес</strong><span>Кафе и сервисы</span></button><button type="button" class="sl-pill" data-sl="builders" data-tip="Чертим так, чтобы узлы и покрытия были технологичны, понятны на стройке и точно воплощались в жизнь." data-title="Строители" data-no-marker><strong>Строители</strong><span>Понятная рабочка</span></button><button type="button" class="sl-pill" data-sl="ops" data-tip="Продумываем свет, долговечные материалы и проезд уборочной техники, чтобы объект удобно жил долгие годы." data-title="Эксплуатация" data-no-marker><strong>Эксплуатация</strong><span>Жизнь после сдачи</span></button></div>
+        <svg class="sl-pills-svg" viewBox="205 0 170 372" preserveAspectRatio="none"><path class="sl-arc" data-sl="client" d="M210,42 C285,42 295,186 360,186" /><path class="sl-arc" data-sl="residents" d="M210,114 C285,114 295,186 360,186" /><path class="sl-arc" data-sl="business" d="M210,186 C285,186 295,186 360,186" /><path class="sl-arc" data-sl="builders" d="M210,258 C285,258 295,186 360,186" /><path class="sl-arc" data-sl="ops" d="M210,330 C285,330 295,186 360,186" /></svg>
+        <div class="sl-orb" data-sl-orb>
+          <span class="sl-orb-kicker">● REIKA · медиатор</span>
+          <strong data-sl-orb-title>Общий результат</strong>
+          <p data-sl-orb-body>Наведите на любую сторону слева — увидите, как её запрос становится частью общего проекта.</p>
+        </div>
+      </div>
+    </div></article><article class="sl-card"><div class="sl-meta"><span class="sl-badge"><i></i>Вариант Г</span><h2>Один чертёж — 5 слоёв кальки</h2><p>Самый архитектурный ход: показываем минималистичный план одного сквера и переключаем, как на него смотрят заказчик, жители, бизнес, строители и эксплуатация.</p></div>
+    <div class="sl-stage sl-plan" data-sl-plan data-active-layer="all">
+      <div class="chips sl-plan-chips" role="group" aria-label="Слои проекта"><button type="button" class="is-active" data-layer="all" data-tip="Все 5 слоёв работают одновременно на одном чертеже — так рождается живое пространство." data-no-marker>Всё вместе · REIKA</button><button type="button" data-layer="client" data-tip="Слышим стратегию и задачи развития территории — переводим их в реализуемый проект и понятные этапы." data-no-marker>Заказчик</button><button type="button" data-layer="residents" data-tip="Постоянно спрашиваем горожан, изучаем реальные маршруты и закладываем сценарии повседневной жизни." data-no-marker>Жители</button><button type="button" data-layer="business" data-tip="Учитываем кафе, прокат и локальную коммерцию, чтобы они органично жили в среде и оживляли место." data-no-marker>Бизнес</button><button type="button" data-layer="builders" data-tip="Чертим так, чтобы узлы и покрытия были технологичны, понятны на стройке и точно воплощались в жизнь." data-no-marker>Строители</button><button type="button" data-layer="ops" data-tip="Продумываем свет, долговечные материалы и проезд уборочной техники, чтобы объект удобно жил долгие годы." data-no-marker>Эксплуатация</button></div>
+      <div class="sl-plan-canvas">
+        <svg viewBox="0 0 640 340" class="sl-plan-svg" role="img" aria-label="Архитектурный план-схема сквера по слоям">
+          <!-- Base subtle grid -->
+          <g class="pl-base">
+            <rect x="24" y="20" width="592" height="300" fill="#ffffff" stroke="rgba(64,49,61,.12)" stroke-width="1"/>
+            <line x1="24" y1="170" x2="616" y2="170" stroke="rgba(64,49,61,.05)" stroke-dasharray="4 6"/>
+            <line x1="320" y1="20" x2="320" y2="320" stroke="rgba(64,49,61,.05)" stroke-dasharray="4 6"/>
+          </g>
+          <!-- Layer 1: Client (boundaries, phasing, master zones) -->
+          <g class="pl-layer" data-pl="client">
+            <rect x="44" y="38" width="552" height="264" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>
+            <line x1="340" y1="38" x2="340" y2="302" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <text x="60" y="60" class="pl-lbl">ОЧЕРЕДЬ 1 · СКВЕР И ВХОД</text>
+            <text x="356" y="60" class="pl-lbl">ОЧЕРЕДЬ 2 · ТИХАЯ ЗОНА</text>
+          </g>
+          <!-- Layer 4: Builders (paving modules, nodes, drainage axes) -->
+          <g class="pl-layer" data-pl="builders">
+            <path d="M84,268 L220,210 L420,210 L554,132" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="square" opacity=".2"/>
+            <path d="M84,268 L220,210 L420,210 L554,132" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 6"/>
+            <rect x="206" y="196" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="406" y="196" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <text x="206" y="242" class="pl-lbl">УЗЕЛ МОЩЕНИЯ A-01</text>
+          </g>
+          <!-- Layer 2: Residents (curving paths, trees, play zone, benches) -->
+          <g class="pl-layer" data-pl="residents">
+            <path d="M64,250 C140,160 220,115 320,150 C410,182 470,255 574,230" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle cx="155" cy="145" r="34" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="495" cy="225" r="24" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="536" cy="246" r="18" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="110" cy="108" r="16" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.5"/>
+            <text x="155" y="149" text-anchor="middle" class="pl-lbl">ИГРОВАЯ</text>
+            <text x="495" y="268" text-anchor="middle" class="pl-lbl">ТЕНЬ И ТИХИЙ ОТДЫХ</text>
+          </g>
+          <!-- Layer 3: Business (cafe pavilion + terrace) -->
+          <g class="pl-layer" data-pl="business">
+            <rect x="275" y="92" width="106" height="58" fill="currentColor" opacity=".24" stroke="currentColor" stroke-width="2"/>
+            <rect x="381" y="102" width="54" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="328" y="125" text-anchor="middle" class="pl-lbl">ПАВИЛЬОН КАФЕ</text>
+            <text x="408" y="130" text-anchor="middle" class="pl-lbl">ТЕРРАСА</text>
+          </g>
+          <!-- Layer 5: Operations (lighting poles + winter cleaning route) -->
+          <g class="pl-layer" data-pl="ops">
+            <path d="M56,282 L584,282" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="10 5"/>
+            <circle cx="120" cy="215" r="6" fill="currentColor"/>
+            <circle cx="250" cy="175" r="6" fill="currentColor"/>
+            <circle cx="385" cy="175" r="6" fill="currentColor"/>
+            <circle cx="510" cy="145" r="6" fill="currentColor"/>
+            <text x="320" y="296" text-anchor="middle" class="pl-lbl">ПРОЕЗД УБОРКИ И ОПОРЫ ОСВЕЩЕНИЯ</text>
+          </g>
+        </svg>
+      </div>
+      <p class="sl-note" data-sl-plan-note>Все 5 слоёв работают одновременно на одном чертеже — так рождается живое пространство.</p>
+    </div></article></div></section><script>
+    (() => {
+      // Variants A & B
+      document.querySelectorAll('[data-sl-box]').forEach(box => {
+        const items = [...box.querySelectorAll('[data-sl]')];
+        const note = box.querySelector('[data-sl-note]');
+        const def = note.dataset.default;
+        const set = (id) => {
+          box.classList.toggle('has-focus', Boolean(id));
+          items.forEach(el => el.classList.toggle('is-active', el.dataset.sl === id));
+          const hit = items.find(el => el.dataset.sl === id);
+          note.textContent = hit ? hit.dataset.tip : def;
+        };
+        items.forEach(el => {
+          el.addEventListener('pointerenter', () => set(el.dataset.sl));
+          el.addEventListener('focus', () => set(el.dataset.sl));
+          el.addEventListener('click', () => set(el.classList.contains('is-active') ? '' : el.dataset.sl));
+        });
+        box.addEventListener('pointerleave', () => set(''));
+      });
+      // Variant C
+      document.querySelectorAll('[data-sl-pills]').forEach(box => {
+        const pills = [...box.querySelectorAll('.sl-pill')];
+        const arcs = [...box.querySelectorAll('.sl-arc')];
+        const tEl = box.querySelector('[data-sl-orb-title]');
+        const bEl = box.querySelector('[data-sl-orb-body]');
+        const defT = tEl.textContent, defB = bEl.textContent;
+        const set = (id) => {
+          box.classList.toggle('has-focus', Boolean(id));
+          pills.forEach(p => p.classList.toggle('is-active', p.dataset.sl === id));
+          arcs.forEach(a => a.classList.toggle('is-active', a.dataset.sl === id));
+          const hit = pills.find(p => p.dataset.sl === id);
+          tEl.textContent = hit ? hit.dataset.title : defT;
+          bEl.textContent = hit ? hit.dataset.tip : defB;
+        };
+        pills.forEach(p => {
+          p.addEventListener('pointerenter', () => set(p.dataset.sl));
+          p.addEventListener('click', () => set(p.classList.contains('is-active') ? '' : p.dataset.sl));
+        });
+        box.addEventListener('pointerleave', () => set(''));
+      });
+      // Variant D
+      document.querySelectorAll('[data-sl-plan]').forEach(box => {
+        const btns = [...box.querySelectorAll('[data-layer]')];
+        const note = box.querySelector('[data-sl-plan-note]');
+        const set = (btn) => {
+          box.dataset.activeLayer = btn.dataset.layer;
+          btns.forEach(b => b.classList.toggle('is-active', b === btn));
+          note.textContent = btn.dataset.tip;
+        };
+        btns.forEach(b => {
+          b.addEventListener('pointerenter', () => set(b));
+          b.addEventListener('click', () => set(b));
+        });
+      });
+    })();
+    </script></main><footer class="foot compact"><div class="wrap"><div class="foot-info"><div class="netstrip"><strong>Соцсети</strong><div><button type="button" data-net="MAX" title="Ссылка на профиль пока не добавлена">MAX</button><button type="button" data-net="ВКонтакте" title="Ссылка на профиль пока не добавлена">ВКонтакте</button><button type="button" data-net="Pinterest" title="Ссылка на профиль пока не добавлена">Pinterest</button><button type="button" data-net="Behance" title="Ссылка на профиль пока не добавлена">Behance</button><button type="button" data-net="Telegram" title="Ссылка на профиль пока не добавлена">Telegram</button></div><span class="net-status" role="status"></span></div><div class="footer-address"><strong>Контакты бюро</strong><a href="mailto:info@reika.black">info@reika.black</a><a href="tel:+74951203116">+7 (495) 120-31-16</a><a class="bureau-address" href="https://yandex.ru/maps/?ll=37.662910%2C55.744470&z=17&pt=37.662910%2C55.744470%2Cpm2gnm" target="_blank" rel="noopener">109004, г. Москва, ул. Александра Солженицына, д. 23А, стр. 4</a></div></div><div class="footbase"><span>© 2026 ООО «Рейка» · проектное бюро с 2019 года</span><div><a class="legal-link" href="/privacy/">Политика конфиденциальности</a></div></div></div></footer></body></html>
