@@ -1,0 +1,167 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#40313d"><title>Витрина анимаций — РЕЙКА</title><link rel="icon" href="/assets/favicon.svg?v=2"><link rel="stylesheet" href="/tokens/fonts.css"><link rel="stylesheet" href="/review.css?v=266"><link rel="stylesheet" href="/mobile.css?v=238"><script defer src="/review.js?v=261"></script><script defer src="/reika-motion.js?v=238"></script><script defer src="/restore-motion.js"></script><script defer src="/seasonal-snow.js?v=2"></script><link rel="alternate" hreflang="ru" href="/motion/"><link rel="alternate" hreflang="en" href="/en/motion/"></head><body class="edition"><a href="#content" class="skip">К содержанию</a><header class="mast"><div class="bar"></div><div class="wrap navrow"><a class="brand" href="/"><span class="rkmark" aria-hidden="true"><i data-wordmark-dot></i></span><span class="sr">РЕЙКА · на главную</span></a><nav aria-label="Основная навигация"><a href="/about/" ><span data-navlink-text>О бюро</span></a><a href="/projects/" ><span data-navlink-text>Проекты</span></a><a href="/cooperation/" ><span data-navlink-text>Вместе</span></a><a href="/blog/" ><span data-navlink-text>Редакция</span></a></nav><div class="locale" role="group" aria-label="Язык"><button class="locale-current" type="button" lang="ru" aria-current="true" aria-controls="locale-other" aria-label="Текущий язык: русский. Сменить язык">RU</button><a class="locale-other" id="locale-other" href="/en/motion/" hreflang="en" lang="en" aria-label="English version of this page">EN</a></div><a class="pill bead navcta" href="/contacts/">Обсудить проект <b aria-hidden="true"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></div></header><main id="content">
+<div class="motion-page">
+  <div class="pagehead wrap"><span class="eyebrow">Дизайн-система · Motion-гайд</span><h1>Анимации и интерактивы РЕЙКИ</h1><p>Служебная витрина для согласования единой системы движения. Страница скрыта из основного меню — все элементы ниже живые, наводите и кликайте.</p></div>
+
+  <section class="wrap motion-group">
+    <div class="motion-group-head">
+      <div>
+        <h2>1. Шапка и фирменные точки</h2>
+        <p>В шапке сверху — фирменная рамка-прицел на пунктах меню и живой мячик логотипа <strong>.REIKA</strong>. Ниже — интерактивная точка в заголовке.</p>
+      </div>
+      <span class="motion-badge">Внедрено</span>
+    </div>
+    <div class="motion-cards">
+      <div class="motion-box">
+        <small>Логотип в шапке · наведите</small>
+        <div class="motion-row">
+          <a class="brand" href="#dot-logo" onclick="return false" data-no-marker>
+            <span class="rkmark" aria-hidden="true"><i data-wordmark-dot></i>REIKA</span>
+          </a>
+        </div>
+        <p>Зелёная точка в логотипе упруго подпрыгивает при наведении — в рифму с прыгающей точкой большого логотипа в подвале.</p>
+      </div>
+      <div class="motion-box dark">
+        <small>Точка в главном заголовке · наведите или кликните</small>
+        <div class="motion-dot-stage">
+          <span>развития</span><span class="motion-demo-dot" title="Наведи или кликни"></span>
+        </div>
+        <p>Салатовая точка больше не статична — игриво отскакивает при наведении и клике, не мешая чтению.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap motion-group">
+    <div class="motion-group-head">
+      <div>
+        <h2>2. Текстовые ссылки — сравнение вариантов</h2>
+        <p>Вопрос к утверждению: оставляем ли чёрное подчёркивание под ссылками со стрелкой <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg>, или стрелка сама показывает кликабельность, а при наведении работает чистый маркер?</p>
+      </div>
+      <span class="motion-badge alt">Нужно выбрать А или Б</span>
+    </div>
+    <div class="motion-cards">
+      <div class="motion-box">
+        <small>Вариант А · Рекомендация (маркер + стрелка <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg> без линии)</small>
+        <div class="motion-row">
+          <a class="motion-clean-link" href="#demo-a1" onclick="return false">Все проекты <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+          <a class="motion-clean-link" href="#demo-a2" onclick="return false">Щёлковский городской парк <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        </div>
+        <p>Стрелка <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg> сразу считывается как переход, а лаймовый маркер при наведении не спорит с чёрной чертой снизу.</p>
+      </div>
+      <div class="motion-box">
+        <small>Вариант Б · Как сейчас (маркер поверх подчёркивания)</small>
+        <div class="motion-row">
+          <a class="line marker-link" href="#demo-b1" onclick="return false">Все проекты <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+          <a class="line marker-link" href="#demo-b2" onclick="return false">Щёлковский городской парк <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        </div>
+        <p>Чёрная линия подчёркивания видна всегда; при наведении поверх неё выезжает салатовый маркер.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap motion-group">
+    <div class="motion-group-head">
+      <div>
+        <h2>3. Кнопки CTA, соцсети и чипсы-фильтры</h2>
+        <p>Исправлен баг в разделе Блог: маркер больше не рисуется поверх круглых чипсов. Кнопки с бусинками приводятся к единому правилу контраста.</p>
+      </div>
+      <span class="motion-badge">Баг чипсов исправлен</span>
+    </div>
+    <div class="motion-cards">
+      <div class="motion-box">
+        <small>Чипсы-фильтры (Блог и Проекты) · без маркера</small>
+        <div class="chips" role="group" aria-label="Демо-фильтры">
+          <button type="button" data-topic="" aria-pressed="true" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===this)))">Все темы</button>
+          <button type="button" data-topic="climate" aria-pressed="false" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===this)))">Климат и город</button>
+          <button type="button" data-topic="gfx" aria-pressed="false" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===this)))">Графика в городе</button>
+          <button type="button" data-topic="play" aria-pressed="false" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===this)))">Игровые пространства</button>
+        </div>
+        <p>Чистое переключение без двойного салатового маркера поверх текста.</p>
+      </div>
+      <div class="motion-box dark">
+        <small>Главная CTA-кнопка и плашки соцсетей на тёмном фоне</small>
+        <div class="motion-row">
+          <a class="pill bead" href="/contacts/" data-no-marker>Обсудить проект <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+          <a class="round bead" href="#top" onclick="return false" aria-label="Стрелка вниз" data-no-marker>↓</a>
+        </div>
+        <div class="netstrip">
+          <strong>Соцсети (заглушки — кликните любую)</strong>
+          <div>
+            <button type="button" data-net="MAX">MAX</button>
+            <button type="button" data-net="ВКонтакте">ВКонтакте</button>
+            <button type="button" data-net="Telegram">Telegram</button>
+            <button type="button" data-net="Pinterest">Pinterest</button>
+            <button type="button" data-net="Behance">Behance</button>
+          </div>
+          <span class="net-status" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap motion-group">
+    <div class="motion-group-head">
+      <div>
+        <h2>4. Карточки: единый зум vs старый плюсик</h2>
+        <p>Предлагаем убрать плюсик «+» и выезжающую шторку в Блоге, чтобы вся карточка была кликабельной, а короткий анонс был виден сразу.</p>
+      </div>
+      <span class="motion-badge alt">Сравнение для Блога</span>
+    </div>
+    <div class="motion-cards">
+      <div class="motion-box">
+        <small>Предлагаемый стандарт · мягкий зум + вся карточка кликабельна</small>
+        <article class="pc demo-card">
+          <a href="/blog/seasons/" data-no-marker>
+            <div class="pic"><img class="" src="/assets/ledovaya/viz-katok.jpg" alt="Летом в тени, зимой на льду" loading="lazy" decoding="async"></div>
+            <small>20 ноября 2026 · Климат и город</small>
+            <h3>Летом в тени, зимой на льду <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></h3>
+            <p>Как замечания жителей о жаре и ветре помогли спроектировать площадь у Ледового дворца.</p>
+          </a>
+        </article>
+      </div>
+      <div class="motion-box">
+        <small>Как было в Блоге · плюсик + шторка (наведите или нажмите +)</small>
+        <article class="issue-tile issue-reveal-card demo-card">
+          <div class="issue-img">
+            <img class="" src="/assets/ledovaya/viz-katok.jpg" alt="Летом в тени, зимой на льду" loading="lazy" decoding="async">
+            <button class="issue-toggle" type="button" aria-label="Кратко о статье" aria-controls="demo-shutter" aria-expanded="false"></button>
+            <div class="issue-details" id="demo-shutter"><p>Краткий текст спрятан за плюсиком — непонятно, кликать по плюсу, картинке или заголовку.</p></div>
+          </div>
+          <div class="issue-heading">
+            <p class="issue-meta"><time datetime="2026-11-20">20 ноября 2026</time><span>Климат и город</span></p>
+            <h3><a href="/blog/seasons/">Летом в тени, зимой на льду <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap motion-group">
+    <div class="motion-group-head">
+      <div>
+        <h2>5. Рисованные акценты и «кнопка-блоха»</h2>
+        <p>Звёздочке в Hero возвращена живая мелковaя рисовка из спрайта (до отрисовки единого авторского набора Викой). Кнопка-«блоха» оставлена только на главной странице.</p>
+      </div>
+      <span class="motion-badge">Внедрено</span>
+    </div>
+    <div class="motion-cards">
+      <div class="motion-box dark">
+        <small>Рисованная звёздочка (наведите / кликните) и сердечко</small>
+        <div class="motion-row">
+          <button class="star" type="button" aria-label="Покрутить звёздочку" onclick="this.classList.remove('tw');void this.offsetWidth;this.classList.add('tw')"><span class="star-drawn" aria-hidden="true"></span></button>
+          <span class="demo-heart" aria-label="Сердечко"></span>
+        </div>
+        <p>Оба значка пока берутся из текущих спрайтов; после отрисовки Викой подменим их на чистые авторские SVG одной толщины линии.</p>
+      </div>
+      <div class="motion-box">
+        <small>Логика кнопки-«блохи» по сайту</small>
+        <p><strong>На главной (/ и /en/):</strong> кнопка живёт в шапке, при скролле отрывается в правый нижний угол и возвращается в подвал — работает как вау-акцент первого экрана.</p>
+        <p><strong>На всех внутренних страницах (Проекты, Кейсы, О бюро, Блог):</strong> «блоха» отключена. Кнопка спокойно закреплена в липкой шапке сверху и не отвлекает от чтения кейсов.</p>
+        <div class="motion-row">
+          <a class="line marker-link" href="/">Проверить на главной <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+          <a class="line marker-link" href="/projects/">Проверить в Проектах <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main><footer class="foot compact"><div class="wrap"><div class="foot-info"><div class="netstrip"><strong>Соцсети</strong><div><button type="button" data-net="MAX" title="Ссылка на профиль пока не добавлена">MAX</button><button type="button" data-net="ВКонтакте" title="Ссылка на профиль пока не добавлена">ВКонтакте</button><button type="button" data-net="Pinterest" title="Ссылка на профиль пока не добавлена">Pinterest</button><button type="button" data-net="Behance" title="Ссылка на профиль пока не добавлена">Behance</button><button type="button" data-net="Telegram" title="Ссылка на профиль пока не добавлена">Telegram</button></div><span class="net-status" role="status"></span></div><div class="footer-address"><strong>Контакты бюро</strong><a href="mailto:info@reika.black">info@reika.black</a><a href="tel:+74951203116">+7 (495) 120-31-16</a><a class="bureau-address" href="https://yandex.ru/maps/?ll=37.662910%2C55.744470&z=17&pt=37.662910%2C55.744470%2Cpm2gnm" target="_blank" rel="noopener">109004, г. Москва, ул. Александра Солженицына, д. 23А, стр. 4</a></div></div><div class="footbase"><span>© 2026 ООО «Рейка» · проектное бюро с 2019 года</span><div><a class="legal-link" href="/privacy/">Политика конфиденциальности</a></div></div></div></footer></body></html>

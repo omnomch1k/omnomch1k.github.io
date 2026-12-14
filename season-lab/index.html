@@ -1,0 +1,367 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#40313d"><title>Конфигуратор сезонных эффектов — РЕЙКА</title><link rel="icon" href="/assets/favicon.svg?v=2"><link rel="stylesheet" href="/tokens/fonts.css"><link rel="stylesheet" href="/review.css?v=266"><link rel="stylesheet" href="/mobile.css?v=238"><script defer src="/review.js?v=261"></script><script defer src="/reika-motion.js?v=238"></script><script defer src="/restore-motion.js"></script><script defer src="/seasonal-snow.js?v=2"></script><link rel="alternate" hreflang="ru" href="/season-lab/"><link rel="alternate" hreflang="en" href="/en/season-lab/"></head><body class="edition"><a href="#content" class="skip">К содержанию</a><header class="mast"><div class="bar"></div><div class="wrap navrow"><a class="brand" href="/"><span class="rkmark" aria-hidden="true"><i data-wordmark-dot></i></span><span class="sr">РЕЙКА · на главную</span></a><nav aria-label="Основная навигация"><a href="/about/" ><span data-navlink-text>О бюро</span></a><a href="/projects/" ><span data-navlink-text>Проекты</span></a><a href="/cooperation/" ><span data-navlink-text>Вместе</span></a><a href="/blog/" ><span data-navlink-text>Редакция</span></a></nav><div class="locale" role="group" aria-label="Язык"><button class="locale-current" type="button" lang="ru" aria-current="true" aria-controls="locale-other" aria-label="Текущий язык: русский. Сменить язык">RU</button><a class="locale-other" id="locale-other" href="/en/season-lab/" hreflang="en" lang="en" aria-label="English version of this page">EN</a></div><a class="pill bead navcta" href="/contacts/">Обсудить проект <b aria-hidden="true"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></div></header><main id="content">
+<style>
+.slab-head{padding-block:clamp(28px,4vw,54px) 16px;max-width:1020px}
+.slab-head h1{font-size:clamp(32px,4.2vw,60px);font-weight:540;line-height:1.04;letter-spacing:-.028em;margin:0 0 12px}
+.slab-head p{font-size:clamp(15.5px,1.3vw,18.5px);line-height:1.55;color:var(--stone);max-width:70ch;margin:0}
+.slab-bar{
+ position:sticky;top:77px;z-index:92;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+ border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:14px 0;margin-top:18px;
+}
+.slab-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.slab-presets{display:flex;flex-wrap:wrap;gap:8px}
+.slab-btn{
+ padding:9px 16px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--ri);
+ font:520 13.5px/1.2 var(--inter);cursor:pointer;text-decoration:none!important;background-image:none!important;
+ transition:background var(--dur-state) var(--ease-out),border-color var(--dur-state) var(--ease-out),color var(--dur-state) var(--ease-out);
+}
+.slab-btn:hover{border-color:var(--pl)}
+.slab-btn[aria-pressed="true"]{background:var(--li);border-color:var(--li);color:var(--pl);font-weight:600}
+.slab-tuners{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:12px;padding-top:12px;border-top:1px solid #eeecf6;font:500 13px/1.2 var(--inter);color:var(--stone)}
+.slab-group{display:inline-flex;align-items:center;gap:6px}
+.slab-group span{margin-right:4px;color:var(--pl)}
+.slab-mini{
+ padding:5px 11px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--ri);
+ font:500 12.5px/1.2 var(--inter);cursor:pointer;text-decoration:none!important;background-image:none!important;
+}
+.slab-mini[aria-pressed="true"]{background:var(--pl);border-color:var(--pl);color:#fff}
+.slab-upload{
+ display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px dashed var(--pl);border-radius:999px;
+ background:var(--lav);color:var(--pl);font:550 12.5px/1.2 var(--inter);cursor:pointer;
+}
+.slab-upload input{display:none}
+.slab-status{
+ margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:500 13px/1.2 var(--inter);color:var(--pl);
+}
+.slab-status i{width:9px;height:9px;border-radius:50%;background:var(--li);display:inline-block}
+.slab-status.is-clear i{background:#ccc7d0}
+.slab-desc{
+ margin:22px 0 26px;padding:18px 22px;background:var(--lav);border-left:4px solid var(--li);
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;
+}
+.slab-desc p{margin:0;font:400 15.5px/1.5 var(--inter);color:var(--pl);max-width:74ch}
+.slab-stage{margin-bottom:56px}
+.slab-stage .hero{height:clamp(440px,58vh,620px)}
+.slab-white-test{
+ margin-top:34px;padding:clamp(28px,4vw,52px);border:1px solid var(--hair);background:#fff;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
+}
+.slab-white-test h3{margin:0 0 8px;font:540 20px/1.2 var(--inter)}
+.slab-white-test p{margin:0;font:400 15px/1.5 var(--inter);color:var(--stone)}
+@media(max-width:860px){.slab-white-test{grid-template-columns:1fr}.slab-status{margin-left:0}}
+</style>
+<header class="wrap slab-head"><h1>Конфигуратор сезонных эффектов</h1><p>Примерка для Лии · выбери пресет ниже, замри на секунду и смахни мышкой. В админке сайта будет тот же самый движок — можно будет менять плотность, размер и загружать любые PNG/SVG от Вики без программистов.</p></header><div class="slab-bar"><div class="wrap"><div class="slab-controls"><div class="slab-presets" role="group" aria-label="Варианты эффекта"><button type="button" class="slab-btn" data-preset="sparks" aria-pressed="true" data-no-marker>1 · Искры ✳ и мячики ●</button><button type="button" class="slab-btn" data-preset="frost_lime" aria-pressed="false" data-no-marker>2 · Белый снег + 10% ✳</button><button type="button" class="slab-btn" data-preset="lights" aria-pressed="false" data-no-marker>3 · Вечерние огни парка</button><button type="button" class="slab-btn" data-preset="confetti" aria-pressed="false" data-no-marker>4 · Конфетти и сердечки</button><button type="button" class="slab-btn" data-preset="classic" aria-pressed="false" data-no-marker>5 · Классический белый снег</button></div><span id="slab-status" class="slab-status"><i></i>Идёт эффект — смахни мышкой, чтобы сдуть</span></div><div class="slab-tuners"><div class="slab-group"><span>Плотность:</span><button type="button" class="slab-mini" data-density="65" aria-pressed="false" data-no-marker>Мало</button><button type="button" class="slab-mini" data-density="120" aria-pressed="true" data-no-marker>Средне</button><button type="button" class="slab-mini" data-density="190" aria-pressed="false" data-no-marker>Щедро</button></div><div class="slab-group"><span>Размер:</span><button type="button" class="slab-mini" data-size="0.75" aria-pressed="false" data-no-marker>Мелко</button><button type="button" class="slab-mini" data-size="1" aria-pressed="true" data-no-marker>Средне</button><button type="button" class="slab-mini" data-size="1.35" aria-pressed="false" data-no-marker>Крупно</button></div><div class="slab-group"><span>Движение:</span><button type="button" class="slab-mini" data-speed="0.65" aria-pressed="false" data-no-marker>Тихо</button><button type="button" class="slab-mini" data-speed="1" aria-pressed="true" data-no-marker>Живо</button></div><label class="slab-upload">Загрузить свою PNG/SVG<input type="file" id="slab-file" accept="image/png,image/svg+xml,image/webp"></label></div></div></div><div class="wrap slab-stage"><div class="slab-desc"><p id="slab-note"></p></div><div class="hero"><img src="/assets/images/hero-shchyolkovo-playground.webp" alt="" class="heroimg is-active"><div class="heroshade"></div><div class="herocopy"><div class="heroey"><span style="color:#fff">Проектное бюро</span><i aria-hidden="true"></i><span style="color:#fff">Благоустройство</span></div><h1>Проектируем среду<br>для счастья<br>и <span class="hero-tail">развития<span class="hero-point">.</span></span></h1><p>За чертежами и расчётами мы всегда видим людей. Делаем парки, скверы, дворы и игровые пространства, в которых им правда хорошо.</p></div></div><div class="slab-white-test"><div><h3>Проверка на белом фоне</h3><p>Здесь видно, не превращается ли эффект в «грязь» на светлых секциях сайта и не мешает ли читать текст.</p></div><div><h3>Проверка смахивания</h3><p>Проведи мышкой по диагонали — частицы должны красиво закручиваться в вихрь и освобождать экран, а через 2 секунды мягко возвращаться.</p></div><div><h3>Смена сезона без разрабов</h3><p>Нажми «Загрузить свою PNG/SVG» в панели сверху и выбери любую картинку — она сразу полетит по экрану, как в будущей админке.</p></div></div></div>
+<script>
+(() => {
+  'use strict';
+  // Turn off default site snow on this configurator page so only the chosen preset runs
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.ReikaSeason) window.ReikaSeason.configure({ enabled: false });
+  });
+
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:88;';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let W = 0, H = 0, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const NOTES = {
+    sparks: 'Фаворит · 100% ДНК РЕЙКИ: вместо шаблонных снежинок летят наши фирменные искры ✳ и точки-мячики ● в белом, лавандовом и редком лайме. Считывается и как зима, и как авторская графика бюро.',
+    frost_lime: '90% чистого белого снега с морозным ореолом + 10% наших лаймовых звёздочек ✳ — безошибочный зимний снегопад, внутри которого аккуратно «подмигивает» бренд.',
+    lights: 'Отсылка к светодизайну РЕЙКИ: мягкие тёплые боке-огоньки и светлячки, как вечерние фонари в Яблоневом сквере. От движения мышки разлетаются в стороны.',
+    confetti: 'Игривый праздничный режим: лёгкие мячики (как точка в .REIKA) и редкие фирменные сердечки из запятых. При смахивании весело кружатся, как бумажное конфетти.',
+    classic: '100% классический чистый белый снег (6-лучевые снежинки и мягкие пушинки в 3 слоя глубины) с лёгким морозным ореолом, чтобы читался и на белых полях.',
+    custom: 'Режим конструктора из админки: прямо сейчас по экрану летит загруженная тобой картинка! Точно так же позже можно загружать осенние листья или графику от Вики без программистов.',
+  };
+
+  // Offscreen sprite builders
+  const makeSprite = (sz, drawFn) => {
+    const c = document.createElement('canvas');
+    const pad = 10, s = sz + pad * 2;
+    c.width = s * 2; c.height = s * 2;
+    const g = c.getContext('2d');
+    g.scale(2, 2); g.translate(s / 2, s / 2);
+    drawFn(g, sz);
+    return c;
+  };
+
+  const crystal = (color, halo, sz) => makeSprite(sz, (g, z) => {
+    g.shadowColor = halo; g.shadowBlur = 4;
+    g.strokeStyle = color; g.fillStyle = color; g.lineCap = 'round';
+    g.lineWidth = Math.max(1.3, z * 0.085);
+    const arm = z * 0.46;
+    for (let i = 0; i < 6; i++) {
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -arm);
+      g.moveTo(0, -arm * 0.55); g.lineTo(-arm * 0.24, -arm * 0.78);
+      g.moveTo(0, -arm * 0.55); g.lineTo(arm * 0.24, -arm * 0.78);
+      g.stroke(); g.rotate(Math.PI / 3);
+    }
+    g.beginPath(); g.arc(0, 0, Math.max(1.3, z * 0.08), 0, Math.PI * 2); g.fill();
+  });
+
+  const asterisk = (color, halo, sz) => makeSprite(sz, (g, z) => {
+    g.shadowColor = halo; g.shadowBlur = 3;
+    g.strokeStyle = color; g.lineCap = 'round';
+    g.lineWidth = Math.max(2.1, z * 0.14);
+    const arm = z * 0.42;
+    for (let i = 0; i < 3; i++) {
+      g.beginPath(); g.moveTo(-arm, 0); g.lineTo(arm, 0); g.stroke();
+      g.rotate(Math.PI / 3);
+    }
+  });
+
+  const dot = (color, halo, sz) => makeSprite(sz, (g, z) => {
+    g.shadowColor = halo; g.shadowBlur = 4;
+    g.fillStyle = color;
+    g.beginPath(); g.arc(0, 0, z * 0.36, 0, Math.PI * 2); g.fill();
+  });
+
+  const bokeh = (inner, outer, sz) => makeSprite(sz, (g, z) => {
+    const r = z * 0.48;
+    const rad = g.createRadialGradient(0, 0, 0, 0, 0, r);
+    rad.addColorStop(0, inner); rad.addColorStop(0.5, outer); rad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rad; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill();
+  });
+
+  const commaHeartImg = new Image();
+  commaHeartImg.src = '/assets/accents/heart-commas.svg?v=4';
+  const heartLilac = makeSprite(20, (g, z) => {
+    g.scale(z / 100, z / 100); g.translate(-50, -48);
+    g.fillStyle = '#c8c0e4';
+    g.shadowColor = 'rgba(120,110,165,.22)'; g.shadowBlur = 3;
+    const p1 = new Path2D('M 48.2 91.5 C 24.5 76.5 7 58.2 7 35.8 C 7 17.5 18.8 6 33.8 6 C 43.2 6 49.4 12.2 49.4 21.8 C 49.4 31.2 42.6 38.2 33.6 38.2 C 30.1 38.2 26.8 37.0 24.4 35.0 C 24.8 49.4 33.4 66.2 48.2 91.5 Z');
+    const p2 = new Path2D('M 51.8 91.5 C 75.5 76.5 93 58.2 93 35.8 C 93 17.5 81.2 6 66.2 6 C 56.8 6 50.6 12.2 50.6 21.8 C 50.6 31.2 57.4 38.2 66.4 38.2 C 69.9 38.2 73.2 37.0 75.6 35.0 C 75.2 49.4 66.6 66.2 51.8 91.5 Z');
+    g.fill(p1); g.fill(p2);
+  });
+  const heartWhite = makeSprite(20, (g, z) => {
+    g.scale(z / 100, z / 100); g.translate(-50, -48);
+    g.fillStyle = '#ffffff';
+    g.shadowColor = 'rgba(130,175,225,.45)'; g.shadowBlur = 4;
+    const p1 = new Path2D('M 48.2 91.5 C 24.5 76.5 7 58.2 7 35.8 C 7 17.5 18.8 6 33.8 6 C 43.2 6 49.4 12.2 49.4 21.8 C 49.4 31.2 42.6 38.2 33.6 38.2 C 30.1 38.2 26.8 37.0 24.4 35.0 C 24.8 49.4 33.4 66.2 48.2 91.5 Z');
+    const p2 = new Path2D('M 51.8 91.5 C 75.5 76.5 93 58.2 93 35.8 C 93 17.5 81.2 6 66.2 6 C 56.8 6 50.6 12.2 50.6 21.8 C 50.6 31.2 57.4 38.2 66.4 38.2 C 69.9 38.2 73.2 37.0 75.6 35.0 C 75.2 49.4 66.6 66.2 51.8 91.5 Z');
+    g.fill(p1); g.fill(p2);
+  });
+
+  const SETS = {
+    sparks: [
+      asterisk('#ffffff', 'rgba(120,165,220,.55)', 22),
+      asterisk('#d1e34b', 'rgba(64,49,61,.18)', 20),
+      asterisk('#cbc4e4', 'rgba(64,49,61,.16)', 18),
+      dot('#ffffff', 'rgba(120,165,220,.55)', 12),
+      dot('#d1e34b', 'rgba(64,49,61,.14)', 11),
+      dot('#eeecf6', 'rgba(110,100,150,.35)', 12),
+    ],
+    frost_lime: [
+      crystal('#ffffff', 'rgba(130,175,225,.55)', 22),
+      crystal('#ffffff', 'rgba(130,175,225,.55)', 16),
+      bokeh('rgba(255,255,255,1)', 'rgba(235,244,255,.85)', 14),
+      crystal('#ffffff', 'rgba(130,175,225,.55)', 19),
+      asterisk('#d1e34b', 'rgba(64,49,61,.2)', 20),
+    ],
+    lights: [
+      bokeh('rgba(255,252,228,1)', 'rgba(255,228,148,.65)', 30),
+      bokeh('rgba(236,248,145,.95)', 'rgba(209,227,75,.45)', 26),
+      bokeh('rgba(255,255,255,.95)', 'rgba(220,214,242,.55)', 22),
+      dot('#fff8cf', 'rgba(220,180,70,.65)', 10),
+    ],
+    confetti: [
+      dot('#d1e34b', 'rgba(64,49,61,.12)', 10),
+      dot('#cbc4e4', 'rgba(110,100,150,.2)', 9),
+      dot('#ffffff', 'rgba(130,175,225,.45)', 9),
+      dot('#e8f296', 'rgba(64,49,61,.1)', 8),
+      'HEART',
+      heartLilac,
+      heartWhite,
+    ],
+    classic: [
+      crystal('#ffffff', 'rgba(130,175,225,.58)', 22),
+      crystal('#ffffff', 'rgba(130,175,225,.58)', 16),
+      bokeh('rgba(255,255,255,1)', 'rgba(235,244,255,.88)', 14),
+    ],
+  };
+
+  let preset = 'sparks';
+  let density = 120;
+  let sizeMul = 1;
+  let speedMul = 1;
+  let customImg = null;
+  let flakes = [];
+  let active = true;
+  let globalAlpha = 0;
+  let idleTimer = 0;
+  let lastX = -1, lastY = -1, lastT = 0, swipeAccum = 0;
+
+  const statusEl = document.getElementById('slab-status');
+  const noteEl = document.getElementById('slab-note');
+
+  const setStatus = (on) => {
+    if (!statusEl) return;
+    statusEl.classList.toggle('is-clear', !on);
+    statusEl.innerHTML = on
+      ? '<i></i>Идёт эффект — смахни мышкой, чтобы сдуть'
+      : '<i></i>Смахнуто — замри на 2 сек, и пойдёт снова';
+  };
+
+  const makeFlake = (randomY) => {
+    const depth = 0.38 + Math.random() * 0.62;
+    const isLights = preset === 'lights';
+    const base = (isLights ? (14 + depth * 22) : (10 + depth * 15)) * sizeMul;
+    return {
+      x: Math.random() * W,
+      y: randomY ? Math.random() * H : (isLights ? H + 20 : -26 - Math.random() * 120),
+      depth,
+      size: base,
+      vy: (isLights ? -(0.3 + depth * 0.65) : (0.45 + depth * 1.1)) * speedMul,
+      vx: (Math.random() - 0.46) * 0.45 * speedMul,
+      phase: Math.random() * Math.PI * 2,
+      phaseSpeed: (0.012 + Math.random() * 0.02) * speedMul,
+      swayAmp: 0.45 + depth * 0.95,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.028 * depth * speedMul,
+      alpha: 0.6 + depth * 0.38,
+      idx: Math.floor(Math.random() * 100),
+      gustX: 0, gustY: 0, spinBoost: 0,
+    };
+  };
+
+  const rebuild = () => {
+    const n = W < 640 ? Math.round(density * 0.55) : density;
+    flakes = Array.from({ length: n }, () => makeFlake(true));
+    active = true;
+    swipeAccum = 0;
+    setStatus(true);
+    if (noteEl) noteEl.textContent = NOTES[preset] || '';
+  };
+  rebuild();
+
+  const scheduleReturn = () => {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      active = true; swipeAccum = 0; setStatus(true);
+    }, 2000);
+  };
+
+  window.addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    // Don't disperse while clicking controls in the sticky bar
+    if (e.target && e.target.closest && e.target.closest('.slab-bar')) return;
+    if (lastX >= 0 && (active || globalAlpha > 0.02)) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      const dt = Math.max(8, now - lastT);
+      const distMove = Math.hypot(dx, dy);
+      const speed = distMove / dt;
+      const radius = 290, dirX = dx / dt, dirY = dy / dt;
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        const rx = f.x - e.clientX, ry = f.y - e.clientY;
+        const d = Math.hypot(rx, ry);
+        if (d < radius) {
+          const force = Math.pow(1 - d / radius, 1.5) * Math.min(2.6, speed * 1.45);
+          const swirlX = -ry / (d + 18) * force * 2.2;
+          const swirlY = rx / (d + 18) * force * 2.2;
+          f.gustX += (dirX * 12 * force + swirlX) * (0.65 + f.depth * 0.55);
+          f.gustY += (dirY * 9 * force + swirlY - 1.2 * force) * (0.65 + f.depth * 0.55);
+          f.spinBoost += (dirX > 0 ? 1 : -1) * force * 0.14;
+        }
+      }
+      if (speed > 0.28) swipeAccum += distMove;
+      if (swipeAccum > 170 && active) {
+        active = false; setStatus(false);
+        const sweepX = Math.max(-18, Math.min(18, dirX * 14));
+        const sweepY = Math.max(-10, Math.min(8, dirY * 8 - 3.2));
+        flakes.forEach(f => {
+          f.gustX += sweepX * (0.45 + Math.random() * 0.8) * f.depth;
+          f.gustY += sweepY * (0.45 + Math.random() * 0.8) - Math.random() * 2.5;
+          f.spinBoost += (Math.random() - 0.5) * 0.25;
+        });
+      }
+    }
+    lastX = e.clientX; lastY = e.clientY; lastT = now;
+    scheduleReturn();
+  }, { passive: true });
+
+  const tick = () => {
+    const target = active ? 1 : 0;
+    globalAlpha += (target - globalAlpha) * (active ? 0.05 : 0.03);
+    ctx.clearRect(0, 0, W, H);
+    if (globalAlpha > 0.008) {
+      const list = SETS[preset] || SETS.sparks;
+      const isLights = preset === 'lights';
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += f.phaseSpeed;
+        f.rot += f.rotSpeed + f.spinBoost;
+        f.spinBoost *= 0.94;
+        f.x += f.vx + Math.sin(f.phase) * f.swayAmp + f.gustX;
+        f.y += f.vy + f.gustY;
+        f.gustX *= 0.955; f.gustY *= 0.955;
+        if (active) {
+          if (!isLights && f.y > H + 32) { f.y = -24; f.x = Math.random() * W; f.gustX = 0; f.gustY = 0; }
+          if (isLights && f.y < -32) { f.y = H + 24; f.x = Math.random() * W; f.gustX = 0; f.gustY = 0; }
+          if (f.x < -36) f.x = W + 30;
+          if (f.x > W + 36) f.x = -30;
+        }
+        let sp = preset === 'custom' && customImg ? customImg : list[f.idx % list.length];
+        if (sp === 'HEART') sp = commaHeartImg;
+        if (!sp || (sp instanceof HTMLImageElement && (!sp.complete || !sp.naturalWidth))) continue;
+        ctx.save();
+        ctx.globalAlpha = f.alpha * globalAlpha * (isLights ? (0.65 + 0.35 * Math.sin(f.phase * 1.4)) : 1);
+        ctx.translate(f.x, f.y);
+        if (!isLights) ctx.rotate(f.rot);
+        const drawSz = (preset === 'confetti' ? f.size * 0.72 : f.size);
+        ctx.drawImage(sp, -drawSz / 2, -drawSz / 2, drawSz, drawSz);
+        ctx.restore();
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // Wire buttons
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-preset]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    preset = b.dataset.preset;
+    rebuild();
+  }));
+  document.querySelectorAll('[data-density]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-density]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    density = Number(b.dataset.density);
+    rebuild();
+  }));
+  document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    sizeMul = Number(b.dataset.size);
+    rebuild();
+  }));
+  document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-speed]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    speedMul = Number(b.dataset.speed);
+    rebuild();
+  }));
+  const fileIn = document.getElementById('slab-file');
+  if (fileIn) {
+    fileIn.addEventListener('change', () => {
+      const f = fileIn.files && fileIn.files[0];
+      if (!f) return;
+      const im = new Image();
+      im.onload = () => {
+        customImg = im;
+        preset = 'custom';
+        document.querySelectorAll('[data-preset]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        rebuild();
+      };
+      im.src = URL.createObjectURL(f);
+    });
+  }
+})();
+</script>
+</main><footer class="foot compact"><div class="wrap"><div class="foot-info"><div class="netstrip"><strong>Соцсети</strong><div><button type="button" data-net="MAX" title="Ссылка на профиль пока не добавлена">MAX</button><button type="button" data-net="ВКонтакте" title="Ссылка на профиль пока не добавлена">ВКонтакте</button><button type="button" data-net="Pinterest" title="Ссылка на профиль пока не добавлена">Pinterest</button><button type="button" data-net="Behance" title="Ссылка на профиль пока не добавлена">Behance</button><button type="button" data-net="Telegram" title="Ссылка на профиль пока не добавлена">Telegram</button></div><span class="net-status" role="status"></span></div><div class="footer-address"><strong>Контакты бюро</strong><a href="mailto:info@reika.black">info@reika.black</a><a href="tel:+74951203116">+7 (495) 120-31-16</a><a class="bureau-address" href="https://yandex.ru/maps/?ll=37.662910%2C55.744470&z=17&pt=37.662910%2C55.744470%2Cpm2gnm" target="_blank" rel="noopener">109004, г. Москва, ул. Александра Солженицына, д. 23А, стр. 4</a></div></div><div class="footbase"><span>© 2026 ООО «Рейка» · проектное бюро с 2019 года</span><div><a class="legal-link" href="/privacy/">Политика конфиденциальности</a></div></div></div></footer></body></html>

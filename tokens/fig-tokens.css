@@ -1,0 +1,155 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --action-fill: var(--base-green); /* @kind color */
+  --base-black: rgb(0,0,0); /* @kind color */
+  --base-blue-deep: rgb(53,98,224); /* @kind color */
+  --base-blue: rgb(65,152,190); /* @kind color */
+  --base-green-light: rgb(171,207,139); /* @kind color */
+  --base-green: rgb(143,190,65); /* @kind color */
+  --base-grey-5d: rgb(93,93,93); /* @kind color */
+  --base-grey-c0: rgb(192,192,192); /* @kind color */
+  --base-grey-e2: rgb(226,226,226); /* @kind color */
+  --base-orange: rgb(253,153,81); /* @kind color */
+  --base-pink: rgb(233,130,243); /* @kind color */
+  --base-slate: rgb(80,91,108); /* @kind color */
+  --base-white: rgb(255,255,255); /* @kind color */
+  --base-yellow: rgb(254,204,70); /* @kind color */
+  --bg-accent: var(--base-green); /* @kind color */
+  --bg-inset: var(--base-grey-e2); /* @kind color */
+  --bg-page: var(--base-white); /* @kind color */
+  --bg-placeholder: var(--base-grey-c0); /* @kind color */
+  --color-border-default: var(--palette-line); /* @kind color */
+  --color-border-inverse: var(--palette-lavender-light); /* @kind color */
+  --color-border-strong: var(--palette-muted); /* @kind color */
+  --color-chart-primary: var(--palette-lime); /* @kind color */
+  --color-chart-secondary: var(--palette-lavender); /* @kind color */
+  --color-chart-tertiary: var(--palette-stone); /* @kind color */
+  --color-icon-accent: var(--palette-lime); /* @kind color */
+  --color-surface-accent: var(--palette-lime); /* @kind color */
+  --color-surface-default: var(--palette-white); /* @kind color */
+  --color-surface-inverse: var(--palette-ink); /* @kind color */
+  --color-surface-soft: var(--palette-lavender-light); /* @kind color */
+  --color-text-accent: var(--palette-lime); /* @kind color */
+  --color-text-default: var(--palette-ink); /* @kind color */
+  --color-text-inverse: var(--palette-lavender-light); /* @kind color */
+  --color-text-secondary: var(--palette-muted); /* @kind color */
+  --line-hairline: var(--base-slate); /* @kind color */
+  --palette-black: rgb(0,0,0); /* @kind color */
+  --palette-blue-gray: rgb(80,91,108); /* @kind color */
+  --palette-data-blue: rgb(125,156,234); /* @kind color */
+  --palette-data-green: rgb(37,84,56); /* @kind color */
+  --palette-data-leaf: rgb(150,196,110); /* @kind color */
+  --palette-data-orange: rgb(255,111,67); /* @kind color */
+  --palette-data-yellow: rgb(239,193,0); /* @kind color */
+  --palette-ink: rgb(64,49,61); /* @kind color */
+  --palette-lavender-light: rgb(247,245,255); /* @kind color */
+  --palette-lavender: rgb(149,133,212); /* @kind color */
+  --palette-lime-soft: rgb(228,238,156); /* @kind color */
+  --palette-lime: rgb(209,227,75); /* @kind color */
+  --palette-line: rgb(233,230,237); /* @kind color */
+  --palette-muted: rgb(110,98,112); /* @kind color */
+  --palette-stone: rgb(116,106,118); /* @kind color */
+  --palette-white: rgb(255,255,255); /* @kind color */
+  --radius-medium: 24;
+  --radius-pill-2: 47;
+  --radius-pill: 47;
+  --radius-small: 5;
+  --space-2: 8;
+  --space-3: 12;
+  --space-4: 17;
+  --space-5: 24;
+  --space-6: 33;
+  --spacing-12: 12;
+  --spacing-16: 16;
+  --spacing-24: 24;
+  --spacing-33: 33;
+  --spacing-46: 46;
+  --spacing-4: 4;
+  --spacing-56: 56;
+  --spacing-64: 64;
+  --spacing-80: 80;
+  --spacing-8: 8;
+  --spacing-98: 98;
+  --tag-1: var(--base-green); /* @kind color */
+  --tag-2: var(--base-yellow); /* @kind color */
+  --tag-3: var(--base-orange); /* @kind color */
+  --tag-4: var(--base-blue); /* @kind color */
+  --tag-5: var(--base-blue-deep); /* @kind color */
+  --tag-6: var(--base-pink); /* @kind color */
+  --tag-7: var(--base-green-light); /* @kind color */
+  --text-muted: var(--base-grey-5d); /* @kind color */
+  --text-on-accent: var(--base-black); /* @kind color */
+  --text-on-media: var(--base-white); /* @kind color */
+  --text-primary: var(--base-black); /* @kind color */
+  --text-secondary: var(--base-slate); /* @kind color */
+}
+
+:root[data-mode="b"] {
+  --action-fill: var(--base-green); /* @kind color */
+  --base-black: rgb(64,49,61); /* @kind color */
+  --base-blue-deep: rgb(182,201,160); /* @kind color */
+  --base-blue: rgb(219,165,140); /* @kind color */
+  --base-green-light: rgb(220,232,188); /* @kind color */
+  --base-green: rgb(198,217,139); /* @kind color */
+  --base-grey-5d: rgb(127,114,128); /* @kind color */
+  --base-grey-c0: rgb(218,211,195); /* @kind color */
+  --base-grey-e2: rgb(232,227,215); /* @kind color */
+  --base-orange: rgb(201,191,198); /* @kind color */
+  --base-pink: rgb(216,196,184); /* @kind color */
+  --base-slate: rgb(110,98,112); /* @kind color */
+  --base-white: rgb(250,247,240); /* @kind color */
+  --base-yellow: rgb(235,207,158); /* @kind color */
+  --bg-accent: var(--base-green); /* @kind color */
+  --bg-inset: var(--base-grey-e2); /* @kind color */
+  --bg-page: var(--base-white); /* @kind color */
+  --bg-placeholder: var(--base-grey-c0); /* @kind color */
+  --line-hairline: var(--base-slate); /* @kind color */
+  --tag-1: var(--base-green); /* @kind color */
+  --tag-2: var(--base-yellow); /* @kind color */
+  --tag-3: var(--base-orange); /* @kind color */
+  --tag-4: var(--base-blue); /* @kind color */
+  --tag-5: var(--base-blue-deep); /* @kind color */
+  --tag-6: var(--base-pink); /* @kind color */
+  --tag-7: var(--base-green-light); /* @kind color */
+  --text-muted: var(--base-grey-5d); /* @kind color */
+  --text-on-accent: var(--base-black); /* @kind color */
+  --text-on-media: var(--base-white); /* @kind color */
+  --text-primary: var(--base-black); /* @kind color */
+  --text-secondary: var(--base-slate); /* @kind color */
+}
+
+:root[data-mode="d"] {
+  --action-fill: var(--base-green); /* @kind color */
+  --base-black: rgb(64,49,61); /* @kind color */
+  --base-blue-deep: rgb(247,245,255); /* @kind color */
+  --base-blue: rgb(247,245,255); /* @kind color */
+  --base-green-light: rgb(247,245,255); /* @kind color */
+  --base-green: rgb(209,227,75); /* @kind color */
+  --base-grey-5d: rgb(116,106,118); /* @kind color */
+  --base-grey-c0: rgb(233,230,237); /* @kind color */
+  --base-grey-e2: rgb(247,245,255); /* @kind color */
+  --base-orange: rgb(247,245,255); /* @kind color */
+  --base-pink: rgb(247,245,255); /* @kind color */
+  --base-slate: rgb(110,98,112); /* @kind color */
+  --base-white: rgb(255,255,255); /* @kind color */
+  --base-yellow: rgb(247,245,255); /* @kind color */
+  --bg-accent: var(--base-green); /* @kind color */
+  --bg-inset: var(--base-grey-e2); /* @kind color */
+  --bg-page: var(--base-white); /* @kind color */
+  --bg-placeholder: var(--base-grey-c0); /* @kind color */
+  --line-hairline: var(--base-slate); /* @kind color */
+  --tag-1: var(--base-green); /* @kind color */
+  --tag-2: var(--base-yellow); /* @kind color */
+  --tag-3: var(--base-orange); /* @kind color */
+  --tag-4: var(--base-blue); /* @kind color */
+  --tag-5: var(--base-blue-deep); /* @kind color */
+  --tag-6: var(--base-pink); /* @kind color */
+  --tag-7: var(--base-green-light); /* @kind color */
+  --text-muted: var(--base-grey-5d); /* @kind color */
+  --text-on-accent: var(--base-black); /* @kind color */
+  --text-on-media: var(--base-white); /* @kind color */
+  --text-primary: var(--base-black); /* @kind color */
+  --text-secondary: var(--base-slate); /* @kind color */
+}

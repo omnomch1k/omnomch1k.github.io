@@ -1,0 +1,486 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#40313d"><title>Лаборатория карточек и связок (для Лии) — РЕЙКА</title><link rel="icon" href="/assets/favicon.svg?v=2"><link rel="stylesheet" href="/tokens/fonts.css"><link rel="stylesheet" href="/review.css?v=266"><link rel="stylesheet" href="/mobile.css?v=238"><script defer src="/review.js?v=261"></script><script defer src="/reika-motion.js?v=238"></script><script defer src="/restore-motion.js"></script><script defer src="/seasonal-snow.js?v=2"></script><link rel="alternate" hreflang="ru" href="/cards-lab/"><link rel="alternate" hreflang="en" href="/en/cards-lab/"></head><body class="edition"><a href="#content" class="skip">К содержанию</a><header class="mast"><div class="bar"></div><div class="wrap navrow"><a class="brand" href="/"><span class="rkmark" aria-hidden="true"><i data-wordmark-dot></i></span><span class="sr">РЕЙКА · на главную</span></a><nav aria-label="Основная навигация"><a href="/about/" ><span data-navlink-text>О бюро</span></a><a href="/projects/" ><span data-navlink-text>Проекты</span></a><a href="/cooperation/" ><span data-navlink-text>Вместе</span></a><a href="/blog/" ><span data-navlink-text>Редакция</span></a></nav><div class="locale" role="group" aria-label="Язык"><button class="locale-current" type="button" lang="ru" aria-current="true" aria-controls="locale-other" aria-label="Текущий язык: русский. Сменить язык">RU</button><a class="locale-other" id="locale-other" href="/en/cards-lab/" hreflang="en" lang="en" aria-label="English version of this page">EN</a></div><a class="pill bead navcta" href="/contacts/">Обсудить проект <b aria-hidden="true"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></div></header><main id="content">
+<style>
+.clab-bar{
+  position:sticky;top:77px;z-index:85;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hair);
+  padding:10px 0;
+}
+.clab-bar-in{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;
+}
+.clab-groups{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.clab-group{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--inter);color:var(--stone)}
+.clab-group b{color:var(--pl);font-weight:650}
+.clab-seg{
+  display:inline-flex;padding:2px;border-radius:999px;
+  background:var(--faint);border:1px solid var(--hair);
+}
+.clab-seg button{
+  padding:5px 9px;border:0;border-radius:999px;background:transparent;
+  font:550 11.5px/1 var(--inter);color:var(--stone);cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-state) var(--ease-out),color var(--dur-state) var(--ease-out);
+}
+.clab-seg button[aria-pressed="true"]{background:var(--pl);color:#fff}
+.clab-seg.is-presets button[aria-pressed="true"]{background:var(--li);color:var(--pl)}
+.clab-actions{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.clab-nav-pill{
+  padding:6px 12px;border:1px solid var(--pl);border-radius:999px;background:#fff;color:var(--pl);
+  font:600 12px/1 var(--inter);white-space:nowrap;
+  transition:background var(--dur-state) var(--ease-out),color var(--dur-state) var(--ease-out);
+}
+.clab-nav-pill:hover{background:var(--pl);color:#fff}
+.clab-grid-btn{
+  padding:6px 11px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--pl);
+  font:550 11.5px/1 var(--inter);cursor:pointer;
+}
+.clab-grid-btn[aria-pressed="true"]{background:var(--lav);border-color:var(--pl)}
+.clab-copy{
+  padding:7px 13px;border:0;border-radius:999px;background:var(--li);color:var(--pl);
+  font:600 12px/1 var(--inter);cursor:pointer;white-space:nowrap;
+  transition:transform var(--dur-press) var(--ease-out),background var(--dur-state) var(--ease-out);
+}
+.clab-copy:hover{background:#c6d93f;transform:translateY(-1px)}
+.clab-note{
+  margin-top:8px;padding:8px 14px;border-radius:10px;background:var(--lav);
+  font:400 12.5px/1.45 var(--inter);color:var(--pl);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+}
+.clab-note strong{font-weight:650}
+
+/* Shared clean architectural DNA (sharp photo corners, zero invented chrome) */
+.clab-view[hidden]{display:none!important}
+.clab-img{position:relative;overflow:hidden;background:var(--lav)}
+.clab-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur-enter) var(--ease-out)}
+.clab-card{transition:transform var(--dur-hover) var(--ease-out)}
+.clab-card:hover .clab-img img{transform:scale(1.03)}
+.clab-arr{display:inline-block;transition:transform var(--dur-hover) var(--ease-out)}
+.clab-card:hover .clab-arr{transform:translate(3px,-3px)}
+.clab-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--li);flex:none}
+.clab-award{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:2px 9px;border-radius:999px;
+  background:var(--li);color:var(--pl);
+  font:600 11.5px/1.35 var(--inter);letter-spacing:.01em;
+}
+.clab-award svg{width:12px;height:12px;flex:none}
+
+[data-show-guides="true"] .clab-slot{
+  outline:1px dashed rgba(121,98,174,.42);
+  outline-offset:-1px;
+  background:rgba(238,236,246,.34);
+}
+
+/* ==================== 1. СЕЙЧАС В ФОКУСЕ (Строго по 2 или по 4 — НЕ 3 как в Проектах!) ==================== */
+/* Focus A: 2 large editorial event cards per row (2x2 = 4 events, strict subgrid) */
+.focus-2{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(22px,3vw,44px);row-gap:0;
+}
+.focus-2 .clab-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.focus-2 .clab-card>a{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0;align-content:start;color:inherit}
+.focus-2 .clab-img{aspect-ratio:16/9}
+.focus-2-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:14px 0 0;font:500 13.5px/1.3 var(--inter);color:var(--stone);align-self:start;
+}
+.focus-2-why{display:inline-flex;align-items:center;gap:8px;color:var(--pl);font-weight:600}
+.focus-2 h3{margin:7px 0 0;font-size:clamp(21px,1.9vw,29px);line-height:1.18;letter-spacing:-.025em;align-self:start}
+.focus-2 p{margin:9px 0 0;padding-bottom:36px;font-size:15.5px;line-height:1.5;color:var(--stone);max-width:56ch;align-self:start}
+
+/* Focus B: 4 crisp reportage cards in one horizontal row (subgrid 4 tracks, event reason on top) */
+.focus-4{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:clamp(14px,1.8vw,24px);row-gap:0;
+}
+.focus-4 .clab-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.focus-4 .clab-card>a{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0;align-content:start;color:inherit}
+.focus-4-top{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding-bottom:9px;border-bottom:1px solid var(--hair);
+  font:500 12.5px/1.2 var(--inter);color:var(--stone);align-self:end;
+}
+.focus-4-top span:first-child{display:inline-flex;align-items:center;gap:6px;color:var(--pl);font-weight:600}
+.focus-4 .clab-img{aspect-ratio:4/3;margin-top:11px}
+.focus-4 h3{margin:12px 0 0;font-size:clamp(16.5px,1.25vw,19.5px);line-height:1.24;letter-spacing:-.02em;align-self:start}
+.focus-4 p{margin:7px 0 0;padding-bottom:16px;font-size:13.8px;line-height:1.45;color:var(--stone);align-self:start}
+
+/* Focus C: 2x2 horizontal cards (photo left + text right, compact height, zero vertical clutter) */
+.focus-h{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2.2vw,28px);
+}
+.focus-h .clab-card>a{
+  display:grid;grid-template-columns:minmax(150px,.82fr) minmax(0,1.18fr);
+  gap:clamp(14px,1.8vw,22px);align-items:stretch;
+  padding:16px;background:var(--faint);height:100%;color:inherit;
+  transition:background var(--dur-state) var(--ease-out),transform var(--dur-hover) var(--ease-out);
+}
+.focus-h .clab-card>a:hover{background:var(--lav);transform:translateY(-3px)}
+.focus-h .clab-img{aspect-ratio:4/3;height:100%}
+.focus-h-body{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.focus-h-meta{display:flex;align-items:center;gap:7px;font:500 12.5px/1.3 var(--inter);color:var(--stone)}
+.focus-h-meta b{color:var(--pl);font-weight:600}
+.focus-h h3{margin:6px 0 0;font-size:clamp(17px,1.35vw,21px);line-height:1.22;letter-spacing:-.02em}
+.focus-h p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--stone)}
+.focus-h-src{font:500 12.5px/1.2 var(--inter);color:var(--pl);margin-top:4px}
+
+@media(max-width:1040px){
+  .focus-4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+}
+@media(max-width:820px){
+  .focus-2,.focus-h{grid-template-columns:1fr}
+  .focus-2 .clab-card,.focus-2 .clab-card>a{display:block}
+  .focus-4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}
+  .focus-4 .clab-card{display:block;flex:0 0 82%;scroll-snap-align:start}
+  .focus-4 .clab-card>a{display:block}
+  .focus-h .clab-card>a{grid-template-columns:1fr}
+}
+
+/* ==================== 2. ПРОЕКТЫ (Строго 3 в ряд по subgrid — 5 уровней + звёздочка награды) ==================== */
+.proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,2.2vw,32px);row-gap:0}
+.proj-grid .clab-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.proj-grid .clab-card>a{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0;align-content:start;color:inherit}
+.proj-grid .clab-img{aspect-ratio:3/2;margin:0}
+.proj-meta{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;
+  margin:14px 0 0;font:500 13.5px/1.35 var(--inter);color:var(--stone);align-self:start;
+}
+.proj-meta-left{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.proj-year{font-variant-numeric:tabular-nums;color:var(--stone)}
+.proj-grid h3{margin:7px 0 0;font-size:clamp(20px,1.75vw,27px);line-height:1.18;letter-spacing:-.025em;align-self:start}
+.proj-grid p{margin:9px 0 0;font-size:15px;line-height:1.48;color:var(--stone);align-self:start}
+.proj-grid .clab-tags{margin:14px 0 0;padding-bottom:38px;align-self:start}
+@media(max-width:900px){
+  .proj-grid{grid-template-columns:1fr}
+  .proj-grid .clab-card,.proj-grid .clab-card>a{display:block}
+  .proj-grid .clab-tags{padding-bottom:30px}
+}
+
+/* ==================== 3. ОТ РЕДАКЦИИ «РЕЙКИ» (1 большой разворот + 3 способа листать внизу) ==================== */
+.clab-ed-spread-link{
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  gap:clamp(24px,3.6vw,56px);align-items:center;color:inherit;
+}
+.clab-ed-media{position:relative;overflow:hidden;background:var(--lav);aspect-ratio:16/10}
+.clab-ed-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur-enter) var(--ease-out)}
+.clab-ed-spread-link:hover .clab-ed-media img{transform:scale(1.03)}
+.clab-ed-peek{
+  position:absolute;inset:auto 0 0 0;padding:14px 18px;
+  background:rgba(255,255,255,.96);border-left:3px solid var(--li);
+  transform:translateY(102%);transition:transform var(--dur-enter) var(--ease-out);
+  pointer-events:none;
+}
+.clab-ed-peek strong{display:block;font:600 11.5px/1.2 var(--inter);text-transform:uppercase;color:var(--stone);margin-bottom:4px}
+.clab-ed-peek span{display:block;font:400 13.5px/1.45 var(--inter);color:var(--ri)}
+.clab-ed-spread-link:hover .clab-ed-peek{transform:translateY(0)}
+
+.clab-ed-author{
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;
+  padding:8px 14px 8px 8px;border-radius:999px;background:var(--faint);
+}
+.clab-ed-av{
+  width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;
+  background:var(--pl);display:grid;place-items:center;
+}
+.clab-ed-av img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1);transition:filter var(--dur-hover) var(--ease-out)}
+.clab-ed-spread-link:hover .clab-ed-av img{filter:grayscale(0)}
+.clab-ed-av i{width:12px;height:12px;border-radius:50%;background:var(--li);display:block}
+.clab-ed-author-txt{display:flex;flex-direction:column;gap:2px}
+.clab-ed-author-txt b{font:600 13.5px/1.2 var(--inter);color:var(--pl)}
+.clab-ed-author-txt span{font:400 12px/1.25 var(--inter);color:var(--stone)}
+.clab-ed-body h3{margin:0;font:540 clamp(24px,2.3vw,36px)/1.13 var(--inter);letter-spacing:-.025em}
+.clab-ed-body p{margin:11px 0 0;font:400 16px/1.5 var(--inter);color:var(--stone);max-width:52ch}
+.clab-ed-quote{margin:14px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--li);font:400 14.5px/1.5 var(--inter);color:var(--ri);max-width:54ch}
+.clab-ed-body .clab-tags{margin-top:15px}
+
+/* Variant R-A: КАРТОТЕКА / БАРАБАН с мини-превью под разворотом (общая идея Анны и Дани!) */
+.kartoteka-bar{
+  margin-top:26px;padding-top:18px;border-top:1px solid var(--hair);
+}
+.kartoteka-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;
+  font:500 13px/1.2 var(--inter);color:var(--stone);
+}
+.kartoteka-ctrls{display:inline-flex;align-items:center;gap:8px}
+.kartoteka-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--hair);background:#fff;color:var(--pl);
+  display:grid;place-items:center;font:600 15px/1 var(--inter);cursor:pointer;
+  transition:background var(--dur-state) var(--ease-out),border-color var(--dur-state) var(--ease-out);
+}
+.kartoteka-btn:hover{background:var(--li);border-color:var(--li)}
+.kartoteka-rail{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+}
+.kartoteka-card{
+  position:relative;text-align:left;padding:10px;border:1px solid var(--hair);background:#fff;cursor:pointer;
+  display:flex;flex-direction:column;gap:8px;opacity:.68;
+  transition:opacity var(--dur-state) var(--ease-out),border-color var(--dur-state) var(--ease-out),transform var(--dur-hover) var(--ease-out),background var(--dur-state) var(--ease-out);
+}
+.kartoteka-card::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--li);
+  transform:scaleX(0);transform-origin:left center;transition:transform var(--dur-hover) var(--ease-out);
+}
+.kartoteka-card:hover{opacity:.95;transform:translateY(-2px)}
+.kartoteka-card[aria-selected="true"]{
+  opacity:1;border-color:var(--pl);background:var(--faint);transform:translateY(-3px);
+}
+.kartoteka-card[aria-selected="true"]::before{transform:scaleX(1)}
+.kartoteka-thumb{aspect-ratio:16/9;overflow:hidden;background:var(--lav)}
+.kartoteka-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.kartoteka-num{font:600 11px/1 var(--inter);color:var(--stone);font-variant-numeric:tabular-nums}
+.kartoteka-card[aria-selected="true"] .kartoteka-num{color:var(--pl)}
+.kartoteka-title{font:550 13.5px/1.28 var(--inter);color:var(--ri)}
+.kartoteka-auth{font:400 12px/1.2 var(--inter);color:var(--stone)}
+
+/* Variant R-C: Minimal arrows + dots pager under spread */
+.ed-pager{
+  margin-top:22px;padding-top:16px;border-top:1px solid var(--hair);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+}
+.ed-pager-pips{display:inline-flex;align-items:center;gap:8px}
+.ed-pager-pips button{
+  width:28px;height:5px;border:0;border-radius:999px;background:var(--hair);cursor:pointer;
+  transition:width var(--dur-hover) var(--ease-out),background var(--dur-state) var(--ease-out);
+}
+.ed-pager-pips button[aria-selected="true"]{width:48px;background:var(--pl)}
+
+@media(max-width:900px){
+  .clab-ed-spread-link{grid-template-columns:1fr;gap:18px}
+  .kartoteka-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .kartoteka-card{flex:0 0 72%;scroll-snap-align:start}
+}
+
+/* ==================== TAG SYSTEM STYLES (T1 / T2 / T3) ==================== */
+.clab-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+[data-tag-style="t1"] .clab-tags{gap:0;font:500 12.5px/1.4 var(--inter);color:var(--stone)}
+[data-tag-style="t1"] .clab-tag{padding:0;background:transparent;border:0;border-radius:0}
+[data-tag-style="t1"] .clab-tag+.clab-tag::before{content:" · ";color:#a59fa8;margin:0 3px}
+[data-tag-style="t2"] .clab-tag{padding:3px 9px;border-radius:999px;background:var(--lav);border:0;font:500 12px/1.3 var(--inter);color:var(--pl)}
+[data-tag-style="t3"] .clab-tag{padding:2px 9px;border-radius:4px;background:#fff;border:1px solid var(--hair);font:500 11.5px/1.35 var(--inter);color:var(--stone)}
+</style>
+
+<div class="clab-bar" id="clabRoot">
+  <div class="wrap">
+    <div class="clab-bar-in">
+      <div class="clab-groups">
+        <div class="clab-group">
+          <b>Связка:</b>
+          <div class="clab-seg is-presets" data-control="preset">
+            <button type="button" data-val="1" aria-pressed="true" data-no-marker>1 · Картотека + 4 в фокусе</button>
+            <button type="button" data-val="2" aria-pressed="false" data-no-marker>2 · Крупные 2×2 + Корешки</button>
+            <button type="button" data-val="3" aria-pressed="false" data-no-marker>3 · Гориз. фокус + Картотека</button>
+          </div>
+        </div>
+        <div class="clab-group">
+          <b>Фокус (2 или 4):</b>
+          <div class="clab-seg" data-control="focus">
+            <button type="button" data-val="a" aria-pressed="false" data-no-marker>A · 2×2 крупно</button>
+            <button type="button" data-val="b" aria-pressed="true" data-no-marker>B · 4 в ряд</button>
+            <button type="button" data-val="c" aria-pressed="false" data-no-marker>C · 2×2 гориз.</button>
+          </div>
+        </div>
+        <div class="clab-group">
+          <b>Проекты (3 в ряд):</b>
+          <div class="clab-seg" data-control="proj">
+            <button type="button" data-val="a" aria-pressed="true" data-no-marker>A · 3 избранных</button>
+            <button type="button" data-val="b" aria-pressed="false" data-no-marker>B · 6 (2 ряда)</button>
+            <button type="button" data-val="c" aria-pressed="false" data-no-marker>C · 3 + год</button>
+          </div>
+        </div>
+        <div class="clab-group">
+          <b>Разворот Редакции:</b>
+          <div class="clab-seg" data-control="ed">
+            <button type="button" data-val="a" aria-pressed="true" data-no-marker>A · Картотека</button>
+            <button type="button" data-val="b" aria-pressed="false" data-no-marker>B · Корешки</button>
+            <button type="button" data-val="c" aria-pressed="false" data-no-marker>C · Стрелки + шторка</button>
+          </div>
+        </div>
+        <div class="clab-group">
+          <b>Теги:</b>
+          <div class="clab-seg" data-control="tags">
+            <button type="button" data-val="t1" aria-pressed="false" data-no-marker>Т1 · текст</button>
+            <button type="button" data-val="t2" aria-pressed="true" data-no-marker>Т2 · лаванда</button>
+            <button type="button" data-val="t3" aria-pressed="false" data-no-marker>Т3 · контур</button>
+          </div>
+        </div>
+      </div>
+      <div class="clab-actions">
+        <a class="clab-nav-pill" href="/animations-lab/" data-no-marker>Конфигуратор анимаций <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <button type="button" class="clab-grid-btn" id="clabGuides" aria-pressed="false" data-no-marker>Линии сетки</button>
+        <button type="button" class="clab-copy" id="clabCopy" data-no-marker>Скопировать выбор</button>
+      </div>
+    </div>
+    <div class="clab-note">
+      <span id="clabSummary"></span>
+      <span>Лаборатория для выбора Лии · основной сайт не затронут</span>
+    </div>
+  </div>
+</div>
+<div class="wrap herow"><div class="hero" data-hero-slideshow><img src="/assets/images/hero-shchyolkovo-playground.webp" alt="Щёлковский городской парк" class="heroimg is-active" data-slide-img="0" data-slide-caption="Щёлковский городской парк" data-slide-href="/projects/schelkovo-park/" loading="eager" decoding="async"><img src="/assets/projects/naberezhnaya-yunosti.jpg" alt="Набережная Юности" class="heroimg" data-slide-img="1" data-slide-caption="Набережная Юности · Щёлково" data-slide-href="/projects/yunosti/" loading="lazy" decoding="async"><img src="/assets/yablonevy/ploshad-vecher.jpg" alt="Яблоневый сквер" class="heroimg" data-slide-img="2" data-slide-caption="Яблоневый сквер" data-slide-href="/projects/yablonevy-skver/" loading="lazy" decoding="async"><div class="heroshade"></div><div class="herocopy"><div class="heroey"><a class="line marker-link" href="/cooperation/#project">Проектное бюро</a><i aria-hidden="true"></i><a class="line marker-link" href="/cooperation/#stages">Благоустройство</a></div><h1>Проектируем среду<br>для счастья<br>и <span class="hero-tail">развития<span class="hero-point">.</span></span></h1><p>За чертежами и расчётами мы всегда видим людей. Делаем парки, скверы, дворы и игровые пространства, в которых им правда хорошо.</p></div><button class="star" type="button" aria-label="Покрутить звёздочку"><span class="star-drawn" aria-hidden="true"></span></button><div class="herobase"><div class="herobase-left"><a class="caption marker-link" href="/projects/schelkovo-park/">Щёлковский городской парк <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a><div class="hero-pips" role="tablist" aria-label="Кадры"><button type="button" role="tab" aria-selected="true" aria-label="Кадр 1" data-slide-pip="0" data-no-marker></button><button type="button" role="tab" aria-selected="false" aria-label="Кадр 2" data-slide-pip="1" data-no-marker></button><button type="button" role="tab" aria-selected="false" aria-label="Кадр 3" data-slide-pip="2" data-no-marker></button></div></div></div></div></div>
+<section class="wrap section" id="selected">
+  <div class="sectiontop">
+    <div>
+      <h2>Сейчас в фокусе</h2>
+      <p class="selected-lead">События, награды, этапы стройки и старты проектов · сетка по 2 или по 4 (отличается от тройки Проектов)</p>
+    </div>
+    <a class="line" href="/about/#awards">Премии и события <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+  <div class="clab-view focus-2" data-block="focus" data-variant="a" hidden><article class="clab-card"><a href="/projects/yablonevy-skver/"><div class="clab-img clab-slot"><img src="/assets/yablonevy/ploshad-vecher.jpg" alt="Яблоневый сквер — 2-е место НОПРИЗ" loading="lazy"></div><div class="focus-2-meta clab-slot"><span class="focus-2-why"><span class="clab-dot"></span>Премия НОПРИЗ</span><span>Ноябрь 2025</span></div><h3 class="clab-slot">Яблоневый сквер взял 2-е место на всероссийской премии <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p class="clab-slot">Жюри отметило вечерние световые сценарии, восстановление яблоневой аллеи и локальный маршрут в Красногорске.</p></a></article><article class="clab-card"><a href="/projects/schelkovo-park/"><div class="clab-img clab-slot"><img src="/assets/park/real-4.jpg" alt="1-й этап Щёлковского парка" loading="lazy"></div><div class="focus-2-meta clab-slot"><span class="focus-2-why"><span class="clab-dot"></span>Этап стройки</span><span>Весна 2026</span></div><h3 class="clab-slot">Завершили 1-й этап благоустройства Щёлковского парка <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p class="clab-slot">Открыли входную группу, детский игровой комплекс и автогородок. Переходим к подготовке второй очереди.</p></a></article><article class="clab-card"><a href="/projects/optikov/"><div class="clab-img clab-slot"><img src="/assets/projects/optikov.jpg" alt="Площадь Оптиков в Красногорске" loading="lazy"></div><div class="focus-2-meta clab-slot"><span class="focus-2-why"><span class="clab-dot"></span>Старт проекта</span><span>Декабрь 2026</span></div><h3 class="clab-slot">Начали работу над площадью Оптиков в Красногорске <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p class="clab-slot">Провели первую встречу с жителями и собираем исходные данные для нового городского маршрута.</p></a></article><article class="clab-card"><a href="/cooperation/#recognition"><div class="clab-img clab-slot"><img src="/assets/park/hero.jpg" alt="Реестр лучших практик Минстроя РФ" loading="lazy"></div><div class="focus-2-meta clab-slot"><span class="focus-2-why"><span class="clab-dot"></span>Минстрой РФ</span><span>2025</span></div><h3 class="clab-slot">Щёлковский парк включили в Реестр лучших практик <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p class="clab-slot">Проект вошёл в федеральный каталог рекомендованных решений благоустройства России.</p></a></article></div>
+  <div class="clab-view focus-4" data-block="focus" data-variant="b"><article class="clab-card"><a href="/projects/yablonevy-skver/"><div class="focus-4-top clab-slot"><span><span class="clab-dot"></span>Премия НОПРИЗ</span><span>Ноябрь 2025</span></div><div class="clab-img clab-slot"><img src="/assets/yablonevy/ploshad-vecher.jpg" alt="Яблоневый сквер — 2-е место НОПРИЗ" loading="lazy"></div><h3 class="clab-slot">Яблоневый сквер взял 2-е место на всероссийской премии <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p class="clab-slot">Жюри отметило вечерние световые сценарии, восстановление яблоневой аллеи и локальный маршрут в Красногорске.</p></a></article><article class="clab-card"><a href="/projects/schelkovo-park/"><div class="focus-4-top clab-slot"><span><span class="clab-dot"></span>Этап стройки</span><span>Весна 2026</span></div><div class="clab-img clab-slot"><img src="/assets/park/real-4.jpg" alt="1-й этап Щёлковского парка" loading="lazy"></div><h3 class="clab-slot">Завершили 1-й этап благоустройства Щёлковского парка <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p class="clab-slot">Открыли входную группу, детский игровой комплекс и автогородок. Переходим к подготовке второй очереди.</p></a></article><article class="clab-card"><a href="/projects/optikov/"><div class="focus-4-top clab-slot"><span><span class="clab-dot"></span>Старт проекта</span><span>Декабрь 2026</span></div><div class="clab-img clab-slot"><img src="/assets/projects/optikov.jpg" alt="Площадь Оптиков в Красногорске" loading="lazy"></div><h3 class="clab-slot">Начали работу над площадью Оптиков в Красногорске <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p class="clab-slot">Провели первую встречу с жителями и собираем исходные данные для нового городского маршрута.</p></a></article><article class="clab-card"><a href="/cooperation/#recognition"><div class="focus-4-top clab-slot"><span><span class="clab-dot"></span>Минстрой РФ</span><span>2025</span></div><div class="clab-img clab-slot"><img src="/assets/park/hero.jpg" alt="Реестр лучших практик Минстроя РФ" loading="lazy"></div><h3 class="clab-slot">Щёлковский парк включили в Реестр лучших практик <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p class="clab-slot">Проект вошёл в федеральный каталог рекомендованных решений благоустройства России.</p></a></article></div>
+  <div class="clab-view focus-h" data-block="focus" data-variant="c" hidden><article class="clab-card"><a href="/projects/yablonevy-skver/"><div class="clab-img"><img src="/assets/yablonevy/ploshad-vecher.jpg" alt="Яблоневый сквер — 2-е место НОПРИЗ" loading="lazy"></div><div class="focus-h-body"><div><div class="focus-h-meta"><span class="clab-dot"></span><b>Премия НОПРИЗ</b><span>· Ноябрь 2025</span></div><h3>Яблоневый сквер взял 2-е место на всероссийской премии <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Жюри отметило вечерние световые сценарии, восстановление яблоневой аллеи и локальный маршрут в Красногорске.</p></div><span class="focus-h-src">Смотреть проект-лауреат <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></div></a></article><article class="clab-card"><a href="/projects/schelkovo-park/"><div class="clab-img"><img src="/assets/park/real-4.jpg" alt="1-й этап Щёлковского парка" loading="lazy"></div><div class="focus-h-body"><div><div class="focus-h-meta"><span class="clab-dot"></span><b>Этап стройки</b><span>· Весна 2026</span></div><h3>Завершили 1-й этап благоустройства Щёлковского парка <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Открыли входную группу, детский игровой комплекс и автогородок. Переходим к подготовке второй очереди.</p></div><span class="focus-h-src">Как изменился парк <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></div></a></article><article class="clab-card"><a href="/projects/optikov/"><div class="clab-img"><img src="/assets/projects/optikov.jpg" alt="Площадь Оптиков в Красногорске" loading="lazy"></div><div class="focus-h-body"><div><div class="focus-h-meta"><span class="clab-dot"></span><b>Старт проекта</b><span>· Декабрь 2026</span></div><h3>Начали работу над площадью Оптиков в Красногорске <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Провели первую встречу с жителями и собираем исходные данные для нового городского маршрута.</p></div><span class="focus-h-src">О проекте <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></div></a></article><article class="clab-card"><a href="/cooperation/#recognition"><div class="clab-img"><img src="/assets/park/hero.jpg" alt="Реестр лучших практик Минстроя РФ" loading="lazy"></div><div class="focus-h-body"><div><div class="focus-h-meta"><span class="clab-dot"></span><b>Минстрой РФ</b><span>· 2025</span></div><h3>Щёлковский парк включили в Реестр лучших практик <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Проект вошёл в федеральный каталог рекомендованных решений благоустройства России.</p></div><span class="focus-h-src">Признания и благодарности <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></div></a></article></div>
+</section>
+
+<section class="tint">
+<div class="wrap section" id="lab-projects">
+  <div class="sectiontop">
+    <div>
+      <h2>Проекты</h2>
+      <p class="selected-lead">Строго 3 в ряд по subgrid · Картинка → Мелкий (со звёздочкой награды) → Крупный → Средний → Теги</p>
+    </div>
+    <a class="line" href="/projects/">Все проекты и карта <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+  <div class="clab-view proj-grid" data-block="proj" data-variant="a"><article class="clab-card"><a href="/projects/schelkovo-park/"><div class="clab-img clab-slot"><img src="/assets/park/hero.jpg" alt="Щёлковский парк" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Щёлково · Парки</span><span class="clab-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7Z"/></svg>Реестр лучших практик</span></span></div><h3 class="clab-slot">Щёлковский городской парк</h3><p class="clab-slot">«Ткань парка»: культурный код, игровые сценарии, автогородок и 4 сезона.</p><div class="clab-tags clab-slot"><span class="clab-tag">Парк</span><span class="clab-tag">МАФ</span><span class="clab-tag">Автогородок</span><span class="clab-tag">Реализовано</span></div></a></article><article class="clab-card"><a href="/projects/yablonevy-skver/"><div class="clab-img clab-slot"><img src="/assets/yablonevy/ploshad-vecher.jpg" alt="Яблоневый сквер" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Красногорск · Скверы</span><span class="clab-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7Z"/></svg>2-е место НОПРИЗ</span></span></div><h3 class="clab-slot">Яблоневый сквер</h3><p class="clab-slot">Аллея яблонь и вечерний свет.</p><div class="clab-tags clab-slot"><span class="clab-tag">Сквер</span><span class="clab-tag">Свет</span><span class="clab-tag">Спортхаб</span></div></a></article><article class="clab-card"><a href="/projects/ledovaya/"><div class="clab-img clab-slot"><img src="/assets/ledovaya/viz-katok.jpg" alt="Ледовая площадь" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Балашиха · Площади</span></span></div><h3 class="clab-slot">Площадь перед Ледовым дворцом</h3><p class="clab-slot">Два сезона на одной площади: тень под соснами летом и каток зимой.</p><div class="clab-tags clab-slot"><span class="clab-tag">Площадь</span><span class="clab-tag">Арт-объект</span><span class="clab-tag">Концепция</span></div></a></article></div>
+  <div class="clab-view proj-grid" data-block="proj" data-variant="b" hidden><article class="clab-card"><a href="/projects/schelkovo-park/"><div class="clab-img clab-slot"><img src="/assets/park/hero.jpg" alt="Щёлковский парк" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Щёлково · Парки</span><span class="clab-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7Z"/></svg>Реестр лучших практик</span></span></div><h3 class="clab-slot">Щёлковский городской парк</h3><p class="clab-slot">«Ткань парка»: культурный код, игровые сценарии, автогородок и 4 сезона.</p><div class="clab-tags clab-slot"><span class="clab-tag">Парк</span><span class="clab-tag">МАФ</span><span class="clab-tag">Автогородок</span><span class="clab-tag">Реализовано</span></div></a></article><article class="clab-card"><a href="/projects/yablonevy-skver/"><div class="clab-img clab-slot"><img src="/assets/yablonevy/ploshad-vecher.jpg" alt="Яблоневый сквер" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Красногорск · Скверы</span><span class="clab-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7Z"/></svg>2-е место НОПРИЗ</span></span></div><h3 class="clab-slot">Яблоневый сквер</h3><p class="clab-slot">Аллея яблонь и вечерний свет.</p><div class="clab-tags clab-slot"><span class="clab-tag">Сквер</span><span class="clab-tag">Свет</span><span class="clab-tag">Спортхаб</span></div></a></article><article class="clab-card"><a href="/projects/ledovaya/"><div class="clab-img clab-slot"><img src="/assets/ledovaya/viz-katok.jpg" alt="Ледовая площадь" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Балашиха · Площади</span></span></div><h3 class="clab-slot">Площадь перед Ледовым дворцом</h3><p class="clab-slot">Два сезона на одной площади: тень под соснами летом и каток зимой.</p><div class="clab-tags clab-slot"><span class="clab-tag">Площадь</span><span class="clab-tag">Арт-объект</span><span class="clab-tag">Концепция</span></div></a></article><article class="clab-card"><a href="/projects/yunosti/"><div class="clab-img clab-slot"><img src="/assets/projects/naberezhnaya-yunosti.jpg" alt="Набережная Юности" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Щёлково · Набережные</span><span class="clab-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7Z"/></svg>Лауреат госпремии</span></span></div><h3 class="clab-slot">Набережная Юности</h3><p class="clab-slot">Открытый выход к Клязьме.</p><div class="clab-tags clab-slot"><span class="clab-tag">Набережная</span><span class="clab-tag">Свет</span><span class="clab-tag">Реализовано</span></div></a></article><article class="clab-card"><a href="/projects/optikov/"><div class="clab-img clab-slot"><img src="/assets/projects/optikov.jpg" alt="Площадь Оптиков" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Красногорск · Площади</span></span></div><h3 class="clab-slot">Площадь Оптиков и городской маршрут</h3><p class="clab-slot">Продолжение маршрута от Яблоневого сквера и оптический арт-объект из нержавейки.</p><div class="clab-tags clab-slot"><span class="clab-tag">Площадь</span><span class="clab-tag">Арт-объект</span><span class="clab-tag">Маршрут</span></div></a></article><article class="clab-card"><a href="/projects/avtogorodok/"><div class="clab-img clab-slot"><img src="/assets/park/viz-avto.jpg" alt="Автогородок" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Щёлково · Игровые</span></span></div><h3 class="clab-slot">Детский автогородок</h3><p class="clab-slot">Улица в детском масштабе с настоящими знаками, светофорами и разметкой.</p><div class="clab-tags clab-slot"><span class="clab-tag">Игровые</span><span class="clab-tag">Промдизайн</span><span class="clab-tag">Реализовано</span></div></a></article></div>
+  <div class="clab-view proj-grid" data-block="proj" data-variant="c" hidden><article class="clab-card"><a href="/projects/schelkovo-park/"><div class="clab-img clab-slot"><img src="/assets/park/hero.jpg" alt="Щёлковский парк" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Щёлково · Парки</span><span class="clab-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7Z"/></svg>Реестр лучших практик</span></span><span class="proj-year">2024–2025</span></div><h3 class="clab-slot">Щёлковский городской парк</h3><p class="clab-slot">«Ткань парка»: культурный код, игровые сценарии, автогородок и 4 сезона.</p><div class="clab-tags clab-slot"><span class="clab-tag">Парк</span><span class="clab-tag">МАФ</span><span class="clab-tag">Автогородок</span><span class="clab-tag">Реализовано</span></div></a></article><article class="clab-card"><a href="/projects/yablonevy-skver/"><div class="clab-img clab-slot"><img src="/assets/yablonevy/ploshad-vecher.jpg" alt="Яблоневый сквер" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Красногорск · Скверы</span><span class="clab-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7Z"/></svg>2-е место НОПРИЗ</span></span><span class="proj-year">2025</span></div><h3 class="clab-slot">Яблоневый сквер</h3><p class="clab-slot">Аллея яблонь и вечерний свет.</p><div class="clab-tags clab-slot"><span class="clab-tag">Сквер</span><span class="clab-tag">Свет</span><span class="clab-tag">Спортхаб</span></div></a></article><article class="clab-card"><a href="/projects/ledovaya/"><div class="clab-img clab-slot"><img src="/assets/ledovaya/viz-katok.jpg" alt="Ледовая площадь" loading="lazy"></div><div class="proj-meta clab-slot"><span class="proj-meta-left"><span>Балашиха · Площади</span></span><span class="proj-year">2025</span></div><h3 class="clab-slot">Площадь перед Ледовым дворцом</h3><p class="clab-slot">Два сезона на одной площади: тень под соснами летом и каток зимой.</p><div class="clab-tags clab-slot"><span class="clab-tag">Площадь</span><span class="clab-tag">Арт-объект</span><span class="clab-tag">Концепция</span></div></a></article></div>
+</div>
+</section>
+
+<section class="wrap section" id="lab-editorial">
+  <div class="sectiontop">
+    <div>
+      <h2>От редакции «Рейки»</h2>
+      <p class="selected-lead">Большой журнальный разворот с карточкой автора · сравниваем 3 способа листать статьи внизу</p>
+    </div>
+    <a class="line" href="/blog/">Все материалы <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+
+  <!-- EDITORIAL A: Big spread + Картотека / барабан с мини-превью снизу -->
+  <div class="clab-view" data-block="ed" data-variant="a" data-ed-switcher>
+    <article class="ed-spread-panel" data-lab-epanel="0"><a class="clab-ed-spread-link" href="/blog/seasons/"><div class="clab-ed-media"><img src="/assets/ledovaya/viz-katok.jpg" alt="Летом в тени, зимой на льду" loading="lazy"></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av" aria-hidden="true"><i></i></span><div class="clab-ed-author-txt"><b>Редакция «Рейки»</b><span>Команда проектного бюро · 20 ноября 2026 · 4 мин</span></div></div><h3>Летом в тени, зимой на льду <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Как замечания жителей о жаре и ветре помогли спроектировать площадь у Ледового дворца в Балашихе.</p><blockquote class="clab-ed-quote">«Жители рассказывали о горячей плитке летом и ветре зимой — так появились деревянные настилы под соснами и контур зимнего катка вокруг посадок.»</blockquote><div class="clab-tags"><span class="clab-tag">Климат и город</span><span class="clab-tag">Соучастие</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="1" hidden><a class="clab-ed-spread-link" href="/blog/identity/"><div class="clab-ed-media"><img src="/assets/park/id-carriers.jpg" alt="Как утка с Клязьмы стала знаком парка" loading="lazy"></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-17.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Даниил Шувалов</b><span>Графический дизайнер · 20 ноября 2026 · 3 мин</span></div></div><h3>Как утка с Клязьмы стала знаком парка <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>На примере Щёлковского парка разбираем, как один силуэт работает на входе, в навигации и на сувенирах.</p><blockquote class="clab-ed-quote">«Для знака задан минимум 7 мм по высоте — мы проверяли, как силуэт читается и с дороги, и на маленькой табличке.»</blockquote><div class="clab-tags"><span class="clab-tag">Графика в городе</span><span class="clab-tag">Айдентика</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="2" hidden><a class="clab-ed-spread-link" href="/blog/traffic-town/"><div class="clab-ed-media"><img src="/assets/park/viz-avto.jpg" alt="Автогородок: улица в детском масштабе" loading="lazy"></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-16.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Анна Безрукова</b><span>Промышленный дизайнер · 20 ноября 2026 · 5 мин</span></div></div><h3>Автогородок: улица в детском масштабе <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Что меняется, когда площадку проектируют как маршрут перекрёстков и самостоятельных решений ребёнка.</p><blockquote class="clab-ed-quote">«Знак или светофор обретают смысл там, где подсказывают действие до развилки — поэтому мы проходим весь маршрут глазами ребёнка.»</blockquote><div class="clab-tags"><span class="clab-tag">Игровые пространства</span><span class="clab-tag">Промдизайн</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="3" hidden><a class="clab-ed-spread-link" href="/blog/stainless/"><div class="clab-ed-media"><img src="/assets/ledovaya/viz-shaiba.jpg" alt="Линза, шайба и дольки: три объекта из нержавейки" loading="lazy"></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-16.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Анна Безрукова</b><span>Промышленный дизайнер · Готовим материал · 5 мин</span></div></div><h3>Линза, шайба и дольки: три объекта из нержавейки <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Как один материал работает с отражением, масштабом и водой в трёх разных общественных пространствах.</p><blockquote class="clab-ed-quote">«На реальной площади всё решает обработка поверхности, блики в солнце и стыки деталей — сравниваем три разных объекта бюро.»</blockquote><div class="clab-tags"><span class="clab-tag">Материал</span><span class="clab-tag">Арт-объекты</span></div></div></a></article>
+    <div class="kartoteka-bar">
+      <div class="kartoteka-top">
+        <span>Картотека статей · нажми на любую карточку или листай стрелками — разворот сверху обновится</span>
+        <div class="kartoteka-ctrls">
+          <button type="button" class="kartoteka-btn" data-ed-prev aria-label="Предыдущая статья" data-no-marker>←</button>
+          <span data-ed-counter>1 / 4</span>
+          <button type="button" class="kartoteka-btn" data-ed-next aria-label="Следующая статья" data-no-marker>→</button>
+        </div>
+      </div>
+      <div class="kartoteka-rail" role="tablist" aria-label="Картотека статей"><button type="button" class="kartoteka-card" role="tab" aria-selected="true" data-lab-etab="0" data-no-marker><div class="kartoteka-thumb"><img src="/assets/ledovaya/viz-katok.jpg" alt="" loading="lazy"></div><span class="kartoteka-num">01</span><span class="kartoteka-title">Летом в тени, зимой на льду</span><span class="kartoteka-auth">Редакция «Рейки»</span></button><button type="button" class="kartoteka-card" role="tab" aria-selected="false" data-lab-etab="1" data-no-marker><div class="kartoteka-thumb"><img src="/assets/park/id-carriers.jpg" alt="" loading="lazy"></div><span class="kartoteka-num">02</span><span class="kartoteka-title">Как утка с Клязьмы стала знаком парка</span><span class="kartoteka-auth">Даниил Шувалов</span></button><button type="button" class="kartoteka-card" role="tab" aria-selected="false" data-lab-etab="2" data-no-marker><div class="kartoteka-thumb"><img src="/assets/park/viz-avto.jpg" alt="" loading="lazy"></div><span class="kartoteka-num">03</span><span class="kartoteka-title">Автогородок: улица в детском масштабе</span><span class="kartoteka-auth">Анна Безрукова</span></button><button type="button" class="kartoteka-card" role="tab" aria-selected="false" data-lab-etab="3" data-no-marker><div class="kartoteka-thumb"><img src="/assets/ledovaya/viz-shaiba.jpg" alt="" loading="lazy"></div><span class="kartoteka-num">04</span><span class="kartoteka-title">Линза, шайба и дольки: три объекта из нержавейки</span><span class="kartoteka-auth">Анна Безрукова</span></button></div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL B: Big spread + 3 компактных корешка без вторых картинок -->
+  <div class="clab-view" data-block="ed" data-variant="b" data-ed-switcher hidden>
+    <article class="ed-spread-panel" data-lab-epanel="0"><a class="clab-ed-spread-link" href="/blog/seasons/"><div class="clab-ed-media"><img src="/assets/ledovaya/viz-katok.jpg" alt="Летом в тени, зимой на льду" loading="lazy"></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av" aria-hidden="true"><i></i></span><div class="clab-ed-author-txt"><b>Редакция «Рейки»</b><span>Команда проектного бюро · 20 ноября 2026 · 4 мин</span></div></div><h3>Летом в тени, зимой на льду <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Как замечания жителей о жаре и ветре помогли спроектировать площадь у Ледового дворца в Балашихе.</p><blockquote class="clab-ed-quote">«Жители рассказывали о горячей плитке летом и ветре зимой — так появились деревянные настилы под соснами и контур зимнего катка вокруг посадок.»</blockquote><div class="clab-tags"><span class="clab-tag">Климат и город</span><span class="clab-tag">Соучастие</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="1" hidden><a class="clab-ed-spread-link" href="/blog/identity/"><div class="clab-ed-media"><img src="/assets/park/id-carriers.jpg" alt="Как утка с Клязьмы стала знаком парка" loading="lazy"></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-17.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Даниил Шувалов</b><span>Графический дизайнер · 20 ноября 2026 · 3 мин</span></div></div><h3>Как утка с Клязьмы стала знаком парка <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>На примере Щёлковского парка разбираем, как один силуэт работает на входе, в навигации и на сувенирах.</p><blockquote class="clab-ed-quote">«Для знака задан минимум 7 мм по высоте — мы проверяли, как силуэт читается и с дороги, и на маленькой табличке.»</blockquote><div class="clab-tags"><span class="clab-tag">Графика в городе</span><span class="clab-tag">Айдентика</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="2" hidden><a class="clab-ed-spread-link" href="/blog/traffic-town/"><div class="clab-ed-media"><img src="/assets/park/viz-avto.jpg" alt="Автогородок: улица в детском масштабе" loading="lazy"></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-16.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Анна Безрукова</b><span>Промышленный дизайнер · 20 ноября 2026 · 5 мин</span></div></div><h3>Автогородок: улица в детском масштабе <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Что меняется, когда площадку проектируют как маршрут перекрёстков и самостоятельных решений ребёнка.</p><blockquote class="clab-ed-quote">«Знак или светофор обретают смысл там, где подсказывают действие до развилки — поэтому мы проходим весь маршрут глазами ребёнка.»</blockquote><div class="clab-tags"><span class="clab-tag">Игровые пространства</span><span class="clab-tag">Промдизайн</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="3" hidden><a class="clab-ed-spread-link" href="/blog/stainless/"><div class="clab-ed-media"><img src="/assets/ledovaya/viz-shaiba.jpg" alt="Линза, шайба и дольки: три объекта из нержавейки" loading="lazy"></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-16.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Анна Безрукова</b><span>Промышленный дизайнер · Готовим материал · 5 мин</span></div></div><h3>Линза, шайба и дольки: три объекта из нержавейки <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Как один материал работает с отражением, масштабом и водой в трёх разных общественных пространствах.</p><blockquote class="clab-ed-quote">«На реальной площади всё решает обработка поверхности, блики в солнце и стыки деталей — сравниваем три разных объекта бюро.»</blockquote><div class="clab-tags"><span class="clab-tag">Материал</span><span class="clab-tag">Арт-объекты</span></div></div></a></article>
+    <div class="ed-spine" role="tablist" aria-label="Корешки статей"><button type="button" class="ed-spine-tab" role="tab" aria-selected="true" data-lab-etab="0" data-no-marker><span class="ed-spine-num">01</span><span class="ed-spine-title">Летом в тени, зимой на льду</span><span class="ed-spine-meta">Редакция «Рейки» · Климат и город</span></button><button type="button" class="ed-spine-tab" role="tab" aria-selected="false" data-lab-etab="1" data-no-marker><span class="ed-spine-num">02</span><span class="ed-spine-title">Как утка с Клязьмы стала знаком парка</span><span class="ed-spine-meta">Даниил Шувалов · Графика в городе</span></button><button type="button" class="ed-spine-tab" role="tab" aria-selected="false" data-lab-etab="2" data-no-marker><span class="ed-spine-num">03</span><span class="ed-spine-title">Автогородок: улица в детском масштабе</span><span class="ed-spine-meta">Анна Безрукова · Игровые пространства</span></button></div>
+  </div>
+
+  <!-- EDITORIAL C: Big spread + мягкая шторка текста на фото + лаконичный пейджер -->
+  <div class="clab-view" data-block="ed" data-variant="c" data-ed-switcher hidden>
+    <article class="ed-spread-panel" data-lab-epanel="0"><a class="clab-ed-spread-link" href="/blog/seasons/"><div class="clab-ed-media"><img src="/assets/ledovaya/viz-katok.jpg" alt="Летом в тени, зимой на льду" loading="lazy"><span class="clab-ed-peek" aria-hidden="true"><strong>Ключевая мысль автора</strong><span>«Жители рассказывали о горячей плитке летом и ветре зимой — так появились деревянные настилы под соснами и контур зимнего катка вокруг посадок.»</span></span></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av" aria-hidden="true"><i></i></span><div class="clab-ed-author-txt"><b>Редакция «Рейки»</b><span>Команда проектного бюро · 20 ноября 2026 · 4 мин</span></div></div><h3>Летом в тени, зимой на льду <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Как замечания жителей о жаре и ветре помогли спроектировать площадь у Ледового дворца в Балашихе.</p><blockquote class="clab-ed-quote">«Жители рассказывали о горячей плитке летом и ветре зимой — так появились деревянные настилы под соснами и контур зимнего катка вокруг посадок.»</blockquote><div class="clab-tags"><span class="clab-tag">Климат и город</span><span class="clab-tag">Соучастие</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="1" hidden><a class="clab-ed-spread-link" href="/blog/identity/"><div class="clab-ed-media"><img src="/assets/park/id-carriers.jpg" alt="Как утка с Клязьмы стала знаком парка" loading="lazy"><span class="clab-ed-peek" aria-hidden="true"><strong>Ключевая мысль автора</strong><span>«Для знака задан минимум 7 мм по высоте — мы проверяли, как силуэт читается и с дороги, и на маленькой табличке.»</span></span></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-17.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Даниил Шувалов</b><span>Графический дизайнер · 20 ноября 2026 · 3 мин</span></div></div><h3>Как утка с Клязьмы стала знаком парка <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>На примере Щёлковского парка разбираем, как один силуэт работает на входе, в навигации и на сувенирах.</p><blockquote class="clab-ed-quote">«Для знака задан минимум 7 мм по высоте — мы проверяли, как силуэт читается и с дороги, и на маленькой табличке.»</blockquote><div class="clab-tags"><span class="clab-tag">Графика в городе</span><span class="clab-tag">Айдентика</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="2" hidden><a class="clab-ed-spread-link" href="/blog/traffic-town/"><div class="clab-ed-media"><img src="/assets/park/viz-avto.jpg" alt="Автогородок: улица в детском масштабе" loading="lazy"><span class="clab-ed-peek" aria-hidden="true"><strong>Ключевая мысль автора</strong><span>«Знак или светофор обретают смысл там, где подсказывают действие до развилки — поэтому мы проходим весь маршрут глазами ребёнка.»</span></span></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-16.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Анна Безрукова</b><span>Промышленный дизайнер · 20 ноября 2026 · 5 мин</span></div></div><h3>Автогородок: улица в детском масштабе <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Что меняется, когда площадку проектируют как маршрут перекрёстков и самостоятельных решений ребёнка.</p><blockquote class="clab-ed-quote">«Знак или светофор обретают смысл там, где подсказывают действие до развилки — поэтому мы проходим весь маршрут глазами ребёнка.»</blockquote><div class="clab-tags"><span class="clab-tag">Игровые пространства</span><span class="clab-tag">Промдизайн</span></div></div></a></article><article class="ed-spread-panel" data-lab-epanel="3" hidden><a class="clab-ed-spread-link" href="/blog/stainless/"><div class="clab-ed-media"><img src="/assets/ledovaya/viz-shaiba.jpg" alt="Линза, шайба и дольки: три объекта из нержавейки" loading="lazy"><span class="clab-ed-peek" aria-hidden="true"><strong>Ключевая мысль автора</strong><span>«На реальной площади всё решает обработка поверхности, блики в солнце и стыки деталей — сравниваем три разных объекта бюро.»</span></span></div><div class="clab-ed-body"><div class="clab-ed-author"><span class="clab-ed-av"><img src="/assets/team/portrait-16.webp" alt="" width="40" height="40"></span><div class="clab-ed-author-txt"><b>Анна Безрукова</b><span>Промышленный дизайнер · Готовим материал · 5 мин</span></div></div><h3>Линза, шайба и дольки: три объекта из нержавейки <span class="clab-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></h3><p>Как один материал работает с отражением, масштабом и водой в трёх разных общественных пространствах.</p><blockquote class="clab-ed-quote">«На реальной площади всё решает обработка поверхности, блики в солнце и стыки деталей — сравниваем три разных объекта бюро.»</blockquote><div class="clab-tags"><span class="clab-tag">Материал</span><span class="clab-tag">Арт-объекты</span></div></div></a></article>
+    <div class="ed-pager">
+      <div class="ed-pager-pips" role="tablist" aria-label="Переключение статей"><button type="button" role="tab" aria-selected="true" aria-label="Статья 1" data-lab-etab="0" data-no-marker></button><button type="button" role="tab" aria-selected="false" aria-label="Статья 2" data-lab-etab="1" data-no-marker></button><button type="button" role="tab" aria-selected="false" aria-label="Статья 3" data-lab-etab="2" data-no-marker></button><button type="button" role="tab" aria-selected="false" aria-label="Статья 4" data-lab-etab="3" data-no-marker></button></div>
+      <div class="kartoteka-ctrls">
+        <button type="button" class="kartoteka-btn" data-ed-prev aria-label="Предыдущая статья" data-no-marker>←</button>
+        <span data-ed-counter>1 / 4</span>
+        <button type="button" class="kartoteka-btn" data-ed-next aria-label="Следующая статья" data-no-marker>→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('clabRoot');
+  const main = document.getElementById('content');
+  if (!root || !main) return;
+
+  const state = { focus: 'b', proj: 'a', ed: 'a', tags: 't2', preset: '1', guides: false };
+  const presets = {
+    '1': { focus: 'b', proj: 'a', ed: 'a', tags: 't2' },
+    '2': { focus: 'a', proj: 'b', ed: 'b', tags: 't2' },
+    '3': { focus: 'c', proj: 'c', ed: 'a', tags: 't1' },
+  };
+  const names = {
+    focus: { a: 'A (2×2 крупные события)', b: 'B (4 в ряд, репортаж)', c: 'C (2×2 горизонтальные)' },
+    proj: { a: 'A (3 избранных, subgrid)', b: 'B (6 в 2 ряда, subgrid)', c: 'C (3 + год, subgrid)' },
+    ed: { a: 'A (Разворот + Картотека)', b: 'B (Разворот + Корешки)', c: 'C (Разворот + Шторка и стрелки)' },
+    tags: { t1: 'Т1 (текст через точку)', t2: 'Т2 (лаванда)', t3: 'Т3 (контур)' },
+  };
+
+  function render() {
+    main.setAttribute('data-tag-style', state.tags);
+    main.setAttribute('data-show-guides', String(state.guides));
+    for (const block of ['focus', 'proj', 'ed']) {
+      main.querySelectorAll(`[data-block="${block}"]`).forEach(el => {
+        el.hidden = el.dataset.variant !== state[block];
+      });
+    }
+    for (const key of ['preset', 'focus', 'proj', 'ed', 'tags']) {
+      root.querySelectorAll(`[data-control="${key}"] button`).forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.val === state[key]));
+      });
+    }
+    const gBtn = document.getElementById('clabGuides');
+    if (gBtn) gBtn.setAttribute('aria-pressed', String(state.guides));
+    const sum = document.getElementById('clabSummary');
+    if (sum) {
+      sum.innerHTML = `<strong>Выбрано:</strong> Фокус ${names.focus[state.focus]} · Проекты ${names.proj[state.proj]} · Редакция ${names.ed[state.ed]} · Теги ${names.tags[state.tags]}`;
+    }
+  }
+
+  root.querySelectorAll('[data-control]').forEach(group => {
+    const key = group.dataset.control;
+    group.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (key === 'preset') {
+          Object.assign(state, presets[btn.dataset.val], { preset: btn.dataset.val });
+        } else {
+          state[key] = btn.dataset.val;
+          state.preset = '';
+        }
+        render();
+      });
+    });
+  });
+
+  const gBtn = document.getElementById('clabGuides');
+  if (gBtn) gBtn.addEventListener('click', () => { state.guides = !state.guides; render(); });
+
+  const copyBtn = document.getElementById('clabCopy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const txt = `Карточки РЕЙКИ — Фокус: ${names.focus[state.focus]} | Проекты: ${names.proj[state.proj]} | Редакция: ${names.ed[state.ed]} | Теги: ${names.tags[state.tags]}`;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = 'Скопировано ✓';
+      setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+    });
+  }
+
+  // Wire all 3 editorial spread switchers (kartoteka, spine, pager)
+  main.querySelectorAll('[data-ed-switcher]').forEach(box => {
+    const panels = [...box.querySelectorAll('[data-lab-epanel]')];
+    const tabs = [...box.querySelectorAll('[data-lab-etab]')];
+    const counter = box.querySelector('[data-ed-counter]');
+    const count = tabs.length;
+    let cur = 0;
+    const setIdx = next => {
+      cur = (next + count) % count;
+      panels.forEach((p, i) => { p.hidden = i !== cur; });
+      tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === cur)); });
+      if (counter) counter.textContent = `${cur + 1} / ${count}`;
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => setIdx(i)));
+    const prevBtn = box.querySelector('[data-ed-prev]');
+    const nextBtn = box.querySelector('[data-ed-next]');
+    if (prevBtn) prevBtn.addEventListener('click', () => setIdx(cur - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => setIdx(cur + 1));
+  });
+
+  render();
+})();
+</script>
+</main><footer class="foot big"><div class="wrap"><div class="footrow"><div><h2>Есть место для идеи?</h2></div><div><a class="pill bead" href="/contacts/">Обсудить проект</a></div></div><div class="foot-info"><p class="footer-lead"><span class="footer-heart" aria-hidden="true"></span>Проектируем среду <em>для счастья и развития</em>. Создаём места для прогулок, игры и встреч.</p><div class="netstrip"><strong>Соцсети</strong><div><button type="button" data-net="MAX" title="Ссылка на профиль пока не добавлена">MAX</button><button type="button" data-net="ВКонтакте" title="Ссылка на профиль пока не добавлена">ВКонтакте</button><button type="button" data-net="Pinterest" title="Ссылка на профиль пока не добавлена">Pinterest</button><button type="button" data-net="Behance" title="Ссылка на профиль пока не добавлена">Behance</button><button type="button" data-net="Telegram" title="Ссылка на профиль пока не добавлена">Telegram</button></div><span class="net-status" role="status"></span></div><div class="footer-address"><strong>Контакты бюро</strong><a href="mailto:info@reika.black">info@reika.black</a><a href="tel:+74951203116">+7 (495) 120-31-16</a><a class="bureau-address" href="https://yandex.ru/maps/?ll=37.662910%2C55.744470&z=17&pt=37.662910%2C55.744470%2Cpm2gnm" target="_blank" rel="noopener">109004, г. Москва, ул. Александра Солженицына, д. 23А, стр. 4</a></div></div><div class="footer-wordmark" aria-hidden="true"><div class="mega mega-brand"><span class="dot-home"><span class="rk-fdot"></span></span><span class="mega-letters"></span><span class="letter-i"></span></div></div><div class="footbase"><span>© 2026 ООО «Рейка» · проектное бюро с 2019 года</span><div><a class="legal-link" href="/privacy/">Политика конфиденциальности</a></div></div></div></footer></body></html>

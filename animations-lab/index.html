@@ -1,0 +1,814 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#40313d"><title>Конфигуратор анимаций (для Лии) — РЕЙКА</title><link rel="icon" href="/assets/favicon.svg?v=2"><link rel="stylesheet" href="/tokens/fonts.css"><link rel="stylesheet" href="/review.css?v=266"><link rel="stylesheet" href="/mobile.css?v=238"><script defer src="/review.js?v=261"></script><script defer src="/reika-motion.js?v=238"></script><script defer src="/restore-motion.js"></script><script defer src="/seasonal-snow.js?v=2"></script><link rel="alternate" hreflang="ru" href="/animations-lab/"><link rel="alternate" hreflang="en" href="/en/animations-lab/"></head><body class="edition"><a href="#content" class="skip">К содержанию</a><header class="mast"><div class="bar"></div><div class="wrap navrow"><a class="brand" href="/"><span class="rkmark" aria-hidden="true"><i data-wordmark-dot></i></span><span class="sr">РЕЙКА · на главную</span></a><nav aria-label="Основная навигация"><a href="/about/" ><span data-navlink-text>О бюро</span></a><a href="/projects/" ><span data-navlink-text>Проекты</span></a><a href="/cooperation/" ><span data-navlink-text>Вместе</span></a><a href="/blog/" ><span data-navlink-text>Редакция</span></a></nav><div class="locale" role="group" aria-label="Язык"><button class="locale-current" type="button" lang="ru" aria-current="true" aria-controls="locale-other" aria-label="Текущий язык: русский. Сменить язык">RU</button><a class="locale-other" id="locale-other" href="/en/animations-lab/" hreflang="en" lang="en" aria-label="English version of this page">EN</a></div><a class="pill bead navcta" href="/contacts/">Обсудить проект <b aria-hidden="true"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></div></header><main id="content">
+<style>
+.alab-bar{
+  position:sticky;top:77px;z-index:85;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hair);padding:11px 0;
+}
+.alab-bar-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.alab-bar-title{font:600 13.5px/1.3 var(--inter);color:var(--pl)}
+.alab-bar-title span{font-weight:400;color:var(--stone);margin-left:6px}
+.alab-bar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.alab-btn-outline{
+  padding:7px 13px;border:1px solid var(--pl);border-radius:999px;background:#fff;color:var(--pl);
+  font:580 12.5px/1 var(--inter);cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-state) var(--ease-out),color var(--dur-state) var(--ease-out);
+}
+.alab-btn-outline:hover{background:var(--pl);color:#fff}
+.alab-btn-lime{
+  padding:8px 15px;border:0;border-radius:999px;background:var(--li);color:var(--pl);
+  font:600 12.5px/1 var(--inter);cursor:pointer;white-space:nowrap;
+  transition:transform var(--dur-press) var(--ease-out),background var(--dur-state) var(--ease-out);
+}
+.alab-btn-lime:hover{background:#c6d93f;transform:translateY(-1px)}
+.alab-summary{
+  margin-top:8px;padding:8px 14px;border-radius:10px;background:var(--lav);
+  font:400 12.5px/1.45 var(--inter);color:var(--pl);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+}
+
+.alab-hero{padding-block:clamp(30px,4vw,54px) 22px}
+.alab-hero h1{margin:0 0 12px;font:540 clamp(32px,4.2vw,58px)/1.03 var(--inter);letter-spacing:-.028em;color:var(--pl)}
+.alab-hero p{font-size:17px;line-height:1.5;color:var(--stone);max-width:68ch}
+
+.alab-sec{padding-block:clamp(34px,4.4vw,58px);border-top:1px solid var(--hair)}
+.alab-sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.alab-sec-head h2{margin:0 0 6px;font:540 clamp(24px,2.5vw,38px)/1.08 var(--inter);letter-spacing:-.025em}
+.alab-where{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font:500 12.5px/1.2 var(--inter);color:var(--stone)}
+.alab-where b{color:var(--pl);font-weight:600}
+.alab-where-pill{padding:3px 9px;border-radius:999px;background:var(--lav);color:var(--pl);font:500 12px/1.2 var(--inter)}
+.alab-play-all{
+  padding:7px 13px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--pl);
+  font:550 12.5px/1 var(--inter);cursor:pointer;white-space:nowrap;
+}
+.alab-play-all:hover{border-color:var(--pl);background:var(--faint)}
+
+/* Choice Cards */
+.alab-grid{display:grid;gap:16px}
+.alab-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.alab-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.alab-grid.cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:960px){.alab-grid.cols-3,.alab-grid.cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.alab-grid.cols-3,.alab-grid.cols-2,.alab-grid.cols-5{grid-template-columns:1fr}}
+
+.alab-opt{
+  position:relative;border:1.5px solid var(--hair);border-radius:14px;background:#fff;
+  padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  cursor:pointer;text-align:left;
+  transition:border-color var(--dur-state) var(--ease-out),box-shadow var(--dur-state) var(--ease-out);
+}
+.alab-opt:hover{border-color:var(--pl)}
+.alab-opt[aria-checked="true"]{
+  border-color:var(--pl);
+  box-shadow:0 0 0 3px rgba(209,227,75,.65);
+}
+.alab-opt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.alab-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+  background:var(--faint);color:var(--pl);font:600 11.5px/1.2 var(--inter);
+}
+.alab-opt[aria-checked="true"] .alab-badge{background:var(--li)}
+.alab-check{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid var(--hair);flex:none;
+  display:grid;place-items:center;font-size:12px;color:transparent;
+}
+.alab-opt[aria-checked="true"] .alab-check{background:var(--pl);border-color:var(--pl);color:var(--li)}
+.alab-opt h3{margin:6px 0 4px;font:600 16.5px/1.25 var(--inter);color:var(--ri)}
+.alab-opt p{margin:0;font:400 13.5px/1.45 var(--inter);color:var(--stone)}
+.alab-spec{font:500 11.5px/1.35 var(--inter);color:var(--stone);padding-top:8px;border-top:1px solid #eeecf6}
+
+/* Live interactive demo stages */
+.alab-stage{
+  min-height:112px;border-radius:10px;padding:22px 18px;
+  background:var(--faint);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;
+}
+.alab-stage.is-hero{
+  background:linear-gradient(105deg,rgba(20,18,22,.82),rgba(32,38,30,.64)),url('/assets/images/hero-shchyolkovo-playground.webp') center/cover;
+  color:#fff;
+}
+.alab-stage.is-plum{background:var(--pl);color:#fff}
+
+/* ---------- 1. LIGHT LINK DEMOS (Anna 1B + Danya's 4 Claude variants) ---------- */
+.al-link{
+  position:relative;display:inline-flex;align-items:center;gap:6px;
+  font:520 20px/1.35 var(--inter);color:var(--ri);isolation:isolate;
+  cursor:pointer;user-select:none;
+}
+.al-link.is-inline{font-size:15.5px;font-weight:450}
+
+/* 1B: Clean marker behind text, shifted down */
+.al-1b .al-txt{
+  background-image:linear-gradient(var(--li),var(--li));
+  background-position:left 93%;background-size:0% .42em;background-repeat:no-repeat;
+  transition:background-size 320ms var(--ease-out);
+}
+.al-1b:hover .al-txt,.al-1b.is-demo .al-txt{background-size:100% .42em}
+.al-1b .al-arr{transition:transform 320ms var(--ease-out)}
+.al-1b:hover .al-arr,.al-1b.is-demo .al-arr{transform:translate(3px,-3px)}
+
+/* D1: Точка -> штрих (Danya) */
+.al-d1{padding-right:16px}
+.al-d1::after{
+  content:'';position:absolute;right:2px;bottom:3px;width:7px;height:7px;border-radius:999px;
+  background:#9bad22;z-index:-1;
+  transition:width 420ms var(--ease-out),height 420ms var(--ease-out),right 420ms var(--ease-out),bottom 420ms var(--ease-out),background 320ms ease,border-radius 300ms ease;
+}
+.al-d1:hover::after,.al-d1.is-demo::after{
+  right:14px;bottom:0;width:calc(100% - 10px);height:.44em;border-radius:1px;background:var(--li);
+}
+
+/* D2: Прыжок точки (Danya + Anna's calmer timing) */
+.al-d2{padding-right:16px}
+.al-d2::after{
+  content:'';position:absolute;right:2px;bottom:3px;width:7px;height:7px;border-radius:999px;
+  background:#9bad22;z-index:-1;
+}
+.al-d2:hover::after,.al-d2.is-demo::after{
+  animation:alDotHop 660ms var(--ease-out) forwards;
+}
+@keyframes alDotHop{
+  0%{width:7px;height:7px;right:2px;bottom:3px;border-radius:999px;background:#9bad22;transform:scale(1.25,.75)}
+  28%{width:7px;height:7px;right:8px;bottom:14px;border-radius:999px;background:var(--li);transform:scale(.9,1.15)}
+  52%{width:12px;height:5px;right:14px;bottom:1px;border-radius:6px;background:var(--li);transform:scale(1.2,.8)}
+  100%{width:calc(100% - 10px);height:.44em;right:14px;bottom:0;border-radius:1px;background:var(--li);transform:none}
+}
+
+/* D3: Точка ведёт штрих с начала */
+.al-d3{padding-right:16px}
+.al-d3::after{
+  content:'';position:absolute;left:calc(100% - 9px);bottom:3px;width:7px;height:7px;border-radius:999px;
+  background:#9bad22;z-index:-1;
+}
+.al-d3:hover::after,.al-d3.is-demo::after{
+  animation:alDotLead 560ms var(--ease-out) forwards;
+}
+@keyframes alDotLead{
+  0%{left:calc(100% - 9px);width:7px;height:7px;bottom:3px;border-radius:999px;background:#9bad22}
+  38%{left:-2px;width:16px;height:4px;bottom:1px;border-radius:999px;background:var(--li)}
+  75%{left:-2px;width:calc(100% - 12px);height:4px;bottom:1px;border-radius:2px;background:var(--li)}
+  100%{left:-2px;width:calc(100% - 12px);height:.44em;bottom:0;border-radius:1px;background:var(--li)}
+}
+
+/* D4: Тень штриха (resting 2px lime line grows into highlight bar) */
+.al-d4::after{
+  content:'';position:absolute;left:-2px;right:-2px;bottom:0;height:2px;
+  background:var(--li);z-index:-1;
+  transition:height 280ms var(--ease-out);
+}
+.al-d4:hover::after,.al-d4.is-demo::after{height:.46em}
+
+/* С1: Свиток-выделение с пинами (идея Ани · iOS selection handles) */
+.al-sel{
+  gap:8px;padding:2px 0;
+}
+.al-sel-wrap{
+  position:relative;display:inline-block;padding:1px 6px 2px;isolation:isolate;
+}
+.al-sel-wrap::before{
+  content:'';position:absolute;left:6px;right:6px;bottom:0;height:1.5px;
+  background:currentColor;opacity:.35;transition:opacity 200ms ease;
+}
+.al-sel-bg{
+  position:absolute;top:1px;bottom:1px;left:0;width:0;z-index:-1;pointer-events:none;
+  background:rgba(209,227,75,.36);
+  border-left:2px solid #96ab16;border-right:2px solid #96ab16;
+  opacity:0;
+  transition:width 420ms var(--ease-out),opacity 160ms ease;
+}
+.al-sel-bg::before,.al-sel-bg::after{
+  content:'';position:absolute;width:8px;height:8px;border-radius:50%;
+  background:#96ab16;transform:scale(0);
+}
+.al-sel-bg::before{left:-5px;top:-4px;transition:transform 260ms var(--ease-spring) 40ms}
+.al-sel-bg::after{right:-5px;bottom:-4px;transition:transform 280ms var(--ease-spring) 180ms}
+.al-sel-dot{
+  width:11px;height:11px;border-radius:50%;background:var(--li);flex:none;
+  transition:transform 280ms var(--ease-out),opacity 240ms ease;
+}
+.al-sel .al-arr{transition:transform 320ms var(--ease-out)}
+.al-sel:hover .al-sel-wrap::before,.al-sel.is-demo .al-sel-wrap::before{opacity:0}
+.al-sel:hover .al-sel-bg,.al-sel.is-demo .al-sel-bg{width:100%;opacity:1}
+.al-sel:hover .al-sel-bg::before,.al-sel.is-demo .al-sel-bg::before,
+.al-sel:hover .al-sel-bg::after,.al-sel.is-demo .al-sel-bg::after{transform:scale(1)}
+.al-sel:hover .al-sel-dot,.al-sel.is-demo .al-sel-dot{transform:translateX(-6px) scale(.4);opacity:0}
+.al-sel:hover .al-arr,.al-sel.is-demo .al-arr{transform:translate(3px,-3px)}
+
+/* Dark / photo variant of Scroll Selection */
+.al-dark.al-td{padding:2px 0;gap:7px}
+.al-dark.al-td .al-sel-wrap::before{background:rgba(255,255,255,.55);opacity:1}
+.al-dark.al-td .al-sel-bg{
+  background:rgba(209,227,75,.30);
+  border-left-color:var(--li);border-right-color:var(--li);
+}
+.al-dark.al-td .al-sel-bg::before,.al-dark.al-td .al-sel-bg::after{background:var(--li)}
+.al-dark.al-td:hover .al-sel-wrap::before,.al-dark.al-td.is-demo .al-sel-wrap::before{opacity:0}
+.al-dark.al-td:hover .al-sel-bg,.al-dark.al-td.is-demo .al-sel-bg{width:100%;opacity:1}
+.al-dark.al-td:hover .al-sel-bg::before,.al-dark.al-td.is-demo .al-sel-bg::before,
+.al-dark.al-td:hover .al-sel-bg::after,.al-dark.al-td.is-demo .al-sel-bg::after{transform:scale(1)}
+.al-dark.al-td:hover .al-sel-dot,.al-dark.al-td.is-demo .al-sel-dot{transform:translateX(-6px) scale(.4);opacity:0}
+.al-dark.al-td:hover .al-arr,.al-dark.al-td.is-demo .al-arr{transform:translate(3px,-3px)}
+
+/* ---------- 2. DARK / PHOTO LINK DEMOS ---------- */
+.al-dark{
+  position:relative;display:inline-flex;align-items:center;gap:6px;
+  font:500 17px/1.35 var(--inter);color:#fff;isolation:isolate;cursor:pointer;padding:1px 3px;
+}
+/* T-A: Anna's Hero shadow-bar idea (white underline -> bright lime highlight fill!) */
+.al-ta{border-bottom:1.5px solid rgba(255,255,255,.72);padding-bottom:2px;transition:color 260ms ease,border-color 260ms ease}
+.al-ta::after{
+  content:'';position:absolute;inset:0;z-index:-1;background:var(--li);
+  transform:scaleY(0);transform-origin:bottom center;
+  transition:transform 300ms var(--ease-out);
+}
+.al-ta:hover,.al-ta.is-demo{color:var(--pl);border-color:var(--li)}
+.al-ta:hover::after,.al-ta.is-demo::after{transform:scaleY(1)}
+
+/* T-B: Clean sweeping lime line (current 1B dark) */
+.al-tb{padding-bottom:3px;transition:color 220ms ease}
+.al-tb::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--li);
+  transform:scaleX(0);transform-origin:left center;transition:transform 300ms var(--ease-out);
+}
+.al-tb:hover,.al-tb.is-demo{color:var(--li)}
+.al-tb:hover::after,.al-tb.is-demo::after{transform:scaleX(1)}
+
+/* T-C: Green dot stretches into lime line on dark */
+.al-tc{padding-right:16px;padding-bottom:3px;transition:color 220ms ease}
+.al-tc::after{
+  content:'';position:absolute;right:2px;bottom:4px;width:6px;height:6px;border-radius:999px;background:var(--li);
+  transition:width 360ms var(--ease-out),height 360ms var(--ease-out),right 360ms var(--ease-out),bottom 360ms var(--ease-out);
+}
+.al-tc:hover,.al-tc.is-demo{color:var(--li)}
+.al-tc:hover::after,.al-tc.is-demo::after{right:14px;bottom:0;width:calc(100% - 14px);height:2px}
+
+/* ---------- 3. CARD HOVER DEMOS ---------- */
+.al-card-demo{width:100%;background:#fff;border:1px solid #ece9f2;overflow:hidden;transition:transform 320ms var(--ease-out),box-shadow 320ms var(--ease-out)}
+.al-card-img{aspect-ratio:16/9;overflow:hidden;background:var(--lav);position:relative}
+.al-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 450ms var(--ease-out)}
+.al-card-body{padding:12px 14px}
+.al-card-body small{display:block;font:500 12px/1.3 var(--inter);color:var(--stone)}
+.al-card-body strong{display:inline-block;margin-top:4px;font:580 16px/1.25 var(--inter);color:var(--ri)}
+.al-card-body .al-c-arr{display:inline-block;transition:transform 320ms var(--ease-out)}
+
+/* K-A: Lift -4px, NO photo crop zoom (Danya) */
+.al-ka:hover,.al-ka.is-demo{transform:translateY(-5px);box-shadow:0 12px 28px rgba(49,41,48,.10)}
+.al-ka:hover .al-c-arr,.al-ka.is-demo .al-c-arr{transform:translate(3px,-3px)}
+
+/* K-B: Gentle photo zoom 1.03 */
+.al-kb:hover .al-card-img img,.al-kb.is-demo .al-card-img img{transform:scale(1.04)}
+.al-kb:hover .al-c-arr,.al-kb.is-demo .al-c-arr{transform:translate(3px,-3px)}
+
+/* K-C: Zero photo motion, title lime marker */
+.al-kc strong{
+  background-image:linear-gradient(var(--li),var(--li));background-position:left 93%;
+  background-size:0% .38em;background-repeat:no-repeat;transition:background-size 320ms var(--ease-out);
+}
+.al-kc:hover strong,.al-kc.is-demo strong{background-size:100% .38em}
+.al-kc:hover .al-c-arr,.al-kc.is-demo .al-c-arr{transform:translate(3px,-3px)}
+
+/* ---------- 4. ARTICLE CURTAIN DEMO ---------- */
+.al-curtain{
+  position:absolute;inset:auto 0 0 0;padding:11px 14px;background:rgba(255,255,255,.96);
+  border-left:3px solid var(--li);font:400 12.5px/1.4 var(--inter);color:var(--ri);
+  transform:translateY(102%);transition:transform 380ms var(--ease-out);
+}
+.al-sa:hover .al-curtain,.al-sa.is-demo .al-curtain{transform:translateY(0)}
+.al-mini-av{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:500 12px/1.2 var(--inter);color:var(--stone)}
+.al-mini-av img{width:28px;height:28px;border-radius:50%;object-fit:cover;filter:grayscale(1);transition:filter 320ms var(--ease-out)}
+.al-sb:hover .al-mini-av img,.al-sb.is-demo .al-mini-av img,.al-sa:hover .al-mini-av img,.al-sa.is-demo .al-mini-av img{filter:grayscale(0)}
+
+/* ---------- 6. AGREED MICRO-EASTER-EGGS SHOWCASE ---------- */
+.al-easter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.al-easter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.al-easter-grid{grid-template-columns:1fr}}
+.al-easter-card{
+  border:1px solid var(--hair);border-radius:14px;background:#fff;padding:16px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+}
+.al-easter-box{
+  height:92px;border-radius:10px;background:var(--pl);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;
+}
+.al-easter-box.is-light{background:var(--faint);color:var(--pl)}
+.al-easter-card h3{margin:0 0 4px;font:600 15px/1.25 var(--inter)}
+.al-easter-card p{margin:0;font:400 13px/1.4 var(--inter);color:var(--stone)}
+.al-demo-star{
+  width:52px;height:52px;border:0;background:transparent;cursor:pointer;padding:0;
+  display:grid;place-items:center;
+}
+.al-demo-star .star-drawn{width:46px;height:46px}
+.al-demo-dot{
+  width:20px;height:20px;border-radius:50%;background:var(--li);border:0;cursor:pointer;
+  transition:background 120ms ease;
+}
+.al-demo-dot.is-bounce{animation:alDotBounce 880ms cubic-bezier(.22,.61,.36,1)}
+@keyframes alDotBounce{
+  0%{transform:translateY(0) scale(1,1)}
+  12%{transform:translateY(2px) scale(1.18,.84)}
+  40%{transform:translateY(-28px) scale(.92,1.10)}
+  68%{transform:translateY(0) scale(1.16,.86)}
+  84%{transform:translateY(-8px) scale(.97,1.04)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+.al-demo-nav-live{
+  position:relative;display:inline-flex;align-items:center;padding:6px 10px;
+  font:500 16px/1.3 var(--inter);color:var(--ri);text-decoration:none;cursor:pointer;
+}
+</style>
+
+<div class="alab-bar" id="alabRoot">
+  <div class="wrap">
+    <div class="alab-bar-in">
+      <div class="alab-bar-title">Конфигуратор анимаций РЕЙКИ <span>· варианты Ани + Дани для утверждения с Лией</span></div>
+      <div class="alab-bar-actions">
+        <a class="alab-btn-outline" href="/cards-lab/" data-no-marker>Карточки</a>
+        <a class="alab-btn-outline" href="/link-lab/" data-no-marker>Ссылки</a>
+        <a class="alab-btn-outline" href="/season-lab/" data-no-marker>Снег и сезоны</a>
+        <button type="button" class="alab-btn-lime" id="alabCopy" data-no-marker>Скопировать выбранную связку</button>
+      </div>
+    </div>
+    <div class="alab-summary">
+      <span id="alabSummary"></span>
+      <span>Кликай на любую карточку, чтобы выбрать вариант · наводи для живого теста</span>
+    </div>
+  </div>
+</div>
+
+<section class="wrap alab-hero">
+  <span class="eyebrow">Единая система · 3 кривые · 6 таймингов</span>
+  <h1>Конфигуратор анимаций</h1>
+  <p>Собрали в одном месте все спорные анимации (наши и Данины), с указанием <strong>где именно на сайте</strong> работает каждый приём. Наводи мышкой, жми «Проиграть все» и выбирай кликом итоговую комбинацию — потом прикрутим на сайт только утверждённое.</p>
+</section>
+
+<section class="wrap alab-sec" data-group="lightLinks">
+  <div class="alab-sec-head">
+    <div>
+      <h2>1. Ссылки на светлом фоне</h2>
+      <div class="alab-where">
+        <b>Где на сайте:</b>
+        <span class="alab-where-pill">«Все проекты <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg>»</span>
+        <span class="alab-where-pill">«Все материалы <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg>»</span>
+        <span class="alab-where-pill">ссылки в тексте «О бюро» и «Вместе»</span>
+        <span class="alab-where-pill">попап «Напишите нам!»</span>
+      </div>
+    </div>
+    <button type="button" class="alab-play-all" data-play-group="lightLinks" data-no-marker>Проиграть все ▶</button>
+  </div>
+
+  <div class="alab-grid cols-5">
+    <button type="button" class="alab-opt" role="radio" aria-checked="true" data-val="1Б (Чистый маркер)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">1Б · выбор Ани</span><span class="alab-check">✓</span></div>
+        <h3>Чистый маркер за текстом</h3>
+        <p>Без лишних точек и линий у стрелок <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg>. При наведении маркер плавно проходит за текстом со сдвигом вниз.</p>
+      </div>
+      <div class="alab-stage">
+        <span class="al-link al-1b" data-demo-el><span class="al-txt">Все проекты</span> <span class="al-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></span>
+        <span class="al-link is-inline al-1b" data-demo-el><span class="al-txt">подробнее о подходе бюро</span></span>
+      </div>
+      <div class="alab-spec">320 мс · сдвиг вниз · идеально для плотного текста и стрелок</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="Д1 (Точка → штрих)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Д1 · идея Дани</span><span class="alab-check">✓</span></div>
+        <h3>Точка → штрих</h3>
+        <p>В покое рядом со ссылкой стоит зелёная точка. При наведении она вытягивается влево в лаймовый маркер за текстом.</p>
+      </div>
+      <div class="alab-stage">
+        <span class="al-link al-d1" data-demo-el>Все проекты</span>
+        <span class="al-link is-inline al-d1" data-demo-el>Все материалы</span>
+      </div>
+      <div class="alab-spec">420 мс · точка #9bad22 → #d1e34b · эффектно для одиночных ссылок</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="Д2 (Прыжок точки)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Д2 · Даня + правка Ани</span><span class="alab-check">✓</span></div>
+        <h3>Мягкий прыжок точки</h3>
+        <p>Точка чуть замедленно подпрыгивает («прыг — и растеклась в штрих»), перекликаясь с прыгающей точкой в логотипе и подвале.</p>
+      </div>
+      <div class="alab-stage">
+        <span class="al-link al-d2" data-demo-el>Все проекты</span>
+        <span class="al-link is-inline al-d2" data-demo-el>Все материалы</span>
+      </div>
+      <div class="alab-spec">660 мс (спокойный отскок) · самый игровой, лучше только на главных ссылках</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="Д3 (Точка ведёт штрих)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Д3 · вариант Дани</span><span class="alab-check">✓</span></div>
+        <h3>Точка ведёт штрих с начала</h3>
+        <p>Точка перекатывается к началу слова и рисует штрих слева направо по направлению чтения.</p>
+      </div>
+      <div class="alab-stage">
+        <span class="al-link al-d3" data-demo-el>Все проекты</span>
+        <span class="al-link is-inline al-d3" data-demo-el>Все материалы</span>
+      </div>
+      <div class="alab-spec">560 мс · плавная «капля» вдоль строки</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="Д4 (Тень штриха)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Д4 · Даня + Аня</span><span class="alab-check">✓</span></div>
+        <h3>Тень штриха (2 px → маркер)</h3>
+        <p>Без точки: в покое тонкая лаймовая линия 2 px за текстом, при наведении быстро вырастает в полный маркер.</p>
+      </div>
+      <div class="alab-stage">
+        <span class="al-link al-d4" data-demo-el>Все проекты <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span>
+        <span class="al-link is-inline al-d4" data-demo-el>ссылка внутри абзаца</span>
+      </div>
+      <div class="alab-spec">280 мс · самый быстрый и чистый для текста с запятыми</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="С1 (Свиток-выделение с пинами)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">С1 · новая идея Ани</span><span class="alab-check">✓</span></div>
+        <h3>Свиток-выделение с шариками на палочках</h3>
+        <p>При наведении под текстом разворачивается полупрозрачный лаймовый свиток с плотными зелёными краями и двумя шариками-пинами (сверху слева и снизу справа). Работает и с мячиком, и со стрелкой.</p>
+      </div>
+      <div class="alab-stage">
+        <span class="al-link al-sel" data-demo-el><span class="al-sel-wrap"><i class="al-sel-bg" aria-hidden="true"></i>Все проекты</span><i class="al-sel-dot" aria-hidden="true"></i></span>
+        <span class="al-link is-inline al-sel" data-demo-el><span class="al-sel-wrap"><i class="al-sel-bg" aria-hidden="true"></i>Обсудить проект</span><span class="al-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></span>
+      </div>
+      <div class="alab-spec">420 мс · полупрозрачная заливка под текстом · контраст 100%</div>
+    </button>
+  </div>
+</section>
+
+<section class="wrap alab-sec" data-group="darkLinks">
+  <div class="alab-sec-head">
+    <div>
+      <h2>2. Ссылки на тёмном и фото-фоне</h2>
+      <div class="alab-where">
+        <b>Где на сайте:</b>
+        <span class="alab-where-pill">Hero: «Проектное бюро · Благоустройство»</span>
+        <span class="alab-where-pill">подпись слайд-шоу в Hero</span>
+        <span class="alab-where-pill">сливовый подвал Главной</span>
+      </div>
+    </div>
+    <button type="button" class="alab-play-all" data-play-group="darkLinks" data-no-marker>Проиграть все ▶</button>
+  </div>
+
+  <div class="alab-grid cols-2">
+    <button type="button" class="alab-opt" role="radio" aria-checked="true" data-val="Т-А (Белая линия → лайм-выделение)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Т-А · сейчас в Hero и подвале</span><span class="alab-check">✓</span></div>
+        <h3>Тень штриха на фото (белый → лайм)</h3>
+        <p>В покое белый текст и белое подчёркивание (хорошо читается на цветном фото!). При наведении поднимается в яркое лаймовое выделение.</p>
+      </div>
+      <div class="alab-stage is-hero">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="al-dark al-ta" data-demo-el>Проектное бюро</span>
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--li)"></span>
+          <span class="al-dark al-ta" data-demo-el>Благоустройство</span>
+        </div>
+        <span class="al-dark al-ta" style="font-size:14px" data-demo-el>Щёлковский городской парк <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span>
+      </div>
+      <div class="alab-spec">300 мс · максимальный контраст на фотографии</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="Т-Б (Чистая лаймовая линия)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Т-Б · строгий вариант</span><span class="alab-check">✓</span></div>
+        <h3>Чистая лаймовая линия</h3>
+        <p>Спокойный белый текст; при наведении слева направо прочерчивается лаймовая линия, а текст подсвечивается лаймом.</p>
+      </div>
+      <div class="alab-stage is-plum">
+        <span class="al-dark al-tb" data-demo-el>info@reika.black</span>
+        <span class="al-dark al-tb" style="font-size:14px" data-demo-el>Политика конфиденциальности</span>
+      </div>
+      <div class="alab-spec">300 мс · строго и спокойно для сливового подвала</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="Т-В (Точка → лайм-линия)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Т-В · с точкой на тёмном</span><span class="alab-check">✓</span></div>
+        <h3>Зелёная точка → лаймовая линия</h3>
+        <p>Маленькая лаймовая точка рядом с белой ссылкой вытягивается в подчёркивание при наведении (пара к Д1 на светлом).</p>
+      </div>
+      <div class="alab-stage is-hero">
+        <span class="al-dark al-tc" data-demo-el>Щёлковский городской парк</span>
+        <span class="al-dark al-tc" style="font-size:14px" data-demo-el>Проектное бюро</span>
+      </div>
+      <div class="alab-spec">360 мс · единая логика с «Точка → штрих»</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="Т-Г (Свиток-выделение с пинами на тёмном)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Т-Г · новая идея Ани</span><span class="alab-check">✓</span></div>
+        <h3>Свиток с пинами на тёмном фоне</h3>
+        <p>Белый текст остаётся белым и чётким — под ним раскрывается полупрозрачный лаймовый свиток с яркими краями и шариками-пинами.</p>
+      </div>
+      <div class="alab-stage is-plum">
+        <span class="al-dark al-td" data-demo-el><span class="al-sel-wrap"><i class="al-sel-bg" aria-hidden="true"></i>info@reika.black</span><i class="al-sel-dot" aria-hidden="true"></i></span>
+        <span class="al-dark al-td" style="font-size:14px" data-demo-el><span class="al-sel-wrap"><i class="al-sel-bg" aria-hidden="true"></i>Щёлковский городской парк</span><span class="al-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></span>
+      </div>
+      <div class="alab-spec">420 мс · пара к С1 · не ломает контраст на фото и в подвале</div>
+    </button>
+  </div>
+</section>
+
+<section class="wrap alab-sec" data-group="cardHover">
+  <div class="alab-sec-head">
+    <div>
+      <h2>3. Ховер карточек (Проекты и События)</h2>
+      <div class="alab-where">
+        <b>Где на сайте:</b>
+        <span class="alab-where-pill">Каталог «Проекты»</span>
+        <span class="alab-where-pill">Главная: «Сейчас в фокусе»</span>
+        <span class="alab-where-pill">Проекты на Главной</span>
+      </div>
+    </div>
+    <button type="button" class="alab-play-all" data-play-group="cardHover" data-no-marker>Проиграть все ▶</button>
+  </div>
+
+  <div class="alab-grid cols-3">
+    <button type="button" class="alab-opt" role="radio" aria-checked="true" data-val="К-А (Подъём -5px без кропа)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">К-А · предложение Дани</span><span class="alab-check">✓</span></div>
+        <h3>Лёгкий подъём карточки (без кропа фото)</h3>
+        <p>Фотография не обрезается внутри рамки — карточка мягко приподнимается на 5 px, стрелка <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg> уходит вправо-вверх.</p>
+      </div>
+      <div class="alab-stage" style="padding:12px">
+        <div class="al-card-demo al-ka" data-demo-el>
+          <div class="al-card-img"><img src="/assets/park/hero.jpg" alt="" loading="lazy"></div>
+          <div class="al-card-body"><small>Щёлково · Парки</small><strong>Щёлковский парк <span class="al-c-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></strong></div>
+        </div>
+      </div>
+      <div class="alab-spec">320 мс · честная геометрия кадра без обрезки</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="К-Б (Мягкий зум фото 1.04)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">К-Б · классика</span><span class="alab-check">✓</span></div>
+        <h3>Мягкий зум фото внутри рамки</h3>
+        <p>Сетка остаётся абсолютно неподвижной, а кадр внутри плавно «подходит ближе» на 4%.</p>
+      </div>
+      <div class="alab-stage" style="padding:12px">
+        <div class="al-card-demo al-kb" data-demo-el>
+          <div class="al-card-img"><img src="/assets/yablonevy/ploshad-vecher.jpg" alt="" loading="lazy"></div>
+          <div class="al-card-body"><small>Красногорск · Скверы</small><strong>Яблоневый сквер <span class="al-c-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></strong></div>
+        </div>
+      </div>
+      <div class="alab-spec">450 мс · спокойный редакционный ритм</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="К-В (Маркер заголовка без зума)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">К-В · строгий минимум</span><span class="alab-check">✓</span></div>
+        <h3>Без движения фото — только маркер</h3>
+        <p>Фото вообще не шевелится; при наведении за заголовком всплывает фирменный лаймовый штрих и двигается <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg>.</p>
+      </div>
+      <div class="alab-stage" style="padding:12px">
+        <div class="al-card-demo al-kc" data-demo-el>
+          <div class="al-card-img"><img src="/assets/ledovaya/viz-katok.jpg" alt="" loading="lazy"></div>
+          <div class="al-card-body"><small>Балашиха · Площади</small><strong>Ледовая площадь <span class="al-c-arr"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span></strong></div>
+        </div>
+      </div>
+      <div class="alab-spec">320 мс · 100% в едином языке со ссылками</div>
+    </button>
+  </div>
+</section>
+
+<section class="wrap alab-sec" data-group="articleHover">
+  <div class="alab-sec-head">
+    <div>
+      <h2>4. Предпросмотр карточки статьи</h2>
+      <div class="alab-where">
+        <b>Где на сайте:</b>
+        <span class="alab-where-pill">Главная: разворот «От редакции»</span>
+        <span class="alab-where-pill">Страница «Редакция»</span>
+      </div>
+    </div>
+    <button type="button" class="alab-play-all" data-play-group="articleHover" data-no-marker>Проиграть все ▶</button>
+  </div>
+
+  <div class="alab-grid cols-2">
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="С-А (Мягкая шторка текста на фото)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">С-А · альтернатива (снята с сайта)</span><span class="alab-check">✓</span></div>
+        <h3>Шторка-выноска текста поверх фото</h3>
+        <p>При наведении снизу поднимается белый листок с цитатой автора. Сняли с сайта, чтобы не плодить лишние типы шторок.</p>
+      </div>
+      <div class="alab-stage" style="padding:12px">
+        <div class="al-card-demo al-sa" data-demo-el>
+          <div class="al-card-img">
+            <img src="/assets/park/viz-avto.jpg" alt="" loading="lazy">
+            <div class="al-curtain">«Знак или светофор работают там, где подсказывают выбор до развилки — поэтому проходим маршрут глазами ребёнка.»</div>
+          </div>
+          <div class="al-card-body">
+            <small>Игровые пространства · 5 мин</small>
+            <strong>Автогородок: улица в детском масштабе <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></strong>
+            <div class="al-mini-av"><img src="/assets/team/portrait-16.webp" alt="">Анна Безрукова · Промышленный дизайнер</div>
+          </div>
+        </div>
+      </div>
+      <div class="alab-spec">380 мс · архивный вариант на случай, если Лия захочет сравнить</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="true" data-val="С-Б (Чистое фото, без шторки)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">С-Б · сейчас на сайте</span><span class="alab-check">✓</span></div>
+        <h3>Чистое фото без шторки (цитата в развороте)</h3>
+        <p>Фото остаётся чистым, цитата сразу видна в теле карточки; при наведении оживает круглый портрет автора (Ч/Б → цвет) и сдвигается стрелка <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg>.</p>
+      </div>
+      <div class="alab-stage" style="padding:12px">
+        <div class="al-card-demo al-sb" data-demo-el>
+          <div class="al-card-img"><img src="/assets/park/id-carriers.jpg" alt="" loading="lazy"></div>
+          <div class="al-card-body">
+            <small>Графика в городе · 3 мин</small>
+            <strong>Как утка с Клязьмы стала знаком парка <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></strong>
+            <div class="al-mini-av"><img src="/assets/team/portrait-17.webp" alt="">Даниил Шувалов · Графический дизайнер</div>
+          </div>
+        </div>
+      </div>
+      <div class="alab-spec">320 мс · если цитата уже вынесена в разворот справа</div>
+    </button>
+  </div>
+</section>
+
+<section class="wrap alab-sec" data-group="ctaInner">
+  <div class="alab-sec-head">
+    <div>
+      <h2>5. Кнопка «Обсудить проект» на внутренних страницах</h2>
+      <div class="alab-where">
+        <b>Где на сайте:</b>
+        <span class="alab-where-pill">О бюро</span>
+        <span class="alab-where-pill">Проекты</span>
+        <span class="alab-where-pill">Вместе</span>
+        <span class="alab-where-pill">Редакция</span>
+        <span class="alab-where-pill" style="background:var(--li)">На Главной остаётся живой перелёт + бусинки!</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="alab-grid cols-2">
+    <button type="button" class="alab-opt" role="radio" aria-checked="true" data-val="Б-А (Выезд справа внизу fade-in)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Б-А · предложение Дани</span><span class="alab-check">✓</span></div>
+        <h3>Спокойный выезд справа внизу (fade-in)</h3>
+        <p>Никакой «прыгающей блохи»: при прокрутке кнопка плавно появляется в правом нижнем углу и тихо держится на месте, с бусинками при наведении.</p>
+      </div>
+      <div class="alab-spec">Согласовано Аней и Даней как главный кандидат для внутренних страниц</div>
+    </button>
+
+    <button type="button" class="alab-opt" role="radio" aria-checked="false" data-val="Б-Б (Только закреплена в шапке)" data-no-marker>
+      <div>
+        <div class="alab-opt-top"><span class="alab-badge">Б-Б · сейчас на сайте</span><span class="alab-check">✓</span></div>
+        <h3>Фиксирована только в липкой шапке</h3>
+        <p>Поверх контента вообще ничего не плавает — кнопка с бусинками всегда под рукой в правом верхнем углу шапки.</p>
+      </div>
+      <div class="alab-spec">Максимум чистого экрана, не перекрывает карточки и фото</div>
+    </button>
+  </div>
+</section>
+
+<section class="wrap alab-sec">
+  <div class="alab-sec-head">
+    <div>
+      <h2>6. Уже согласовано Аней и Даней (потыкай вживую!)</h2>
+      <div class="alab-where">
+        <b>Общие правила:</b>
+        <span class="alab-where-pill">3 кривые · 6 таймингов</span>
+        <span class="alab-where-pill">слайд-шоу: 4 сек + зум 1.05 → 1</span>
+        <span class="alab-where-pill">точка в подвале: каждое 3-е появление (пасхалка!)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="al-easter-grid">
+    <div class="al-easter-card">
+      <div class="al-easter-box">
+        <button class="star al-demo-star" type="button" style="position:static;right:auto;top:auto" aria-label="Покрутить звёздочку"><span class="star-drawn"></span></button>
+      </div>
+      <div>
+        <h3>Звёздочка Hero</h3>
+        <p>Наведи — колышется; кликни — крутится на 360° и на Главной перелистывает слайд-шоу на случайный кадр.</p>
+      </div>
+    </div>
+
+    <div class="al-easter-card">
+      <div class="al-easter-box">
+        <button class="al-demo-dot" id="alabDemoDot" type="button" aria-label="Подпрыгнуть и сменить цвет"></button>
+      </div>
+      <div>
+        <h3>Прыгучая точка (смена цвета)</h3>
+        <p>Кликни или наведи — прыгает и меняет цвет в момент касания (лайм → лаванда → белый), как точка логотипа в подвале.</p>
+      </div>
+    </div>
+
+    <div class="al-easter-card">
+      <div class="al-easter-box is-light">
+        <a href="#" class="al-demo-nav-live" id="alabDemoNav" onclick="return false"><span data-navlink-text>Проекты</span></a>
+      </div>
+      <div>
+        <h3>Прицел навигации (актуальный)</h3>
+        <p>Живой прицел из шапки с 4 отделёнными рисками + засечкой по клику. На активном разделе отключается (там лаймовый маркер).</p>
+      </div>
+    </div>
+
+    <div class="al-easter-card">
+      <div class="al-easter-box is-light">
+        <a href="/contacts/" class="pill bead" id="alabDemoCta" onclick="return false">Обсудить проект <b aria-hidden="true"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a>
+      </div>
+      <div>
+        <h3>Бусинки на кнопке CTA</h3>
+        <p>Живые точки по контуру главной кнопки + разлёт при нажатии (подключен настоящий движок из шапки).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const selections = {
+    lightLinks: '1Б (Чистый маркер)',
+    darkLinks: 'Т-А (Белая линия → лайм-выделение)',
+    cardHover: 'К-А (Подъём -5px без кропа)',
+    articleHover: 'С-Б (Чистое фото, без шторки)',
+    ctaInner: 'Б-А (Выезд справа внизу fade-in)',
+  };
+
+  function updateSummary() {
+    const el = document.getElementById('alabSummary');
+    if (!el) return;
+    el.innerHTML =
+      `<strong>Выбор:</strong> Светлые ссылки: ${selections.lightLinks} · ` +
+      `Тёмные/Hero: ${selections.darkLinks} · ` +
+      `Карточки: ${selections.cardHover} · ` +
+      `Статьи: ${selections.articleHover} · ` +
+      `Кнопка внутри: ${selections.ctaInner}`;
+  }
+
+  document.querySelectorAll('[data-group]').forEach(sec => {
+    const key = sec.dataset.group;
+    const opts = [...sec.querySelectorAll('.alab-opt')];
+    opts.forEach(opt => {
+      opt.addEventListener('click', () => {
+        opts.forEach(o => o.setAttribute('aria-checked', String(o === opt)));
+        selections[key] = opt.dataset.val;
+        updateSummary();
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-play-group]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = document.querySelector(`[data-group="${btn.dataset.playGroup}"]`);
+      if (!sec) return;
+      const els = [...sec.querySelectorAll('[data-demo-el]')];
+      els.forEach(el => { el.classList.remove('is-demo'); void el.offsetWidth; el.classList.add('is-demo'); });
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => els.forEach(el => el.classList.remove('is-demo')), 1600);
+    });
+  });
+
+  const copyBtn = document.getElementById('alabCopy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const txt =
+        `Анимации РЕЙКИ (выбор):
+` +
+        `1. Светлые ссылки: ${selections.lightLinks}
+` +
+        `2. Тёмные/Hero ссылки: ${selections.darkLinks}
+` +
+        `3. Ховер карточек: ${selections.cardHover}
+` +
+        `4. Предпросмотр статей: ${selections.articleHover}
+` +
+        `5. Кнопка связи внутри: ${selections.ctaInner}`;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = 'Скопировано ✓';
+      setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+    });
+  }
+
+  updateSummary();
+
+  // Wire live site engines for Section 6 demos (exact parity with live header/footer)
+  window.addEventListener('load', () => {
+    const navEl = document.getElementById('alabDemoNav');
+    const ctaEl = document.getElementById('alabDemoCta');
+    if (window.ReikaAnim) {
+      if (navEl && window.ReikaAnim.crosshair) window.ReikaAnim.crosshair(navEl);
+      if (ctaEl && window.ReikaAnim.beads) window.ReikaAnim.beads(ctaEl);
+    }
+    const dot = document.getElementById('alabDemoDot');
+    if (dot) {
+      const colors = ['#d1e34b', '#ada0d3', '#eeecf6'];
+      let ci = 0;
+      const bounce = () => {
+        if (dot.classList.contains('is-bounce')) return;
+        dot.classList.add('is-bounce');
+        setTimeout(() => { ci = (ci + 1) % colors.length; dot.style.background = colors[ci]; }, 600);
+        dot.addEventListener('animationend', () => dot.classList.remove('is-bounce'), { once: true });
+      };
+      dot.addEventListener('mouseenter', bounce);
+      dot.addEventListener('click', bounce);
+    }
+  });
+})();
+</script>
+</main><footer class="foot compact"><div class="wrap"><div class="foot-info"><div class="netstrip"><strong>Соцсети</strong><div><button type="button" data-net="MAX" title="Ссылка на профиль пока не добавлена">MAX</button><button type="button" data-net="ВКонтакте" title="Ссылка на профиль пока не добавлена">ВКонтакте</button><button type="button" data-net="Pinterest" title="Ссылка на профиль пока не добавлена">Pinterest</button><button type="button" data-net="Behance" title="Ссылка на профиль пока не добавлена">Behance</button><button type="button" data-net="Telegram" title="Ссылка на профиль пока не добавлена">Telegram</button></div><span class="net-status" role="status"></span></div><div class="footer-address"><strong>Контакты бюро</strong><a href="mailto:info@reika.black">info@reika.black</a><a href="tel:+74951203116">+7 (495) 120-31-16</a><a class="bureau-address" href="https://yandex.ru/maps/?ll=37.662910%2C55.744470&z=17&pt=37.662910%2C55.744470%2Cpm2gnm" target="_blank" rel="noopener">109004, г. Москва, ул. Александра Солженицына, д. 23А, стр. 4</a></div></div><div class="footbase"><span>© 2026 ООО «Рейка» · проектное бюро с 2019 года</span><div><a class="legal-link" href="/privacy/">Политика конфиденциальности</a></div></div></div></footer></body></html>

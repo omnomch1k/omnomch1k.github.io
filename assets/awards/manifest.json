@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Благодарность .pdf",
+    "slug": "blagodarnost-2",
+    "pdf_kb": 995,
+    "img": true
+  },
+  {
+    "name": "Благодарность.pdf",
+    "slug": "blagodarnost-1",
+    "pdf_kb": 840,
+    "img": true
+  },
+  {
+    "name": "Благодарственное письмо.pdf",
+    "slug": "blagodarstvennoe-pismo",
+    "pdf_kb": 811,
+    "img": true
+  },
+  {
+    "name": "Благодарственное_письмо_коллективу.pdf",
+    "slug": "blagodarstvennoe-pismo-kollektivu",
+    "pdf_kb": 896,
+    "img": true
+  },
+  {
+    "name": "Городские интонации 2026.pdf",
+    "slug": "gorodskie-intonacii-2026",
+    "pdf_kb": 1054,
+    "img": true
+  },
+  {
+    "name": "Диплом_Ассоциация_проектировщиков_МО.pdf",
+    "slug": "diplom-apmo",
+    "pdf_kb": 786,
+    "img": true
+  },
+  {
+    "name": "Диплом_за_участие_в_Азербайджанском_конкурсе_.pdf",
+    "slug": "diplom-azerbaijan",
+    "pdf_kb": 565,
+    "img": true
+  },
+  {
+    "name": "Зодчество 2025 .pdf",
+    "slug": "zodchestvo-2025",
+    "pdf_kb": 1135,
+    "img": true
+  },
+  {
+    "name": "Ноприз 2022 1.pdf",
+    "slug": "nopriz-2022-2",
+    "pdf_kb": 1038,
+    "img": true
+  },
+  {
+    "name": "Ноприз 2022.pdf",
+    "slug": "nopriz-2022-1",
+    "pdf_kb": 1209,
+    "img": true
+  },
+  {
+    "name": "Ноприз 2023 2.pdf",
+    "slug": "nopriz-2023-2",
+    "pdf_kb": 1256,
+    "img": true
+  },
+  {
+    "name": "Ноприз 2023.pdf",
+    "slug": "nopriz-2023-1",
+    "pdf_kb": 1266,
+    "img": true
+  },
+  {
+    "name": "Ноприз 2026.pdf",
+    "slug": "nopriz-2026",
+    "pdf_kb": 899,
+    "img": true
+  },
+  {
+    "name": "Почетная грамота.pdf",
+    "slug": "pochetnaya-gramota",
+    "pdf_kb": 881,
+    "img": true
+  }
+]

@@ -1,0 +1,249 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#40313d"><title>Варианты подачи грамот и премий — РЕЙКА</title><link rel="icon" href="/assets/favicon.svg?v=2"><link rel="stylesheet" href="/tokens/fonts.css"><link rel="stylesheet" href="/review.css?v=266"><link rel="stylesheet" href="/mobile.css?v=238"><script defer src="/review.js?v=261"></script><script defer src="/reika-motion.js?v=238"></script><script defer src="/restore-motion.js"></script><script defer src="/seasonal-snow.js?v=2"></script><link rel="alternate" hreflang="ru" href="/awards-lab/"><link rel="alternate" hreflang="en" href="/en/awards-lab/"></head><body class="edition"><a href="#content" class="skip">К содержанию</a><header class="mast"><div class="bar"></div><div class="wrap navrow"><a class="brand" href="/"><span class="rkmark" aria-hidden="true"><i data-wordmark-dot></i></span><span class="sr">РЕЙКА · на главную</span></a><nav aria-label="Основная навигация"><a href="/about/" ><span data-navlink-text>О бюро</span></a><a href="/projects/" ><span data-navlink-text>Проекты</span></a><a href="/cooperation/" ><span data-navlink-text>Вместе</span></a><a href="/blog/" ><span data-navlink-text>Редакция</span></a></nav><div class="locale" role="group" aria-label="Язык"><button class="locale-current" type="button" lang="ru" aria-current="true" aria-controls="locale-other" aria-label="Текущий язык: русский. Сменить язык">RU</button><a class="locale-other" id="locale-other" href="/en/awards-lab/" hreflang="en" lang="en" aria-label="English version of this page">EN</a></div><a class="pill bead navcta" href="/contacts/">Обсудить проект <b aria-hidden="true"><svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></b></a></div></header><main id="content">
+<style>
+.awlab-head{padding-block:clamp(32px,4vw,56px) 20px}
+.awlab-head h1{margin:0 0 12px;font:540 clamp(32px,4.2vw,58px)/1.03 var(--inter);letter-spacing:-.028em;color:var(--ri)}
+.awlab-head p{margin:0;font:400 17px/1.5 var(--inter);color:var(--stone);max-width:64ch}
+.awlab-sec{padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--hair)}
+.awlab-tag{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;
+  background:var(--lav);color:var(--pl);font:600 12px/1.2 var(--inter);margin-bottom:10px;
+}
+.awlab-tag.is-rec{background:var(--li);color:var(--ri)}
+.awlab-sec h2{margin:0 0 8px;font:540 clamp(24px,2.6vw,38px)/1.08 var(--inter);letter-spacing:-.024em;color:var(--ri)}
+.awlab-note{margin:0 0 28px;font:400 15.5px/1.5 var(--inter);color:var(--stone);max-width:64ch}
+
+/* === VARIANT 1: Split 2-column showcase (sticky scan left + clean list right) === */
+.aw1-grid{
+  display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);
+  gap:clamp(24px,4vw,56px);align-items:start;
+}
+.aw1-stage{
+  position:sticky;top:104px;background:var(--lav);padding:24px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.aw1-frame{
+  background:#fff;aspect-ratio:3/4;display:grid;place-items:center;padding:14px;
+  overflow:hidden;box-shadow:0 12px 32px rgba(49,41,48,.10);cursor:zoom-in;
+}
+.aw1-frame img{max-width:100%;max-height:100%;object-fit:contain;display:block;transition:opacity 220ms ease}
+.aw1-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.aw1-meta strong{display:block;font:560 15px/1.3 var(--inter);color:var(--ri)}
+.aw1-meta span{display:block;font:400 13px/1.35 var(--inter);color:var(--stone);margin-top:2px}
+.aw1-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.aw1-row{
+  width:100%;border:0;border-bottom:1px solid var(--hair);background:transparent;
+  padding:16px 12px;margin:0;text-align:left;cursor:pointer;
+  display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px 16px;align-items:baseline;
+  transition:background 200ms var(--ease-out),padding-left 240ms var(--ease-out);
+}
+.aw1-row:hover,.aw1-row.is-active{background:var(--faint);padding-left:18px}
+.aw1-row.is-active{border-left:3px solid var(--li)}
+.aw1-year{font:500 13px/1.2 var(--inter);color:var(--stone);font-variant-numeric:tabular-nums}
+.aw1-name{font:540 16.5px/1.25 var(--inter);color:var(--ri);display:block}
+.aw1-proj{font:400 13.5px/1.4 var(--inter);color:var(--stone);display:block;margin-top:2px}
+.aw1-deg{font:550 12.5px/1.2 var(--inter);color:var(--pl);white-space:nowrap}
+@media(max-width:860px){.aw1-grid{grid-template-columns:1fr}.aw1-stage{position:static}}
+
+/* === VARIANT 2: Floating scan following cursor (Awwwards / arch-bureau style) === */
+.aw2-wrap{position:relative}
+.aw2-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.aw2-row{
+  width:100%;border:0;border-bottom:1px solid var(--hair);background:transparent;
+  padding:20px 8px;margin:0;text-align:left;cursor:pointer;
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:12px 24px;align-items:baseline;
+  transition:background 200ms ease,padding-inline 240ms var(--ease-out);
+}
+.aw2-row:hover{background:var(--faint);padding-inline:16px}
+.aw2-row strong{font:520 clamp(17px,1.5vw,21px)/1.25 var(--inter);color:var(--ri)}
+.aw2-row span{font:400 14.5px/1.4 var(--inter);color:var(--stone)}
+.aw2-row em{font-style:normal;font:500 13.5px/1.2 var(--inter);color:var(--pl);white-space:nowrap}
+.aw2-float{
+  position:fixed;left:0;top:0;z-index:120;width:230px;padding:8px;background:#fff;
+  border-top:3px solid var(--li);box-shadow:0 22px 54px rgba(49,41,48,.24);
+  pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.92) rotate(-2deg);
+  transition:opacity 180ms ease,transform 240ms var(--ease-out);
+}
+.aw2-float.is-show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--tilt,-2deg))}
+.aw2-float img{width:100%;height:auto;display:block}
+@media(max-width:760px){.aw2-row{grid-template-columns:1fr}.aw2-float{display:none}}
+
+/* === VARIANT 3: Architectural shelf / horizontal gallery with 3-color REIKA bar === */
+.aw3-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.aw3-bar-track{flex:1;height:4px;background:#eeecf6;position:relative;overflow:hidden}
+.aw3-bar-fill{
+  height:100%;width:25%;
+  background:linear-gradient(90deg,var(--li) 0 75%,#ada0d3 75% 91%,var(--pl) 91%);
+  transition:width 180ms linear;
+}
+.aw3-arrows{display:flex;gap:8px}
+.aw3-arrows button{
+  width:38px;height:38px;border:1px solid var(--hair);border-radius:50%;background:#fff;color:var(--pl);
+  font-size:16px;cursor:pointer;display:grid;place-items:center;transition:background 180ms ease,border-color 180ms ease;
+}
+.aw3-arrows button:hover{background:var(--li);border-color:var(--li)}
+.aw3-rail{
+  display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:8px 0 18px;scrollbar-width:none;
+}
+.aw3-rail::-webkit-scrollbar{display:none}
+.aw3-card{
+  flex:0 0 260px;scroll-snap-align:start;border:0;padding:0;background:transparent;
+  text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:12px;
+}
+.aw3-pic{
+  position:relative;aspect-ratio:3/4;background:var(--lav);padding:14px;
+  display:grid;place-items:center;transition:transform 280ms var(--ease-out),background 240ms ease;
+}
+.aw3-card:hover .aw3-pic{transform:translateY(-6px);background:var(--faint)}
+.aw3-pic img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 8px 22px rgba(49,41,48,.12);background:#fff}
+.aw3-pill{
+  position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:999px;
+  background:var(--li);color:var(--ri);font:600 11.5px/1.2 var(--inter);
+}
+.aw3-card strong{font:550 15px/1.25 var(--inter);color:var(--ri)}
+.aw3-card span{font:400 13px/1.35 var(--inter);color:var(--stone)}
+
+/* === VARIANT 4: Team-style Curtain Cards (same pattern as Team above on About) === */
+.aw4-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:920px){.aw4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.aw4-grid{grid-template-columns:1fr}}
+.aw4-card{
+  position:relative;overflow:hidden;border:0;padding:0;background:var(--lav);
+  aspect-ratio:4/5;cursor:pointer;text-align:left;display:grid;place-items:center;
+}
+.aw4-card img{
+  width:84%;height:84%;object-fit:contain;display:block;
+  box-shadow:0 10px 28px rgba(49,41,48,.12);background:#fff;
+  transition:transform 360ms var(--ease-out);
+}
+.aw4-card:hover img{transform:scale(1.03)}
+.aw4-year{
+  position:absolute;top:14px;right:14px;padding:3px 10px;border-radius:999px;
+  background:#fff;color:var(--pl);font:600 12px/1.2 var(--inter);
+}
+.aw4-curtain{
+  position:absolute;inset:auto 0 0 0;padding:16px 18px;background:rgba(255,255,255,.97);
+  border-top:3px solid var(--li);
+  transform:translateY(calc(100% - 58px));transition:transform 340ms var(--ease-out);
+}
+.aw4-card:hover .aw4-curtain,.aw4-card:focus-visible .aw4-curtain{transform:translateY(0)}
+.aw4-curtain strong{display:block;font:560 14.5px/1.25 var(--inter);color:var(--ri);margin-bottom:6px}
+.aw4-curtain p{margin:0;font:400 13px/1.4 var(--inter);color:var(--stone)}
+.aw4-curtain em{display:inline-block;margin-top:8px;font-style:normal;font:600 12px/1.2 var(--inter);color:var(--pl)}
+</style>
+
+<header class="wrap awlab-head">
+  <h1>4 варианта подачи грамот и премий</h1>
+  <p>Живые прототипы на реальных дипломах РЕЙКИ. Поводи мышкой и потыкай каждый — какой зайдёт, тот и поставим в «О бюро» и в «Благодарности» во «Вместе».</p>
+</header>
+
+<section class="wrap awlab-sec">
+  <span class="awlab-tag is-rec">Вариант 1 · рекомендую</span>
+  <h2>Витрина в 2 колонки: липкий скан слева + живой список справа</h2>
+  <p class="awlab-note">Наводи на любую строчку справа — скан слева мгновенно переключается. Клик по скану или строке открывает его крупно. Все 9 дипломов просматриваются за 5 секунд без единого всплывающего окна.</p>
+  <div class="aw1-grid">
+    <div class="aw1-stage">
+      <div class="aw1-frame award-scan-btn" id="aw1Frame" data-award-title="«Зодчество Россия ’25» · Золотой знак" data-award-sub="Щёлковский городской парк" data-award-img="/assets/awards/zodchestvo-2025.jpg" data-award-pdf="/assets/awards/zodchestvo-2025.pdf" title="Нажмите, чтобы увеличить">
+        <img id="aw1Img" src="/assets/awards/zodchestvo-2025.jpg" alt="«Зодчество Россия ’25» · Золотой знак">
+      </div>
+      <div class="aw1-meta">
+        <div><strong id="aw1Title">«Зодчество Россия ’25» · Золотой знак</strong><span id="aw1Sub">Щёлковский городской парк · 2025</span></div>
+      </div>
+    </div>
+    <ul class="aw1-list" id="aw1List"><li><button type="button" class="aw1-row is-active" data-aw1-idx="0" data-award-title="«Зодчество Россия ’25» · Золотой знак" data-award-sub="Щёлковский городской парк" data-award-img="/assets/awards/zodchestvo-2025.jpg" data-award-pdf="/assets/awards/zodchestvo-2025.pdf" data-no-marker><span class="aw1-year">2025</span><span><span class="aw1-name">«Зодчество Россия ’25» · Золотой знак</span><span class="aw1-proj">Щёлковский городской парк</span></span><span class="aw1-deg">Золотой знак</span></button></li><li><button type="button" class="aw1-row" data-aw1-idx="1" data-award-title="Премия «Городские интонации» · Финалист" data-award-sub="Щёлковский городской парк · Минстрой РФ / Росатом" data-award-img="/assets/awards/gorodskie-intonacii-2026.jpg" data-award-pdf="/assets/awards/gorodskie-intonacii-2026.pdf" data-no-marker><span class="aw1-year">2026</span><span><span class="aw1-name">Премия «Городские интонации» · Финалист</span><span class="aw1-proj">Щёлковский городской парк · Минстрой РФ / Росатом</span></span><span class="aw1-deg">Финалист</span></button></li><li><button type="button" class="aw1-row" data-aw1-idx="2" data-award-title="НОПРИЗ · XI Международный конкурс" data-award-sub="Яблоневый сквер · г. Красногорск" data-award-img="/assets/awards/nopriz-2026.jpg" data-award-pdf="/assets/awards/nopriz-2026.pdf" data-no-marker><span class="aw1-year">2026</span><span><span class="aw1-name">НОПРИЗ · XI Международный конкурс</span><span class="aw1-proj">Яблоневый сквер · г. Красногорск</span></span><span class="aw1-deg">II степень</span></button></li><li><button type="button" class="aw1-row" data-aw1-idx="3" data-award-title="VII Бакинский международный конкурс (UIA)" data-award-sub="Площадь перед Ледовым дворцом · г. Балашиха" data-award-img="/assets/awards/diplom-azerbaijan.jpg" data-award-pdf="/assets/awards/diplom-azerbaijan.pdf" data-no-marker><span class="aw1-year">2025</span><span><span class="aw1-name">VII Бакинский международный конкурс (UIA)</span><span class="aw1-proj">Площадь перед Ледовым дворцом · г. Балашиха</span></span><span class="aw1-deg">III степень</span></button></li><li><button type="button" class="aw1-row" data-aw1-idx="4" data-award-title="НОПРИЗ · X Международный конкурс" data-award-sub="Барский пруд, усадьба «Гребнево» · г. Щёлково" data-award-img="/assets/awards/nopriz-2023-1.jpg" data-award-pdf="/assets/awards/nopriz-2023-1.pdf" data-no-marker><span class="aw1-year">2023</span><span><span class="aw1-name">НОПРИЗ · X Международный конкурс</span><span class="aw1-proj">Барский пруд, усадьба «Гребнево» · г. Щёлково</span></span><span class="aw1-deg">II степень</span></button></li><li><button type="button" class="aw1-row" data-aw1-idx="5" data-award-title="НОПРИЗ · X Международный конкурс" data-award-sub="Сквер на Пролетарском проспекте · г. Щёлково" data-award-img="/assets/awards/nopriz-2023-2.jpg" data-award-pdf="/assets/awards/nopriz-2023-2.pdf" data-no-marker><span class="aw1-year">2023</span><span><span class="aw1-name">НОПРИЗ · X Международный конкурс</span><span class="aw1-proj">Сквер на Пролетарском проспекте · г. Щёлково</span></span><span class="aw1-deg">II степень</span></button></li><li><button type="button" class="aw1-row" data-aw1-idx="6" data-award-title="НОПРИЗ · Международный конкурс" data-award-sub="Сквер Ветеранов · г. Балашиха" data-award-img="/assets/awards/nopriz-2022-1.jpg" data-award-pdf="/assets/awards/nopriz-2022-1.pdf" data-no-marker><span class="aw1-year">2022</span><span><span class="aw1-name">НОПРИЗ · Международный конкурс</span><span class="aw1-proj">Сквер Ветеранов · г. Балашиха</span></span><span class="aw1-deg">I степень</span></button></li><li><button type="button" class="aw1-row" data-aw1-idx="7" data-award-title="НОПРИЗ · Международный конкурс" data-award-sub="Сквер «Патриот» · г. Котельники" data-award-img="/assets/awards/nopriz-2022-2.jpg" data-award-pdf="/assets/awards/nopriz-2022-2.pdf" data-no-marker><span class="aw1-year">2022</span><span><span class="aw1-name">НОПРИЗ · Международный конкурс</span><span class="aw1-proj">Сквер «Патриот» · г. Котельники</span></span><span class="aw1-deg">I степень</span></button></li><li><button type="button" class="aw1-row" data-aw1-idx="8" data-award-title="Ассоциация проектировщиков МО" data-award-sub="Парк «Сказка» · г. Дзержинский" data-award-img="/assets/awards/diplom-apmo.jpg" data-award-pdf="/assets/awards/diplom-apmo.pdf" data-no-marker><span class="aw1-year">2021</span><span><span class="aw1-name">Ассоциация проектировщиков МО</span><span class="aw1-proj">Парк «Сказка» · г. Дзержинский</span></span><span class="aw1-deg">II степень</span></button></li></ul>
+  </div>
+</section>
+
+<section class="wrap awlab-sec">
+  <span class="awlab-tag">Вариант 2 · арх-бюро / Awwwards</span>
+  <h2>Чистый список + летающий скан за курсором</h2>
+  <p class="awlab-note">Минимум визуального шума на странице: когда ведёшь мышкой по строкам, рядом с курсором всплывает и слегка покачивается реальный диплом. Клик — открывает крупно.</p>
+  <div class="aw2-wrap" id="aw2Wrap">
+    <ul class="aw2-list"><li><button type="button" class="aw2-row award-scan-btn" data-award-title="«Зодчество Россия ’25» · Золотой знак" data-award-sub="Щёлковский городской парк" data-award-img="/assets/awards/zodchestvo-2025.jpg" data-award-pdf="/assets/awards/zodchestvo-2025.pdf" data-no-marker><strong>«Зодчество Россия ’25» · Золотой знак</strong><span>Щёлковский городской парк</span><em>Золотой знак · 2025</em></button></li><li><button type="button" class="aw2-row award-scan-btn" data-award-title="Премия «Городские интонации» · Финалист" data-award-sub="Щёлковский городской парк · Минстрой РФ / Росатом" data-award-img="/assets/awards/gorodskie-intonacii-2026.jpg" data-award-pdf="/assets/awards/gorodskie-intonacii-2026.pdf" data-no-marker><strong>Премия «Городские интонации» · Финалист</strong><span>Щёлковский городской парк · Минстрой РФ / Росатом</span><em>Финалист · 2026</em></button></li><li><button type="button" class="aw2-row award-scan-btn" data-award-title="НОПРИЗ · XI Международный конкурс" data-award-sub="Яблоневый сквер · г. Красногорск" data-award-img="/assets/awards/nopriz-2026.jpg" data-award-pdf="/assets/awards/nopriz-2026.pdf" data-no-marker><strong>НОПРИЗ · XI Международный конкурс</strong><span>Яблоневый сквер · г. Красногорск</span><em>II степень · 2026</em></button></li><li><button type="button" class="aw2-row award-scan-btn" data-award-title="VII Бакинский международный конкурс (UIA)" data-award-sub="Площадь перед Ледовым дворцом · г. Балашиха" data-award-img="/assets/awards/diplom-azerbaijan.jpg" data-award-pdf="/assets/awards/diplom-azerbaijan.pdf" data-no-marker><strong>VII Бакинский международный конкурс (UIA)</strong><span>Площадь перед Ледовым дворцом · г. Балашиха</span><em>III степень · 2025</em></button></li><li><button type="button" class="aw2-row award-scan-btn" data-award-title="НОПРИЗ · X Международный конкурс" data-award-sub="Барский пруд, усадьба «Гребнево» · г. Щёлково" data-award-img="/assets/awards/nopriz-2023-1.jpg" data-award-pdf="/assets/awards/nopriz-2023-1.pdf" data-no-marker><strong>НОПРИЗ · X Международный конкурс</strong><span>Барский пруд, усадьба «Гребнево» · г. Щёлково</span><em>II степень · 2023</em></button></li><li><button type="button" class="aw2-row award-scan-btn" data-award-title="НОПРИЗ · X Международный конкурс" data-award-sub="Сквер на Пролетарском проспекте · г. Щёлково" data-award-img="/assets/awards/nopriz-2023-2.jpg" data-award-pdf="/assets/awards/nopriz-2023-2.pdf" data-no-marker><strong>НОПРИЗ · X Международный конкурс</strong><span>Сквер на Пролетарском проспекте · г. Щёлково</span><em>II степень · 2023</em></button></li><li><button type="button" class="aw2-row award-scan-btn" data-award-title="НОПРИЗ · Международный конкурс" data-award-sub="Сквер Ветеранов · г. Балашиха" data-award-img="/assets/awards/nopriz-2022-1.jpg" data-award-pdf="/assets/awards/nopriz-2022-1.pdf" data-no-marker><strong>НОПРИЗ · Международный конкурс</strong><span>Сквер Ветеранов · г. Балашиха</span><em>I степень · 2022</em></button></li><li><button type="button" class="aw2-row award-scan-btn" data-award-title="НОПРИЗ · Международный конкурс" data-award-sub="Сквер «Патриот» · г. Котельники" data-award-img="/assets/awards/nopriz-2022-2.jpg" data-award-pdf="/assets/awards/nopriz-2022-2.pdf" data-no-marker><strong>НОПРИЗ · Международный конкурс</strong><span>Сквер «Патриот» · г. Котельники</span><em>I степень · 2022</em></button></li><li><button type="button" class="aw2-row award-scan-btn" data-award-title="Ассоциация проектировщиков МО" data-award-sub="Парк «Сказка» · г. Дзержинский" data-award-img="/assets/awards/diplom-apmo.jpg" data-award-pdf="/assets/awards/diplom-apmo.pdf" data-no-marker><strong>Ассоциация проектировщиков МО</strong><span>Парк «Сказка» · г. Дзержинский</span><em>II степень · 2021</em></button></li></ul>
+    <div class="aw2-float" id="aw2Float" aria-hidden="true"><img id="aw2FloatImg" src="/assets/awards/zodchestvo-2025.jpg" alt=""></div>
+  </div>
+</section>
+
+<section class="wrap awlab-sec">
+  <span class="awlab-tag">Вариант 3 · выставка / картотека</span>
+  <h2>Архитектурная полка-листалка с 3-цветной полосой РЕЙКИ</h2>
+  <p class="awlab-note">Все настоящие дипломы видны сразу в один горизонтальный ряд — листаются колёсиком, свайпом или стрелками, сверху бежит фирменная полоса прогресса.</p>
+  <div class="aw3-controls">
+    <div class="aw3-bar-track"><div class="aw3-bar-fill" id="aw3Bar"></div></div>
+    <div class="aw3-arrows">
+      <button type="button" id="aw3Prev" aria-label="Назад" data-no-marker>←</button>
+      <button type="button" id="aw3Next" aria-label="Вперёд" data-no-marker>→</button>
+    </div>
+  </div>
+  <div class="aw3-rail" id="aw3Rail"><button type="button" class="aw3-card award-scan-btn" data-award-title="«Зодчество Россия ’25» · Золотой знак" data-award-sub="Щёлковский городской парк" data-award-img="/assets/awards/zodchestvo-2025.jpg" data-award-pdf="/assets/awards/zodchestvo-2025.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/zodchestvo-2025.jpg" alt="«Зодчество Россия ’25» · Золотой знак" loading="lazy"><span class="aw3-pill">Золотой знак · 2025</span></div><strong>«Зодчество Россия ’25» · Золотой знак</strong><span>Щёлковский городской парк</span></button><button type="button" class="aw3-card award-scan-btn" data-award-title="Премия «Городские интонации» · Финалист" data-award-sub="Щёлковский городской парк · Минстрой РФ / Росатом" data-award-img="/assets/awards/gorodskie-intonacii-2026.jpg" data-award-pdf="/assets/awards/gorodskie-intonacii-2026.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/gorodskie-intonacii-2026.jpg" alt="Премия «Городские интонации» · Финалист" loading="lazy"><span class="aw3-pill">Финалист · 2026</span></div><strong>Премия «Городские интонации» · Финалист</strong><span>Щёлковский городской парк · Минстрой РФ / Росатом</span></button><button type="button" class="aw3-card award-scan-btn" data-award-title="НОПРИЗ · XI Международный конкурс" data-award-sub="Яблоневый сквер · г. Красногорск" data-award-img="/assets/awards/nopriz-2026.jpg" data-award-pdf="/assets/awards/nopriz-2026.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/nopriz-2026.jpg" alt="НОПРИЗ · XI Международный конкурс" loading="lazy"><span class="aw3-pill">II степень · 2026</span></div><strong>НОПРИЗ · XI Международный конкурс</strong><span>Яблоневый сквер · г. Красногорск</span></button><button type="button" class="aw3-card award-scan-btn" data-award-title="VII Бакинский международный конкурс (UIA)" data-award-sub="Площадь перед Ледовым дворцом · г. Балашиха" data-award-img="/assets/awards/diplom-azerbaijan.jpg" data-award-pdf="/assets/awards/diplom-azerbaijan.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/diplom-azerbaijan.jpg" alt="VII Бакинский международный конкурс (UIA)" loading="lazy"><span class="aw3-pill">III степень · 2025</span></div><strong>VII Бакинский международный конкурс (UIA)</strong><span>Площадь перед Ледовым дворцом · г. Балашиха</span></button><button type="button" class="aw3-card award-scan-btn" data-award-title="НОПРИЗ · X Международный конкурс" data-award-sub="Барский пруд, усадьба «Гребнево» · г. Щёлково" data-award-img="/assets/awards/nopriz-2023-1.jpg" data-award-pdf="/assets/awards/nopriz-2023-1.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/nopriz-2023-1.jpg" alt="НОПРИЗ · X Международный конкурс" loading="lazy"><span class="aw3-pill">II степень · 2023</span></div><strong>НОПРИЗ · X Международный конкурс</strong><span>Барский пруд, усадьба «Гребнево» · г. Щёлково</span></button><button type="button" class="aw3-card award-scan-btn" data-award-title="НОПРИЗ · X Международный конкурс" data-award-sub="Сквер на Пролетарском проспекте · г. Щёлково" data-award-img="/assets/awards/nopriz-2023-2.jpg" data-award-pdf="/assets/awards/nopriz-2023-2.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/nopriz-2023-2.jpg" alt="НОПРИЗ · X Международный конкурс" loading="lazy"><span class="aw3-pill">II степень · 2023</span></div><strong>НОПРИЗ · X Международный конкурс</strong><span>Сквер на Пролетарском проспекте · г. Щёлково</span></button><button type="button" class="aw3-card award-scan-btn" data-award-title="НОПРИЗ · Международный конкурс" data-award-sub="Сквер Ветеранов · г. Балашиха" data-award-img="/assets/awards/nopriz-2022-1.jpg" data-award-pdf="/assets/awards/nopriz-2022-1.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/nopriz-2022-1.jpg" alt="НОПРИЗ · Международный конкурс" loading="lazy"><span class="aw3-pill">I степень · 2022</span></div><strong>НОПРИЗ · Международный конкурс</strong><span>Сквер Ветеранов · г. Балашиха</span></button><button type="button" class="aw3-card award-scan-btn" data-award-title="НОПРИЗ · Международный конкурс" data-award-sub="Сквер «Патриот» · г. Котельники" data-award-img="/assets/awards/nopriz-2022-2.jpg" data-award-pdf="/assets/awards/nopriz-2022-2.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/nopriz-2022-2.jpg" alt="НОПРИЗ · Международный конкурс" loading="lazy"><span class="aw3-pill">I степень · 2022</span></div><strong>НОПРИЗ · Международный конкурс</strong><span>Сквер «Патриот» · г. Котельники</span></button><button type="button" class="aw3-card award-scan-btn" data-award-title="Ассоциация проектировщиков МО" data-award-sub="Парк «Сказка» · г. Дзержинский" data-award-img="/assets/awards/diplom-apmo.jpg" data-award-pdf="/assets/awards/diplom-apmo.pdf" data-no-marker><div class="aw3-pic"><img src="/assets/awards/diplom-apmo.jpg" alt="Ассоциация проектировщиков МО" loading="lazy"><span class="aw3-pill">II степень · 2021</span></div><strong>Ассоциация проектировщиков МО</strong><span>Парк «Сказка» · г. Дзержинский</span></button></div>
+</section>
+
+<section class="wrap awlab-sec">
+  <span class="awlab-tag">Вариант 4 · в стиле карточек «Команды»</span>
+  <h2>Сетка карточек с выезжающей шторкой</h2>
+  <p class="awlab-note">Тот же паттерн шторки, что у сотрудников чуть выше на странице «О бюро» (показаны первые 6 дипломов для оценки ритма).</p>
+  <div class="aw4-grid"><button type="button" class="aw4-card award-scan-btn" data-award-title="«Зодчество Россия ’25» · Золотой знак" data-award-sub="Щёлковский городской парк" data-award-img="/assets/awards/zodchestvo-2025.jpg" data-award-pdf="/assets/awards/zodchestvo-2025.pdf" data-no-marker><img src="/assets/awards/zodchestvo-2025.jpg" alt="«Зодчество Россия ’25» · Золотой знак" loading="lazy"><span class="aw4-year">2025</span><div class="aw4-curtain"><strong>«Зодчество Россия ’25» · Золотой знак</strong><p>Щёлковский городской парк</p><em>Золотой знак · открыть скан <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></em></div></button><button type="button" class="aw4-card award-scan-btn" data-award-title="Премия «Городские интонации» · Финалист" data-award-sub="Щёлковский городской парк · Минстрой РФ / Росатом" data-award-img="/assets/awards/gorodskie-intonacii-2026.jpg" data-award-pdf="/assets/awards/gorodskie-intonacii-2026.pdf" data-no-marker><img src="/assets/awards/gorodskie-intonacii-2026.jpg" alt="Премия «Городские интонации» · Финалист" loading="lazy"><span class="aw4-year">2026</span><div class="aw4-curtain"><strong>Премия «Городские интонации» · Финалист</strong><p>Щёлковский городской парк · Минстрой РФ / Росатом</p><em>Финалист · открыть скан <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></em></div></button><button type="button" class="aw4-card award-scan-btn" data-award-title="НОПРИЗ · XI Международный конкурс" data-award-sub="Яблоневый сквер · г. Красногорск" data-award-img="/assets/awards/nopriz-2026.jpg" data-award-pdf="/assets/awards/nopriz-2026.pdf" data-no-marker><img src="/assets/awards/nopriz-2026.jpg" alt="НОПРИЗ · XI Международный конкурс" loading="lazy"><span class="aw4-year">2026</span><div class="aw4-curtain"><strong>НОПРИЗ · XI Международный конкурс</strong><p>Яблоневый сквер · г. Красногорск</p><em>II степень · открыть скан <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></em></div></button><button type="button" class="aw4-card award-scan-btn" data-award-title="VII Бакинский международный конкурс (UIA)" data-award-sub="Площадь перед Ледовым дворцом · г. Балашиха" data-award-img="/assets/awards/diplom-azerbaijan.jpg" data-award-pdf="/assets/awards/diplom-azerbaijan.pdf" data-no-marker><img src="/assets/awards/diplom-azerbaijan.jpg" alt="VII Бакинский международный конкурс (UIA)" loading="lazy"><span class="aw4-year">2025</span><div class="aw4-curtain"><strong>VII Бакинский международный конкурс (UIA)</strong><p>Площадь перед Ледовым дворцом · г. Балашиха</p><em>III степень · открыть скан <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></em></div></button><button type="button" class="aw4-card award-scan-btn" data-award-title="НОПРИЗ · X Международный конкурс" data-award-sub="Барский пруд, усадьба «Гребнево» · г. Щёлково" data-award-img="/assets/awards/nopriz-2023-1.jpg" data-award-pdf="/assets/awards/nopriz-2023-1.pdf" data-no-marker><img src="/assets/awards/nopriz-2023-1.jpg" alt="НОПРИЗ · X Международный конкурс" loading="lazy"><span class="aw4-year">2023</span><div class="aw4-curtain"><strong>НОПРИЗ · X Международный конкурс</strong><p>Барский пруд, усадьба «Гребнево» · г. Щёлково</p><em>II степень · открыть скан <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></em></div></button><button type="button" class="aw4-card award-scan-btn" data-award-title="НОПРИЗ · X Международный конкурс" data-award-sub="Сквер на Пролетарском проспекте · г. Щёлково" data-award-img="/assets/awards/nopriz-2023-2.jpg" data-award-pdf="/assets/awards/nopriz-2023-2.pdf" data-no-marker><img src="/assets/awards/nopriz-2023-2.jpg" alt="НОПРИЗ · X Международный конкурс" loading="lazy"><span class="aw4-year">2023</span><div class="aw4-curtain"><strong>НОПРИЗ · X Международный конкурс</strong><p>Сквер на Пролетарском проспекте · г. Щёлково</p><em>II степень · открыть скан <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></em></div></button></div>
+</section>
+
+<script>
+(() => {
+  // Variant 1: hover/click row updates sticky scan
+  const v1Rows = [...document.querySelectorAll('.aw1-row')];
+  const aw1Img = document.getElementById('aw1Img');
+  const aw1Title = document.getElementById('aw1Title');
+  const aw1Sub = document.getElementById('aw1Sub');
+  const aw1Frame = document.getElementById('aw1Frame');
+  const activateV1 = (btn) => {
+    v1Rows.forEach(r => r.classList.toggle('is-active', r === btn));
+    if (aw1Img) aw1Img.src = btn.dataset.awardImg;
+    if (aw1Title) aw1Title.textContent = btn.dataset.awardTitle;
+    if (aw1Sub) aw1Sub.textContent = btn.dataset.awardSub + ' · ' + btn.querySelector('.aw1-year').textContent;
+    if (aw1Frame) {
+      aw1Frame.dataset.awardTitle = btn.dataset.awardTitle;
+      aw1Frame.dataset.awardSub = btn.dataset.awardSub;
+      aw1Frame.dataset.awardImg = btn.dataset.awardImg;
+      aw1Frame.dataset.awardPdf = btn.dataset.awardPdf;
+    }
+  };
+  v1Rows.forEach(btn => {
+    btn.addEventListener('pointerenter', () => activateV1(btn));
+    btn.addEventListener('focus', () => activateV1(btn));
+  });
+
+  // Variant 2: floating scan follows cursor
+  const wrap2 = document.getElementById('aw2Wrap');
+  const fl = document.getElementById('aw2Float');
+  const flImg = document.getElementById('aw2FloatImg');
+  if (wrap2 && fl && flImg) {
+    wrap2.querySelectorAll('.aw2-row').forEach((row, idx) => {
+      row.addEventListener('pointerenter', () => {
+        flImg.src = row.dataset.awardImg;
+        fl.style.setProperty('--tilt', (idx % 2 === 0 ? -2.2 : 2.2) + 'deg');
+        fl.classList.add('is-show');
+      });
+    });
+    wrap2.addEventListener('pointermove', (e) => {
+      fl.style.left = Math.min(window.innerWidth - 140, Math.max(140, e.clientX + 120)) + 'px';
+      fl.style.top = Math.min(window.innerHeight - 170, Math.max(150, e.clientY - 20)) + 'px';
+    });
+    wrap2.addEventListener('pointerleave', () => fl.classList.remove('is-show'));
+  }
+
+  // Variant 3: horizontal shelf scroll progress & arrows
+  const rail = document.getElementById('aw3Rail');
+  const bar = document.getElementById('aw3Bar');
+  const syncBar = () => {
+    if (!rail || !bar) return;
+    const max = Math.max(1, rail.scrollWidth - rail.clientWidth);
+    const pct = 18 + (rail.scrollLeft / max) * 82;
+    bar.style.width = pct.toFixed(1) + '%';
+  };
+  if (rail) {
+    rail.addEventListener('scroll', syncBar, { passive: true });
+    document.getElementById('aw3Prev')?.addEventListener('click', () => rail.scrollBy({ left: -560, behavior: 'smooth' }));
+    document.getElementById('aw3Next')?.addEventListener('click', () => rail.scrollBy({ left: 560, behavior: 'smooth' }));
+    syncBar();
+  }
+})();
+</script>
+</main><footer class="foot compact"><div class="wrap"><div class="foot-info"><div class="netstrip"><strong>Соцсети</strong><div><button type="button" data-net="MAX" title="Ссылка на профиль пока не добавлена">MAX</button><button type="button" data-net="ВКонтакте" title="Ссылка на профиль пока не добавлена">ВКонтакте</button><button type="button" data-net="Pinterest" title="Ссылка на профиль пока не добавлена">Pinterest</button><button type="button" data-net="Behance" title="Ссылка на профиль пока не добавлена">Behance</button><button type="button" data-net="Telegram" title="Ссылка на профиль пока не добавлена">Telegram</button></div><span class="net-status" role="status"></span></div><div class="footer-address"><strong>Контакты бюро</strong><a href="mailto:info@reika.black">info@reika.black</a><a href="tel:+74951203116">+7 (495) 120-31-16</a><a class="bureau-address" href="https://yandex.ru/maps/?ll=37.662910%2C55.744470&z=17&pt=37.662910%2C55.744470%2Cpm2gnm" target="_blank" rel="noopener">109004, г. Москва, ул. Александра Солженицына, д. 23А, стр. 4</a></div></div><div class="footbase"><span>© 2026 ООО «Рейка» · проектное бюро с 2019 года</span><div><a class="legal-link" href="/privacy/">Политика конфиденциальности</a></div></div></div></footer></body></html>
