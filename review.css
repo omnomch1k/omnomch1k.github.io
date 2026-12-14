@@ -2131,10 +2131,10 @@ button.award-scan-btn{
 
 /* Light inline links (paragraphs, contact modal, about, cooperation): thin 2px underline rises up into .44em highlighter */
 .edition main p a[href]:not(.pill):not(.line):not(.pc-tag),
-.rk-cm .cd a:not(.pill):not(.sn),
-.about-copy a[href],
-.partner-card p a[href],
-.coop-team-link a[href]{
+.rk-cm .cd a:not(.pill):not(.sn):not(.line),
+.about-copy a[href]:not(.line),
+.partner-card p a[href]:not(.line),
+.coop-team-link a[href]:not(.line){
   text-decoration:none!important;
   background-image:linear-gradient(var(--li),var(--li))!important;
   background-repeat:no-repeat!important;
@@ -2146,10 +2146,10 @@ button.award-scan-btn{
   transition:background-size 260ms var(--ease-out)!important;
 }
 .edition main p a[href]:not(.pill):not(.line):not(.pc-tag):is(:hover,:focus-visible),
-.rk-cm .cd a:not(.pill):not(.sn):is(:hover,:focus-visible),
-.about-copy a[href]:is(:hover,:focus-visible),
-.partner-card p a[href]:is(:hover,:focus-visible),
-.coop-team-link a[href]:is(:hover,:focus-visible){
+.rk-cm .cd a:not(.pill):not(.sn):not(.line):is(:hover,:focus-visible),
+.about-copy a[href]:not(.line):is(:hover,:focus-visible),
+.partner-card p a[href]:not(.line):is(:hover,:focus-visible),
+.coop-team-link a[href]:not(.line):is(:hover,:focus-visible){
   background-size:100% .44em!important;
 }
 
