@@ -2086,22 +2086,22 @@ button.award-scan-btn{
 .hero a.caption,
 .hero a.line .page-marker-text,
 .hero a.marker-link .page-marker-text{
-  background-image:linear-gradient(rgba(209,227,75,.85),rgba(209,227,75,.85))!important;
+  background-image:linear-gradient(rgba(238,236,246,.38),rgba(238,236,246,.38))!important;
   background-repeat:no-repeat!important;
   background-position:0 100%!important;
-  background-size:100% 1.5px!important;
+  background-size:100% 1px!important;
   -webkit-box-decoration-break:clone;
   box-decoration-break:clone;
-  padding:0 1px 1px;
-  transition:background-size 260ms var(--ease-out),background-image 220ms ease,color 180ms ease!important;
+  padding:0 1px 3px;
+  transition:background-size 240ms var(--ease-out),background-image 200ms ease,color 180ms ease!important;
 }
 .foot .footer-address a:is(:hover,:focus-visible) .page-marker-text,
 .foot .footbase a:is(:hover,:focus-visible) .page-marker-text,
 .hero a.caption:is(:hover,:focus-visible),
 .hero a.line:is(:hover,:focus-visible) .page-marker-text,
 .hero a.marker-link:is(:hover,:focus-visible) .page-marker-text{
-  background-image:linear-gradient(rgba(209,227,75,.34),rgba(209,227,75,.34))!important;
-  background-size:100% .46em!important;
+  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-size:100% 3.5px!important;
   color:#fff!important;
 }
 
