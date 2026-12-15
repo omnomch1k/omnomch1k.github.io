@@ -192,8 +192,8 @@ html[lang=en] .atlas-source[open] summary span+span:after{content:'Close'}
 .footer-heart{
  position:absolute;left:-8px;top:-12px;width:var(--sym-size);height:var(--sym-size);
  background-color:var(--li);
- -webkit-mask:url('/assets/accents/accent-sprite-b.png') 0 0/300% 300% no-repeat;
- mask:url('/assets/accents/accent-sprite-b.png') 0 0/300% 300% no-repeat;
+ -webkit-mask:url('/assets/accents/accent-sprite-b.png?v=2') 0 0/300% 300% no-repeat;
+ mask:url('/assets/accents/accent-sprite-b.png?v=2') 0 0/300% 300% no-repeat;
  cursor:pointer;pointer-events:auto;transform-origin:center;
  transition:transform var(--dur-hover) var(--ease-spring);
 }
@@ -235,21 +235,21 @@ html[lang=en] .atlas-source[open] summary span+span:after{content:'Close'}
 .rk-sym.is-wiggling:not(.is-popping){animation:rk-sym-wiggle 820ms var(--ease-inout) 1}
 .rk-sym.is-popping{animation:rk-sym-pop 520ms var(--ease-spring) 1}
 .rk-sym--star.is-popping,.rk-sym--spiral.is-popping{animation:rk-sym-spin360 620ms var(--ease-out) 1}
-.rk-sym--star{--sym-rot:-8deg;-webkit-mask-image:url('/assets/accents/accent-sprite-a.png');mask-image:url('/assets/accents/accent-sprite-a.png');-webkit-mask-position:0 0;mask-position:0 0}
-.rk-sym--spark{-webkit-mask-image:url('/assets/accents/accent-sprite-a.png');mask-image:url('/assets/accents/accent-sprite-a.png');-webkit-mask-position:50% 0;mask-position:50% 0}
-.rk-sym--wave{-webkit-mask-image:url('/assets/accents/accent-sprite-a.png');mask-image:url('/assets/accents/accent-sprite-a.png');-webkit-mask-position:50% 50%;mask-position:50% 50%}
-.rk-sym--spiral{--sym-rot:-6deg;-webkit-mask-image:url('/assets/accents/accent-sprite-a.png');mask-image:url('/assets/accents/accent-sprite-a.png');-webkit-mask-position:100% 50%;mask-position:100% 50%}
-.rk-sym--bubble{--sym-rot:-5deg;-webkit-mask-image:url('/assets/accents/accent-sprite-a.png');mask-image:url('/assets/accents/accent-sprite-a.png');-webkit-mask-position:50% 100%;mask-position:50% 100%}
-.rk-sym--heart{-webkit-mask-image:url('/assets/accents/accent-sprite-b.png');mask-image:url('/assets/accents/accent-sprite-b.png');-webkit-mask-position:0 0;mask-position:0 0}
+.rk-sym--star{--sym-rot:-8deg;-webkit-mask-image:url('/assets/accents/accent-sprite-a.png?v=2');mask-image:url('/assets/accents/accent-sprite-a.png?v=2');-webkit-mask-position:0 0;mask-position:0 0}
+.rk-sym--spark{-webkit-mask-image:url('/assets/accents/accent-sprite-a.png?v=2');mask-image:url('/assets/accents/accent-sprite-a.png?v=2');-webkit-mask-position:50% 0;mask-position:50% 0}
+.rk-sym--wave{-webkit-mask-image:url('/assets/accents/accent-sprite-a.png?v=2');mask-image:url('/assets/accents/accent-sprite-a.png?v=2');-webkit-mask-position:50% 50%;mask-position:50% 50%}
+.rk-sym--spiral{--sym-rot:-6deg;-webkit-mask-image:url('/assets/accents/accent-sprite-a.png?v=2');mask-image:url('/assets/accents/accent-sprite-a.png?v=2');-webkit-mask-position:100% 50%;mask-position:100% 50%}
+.rk-sym--bubble{--sym-rot:-5deg;-webkit-mask-image:url('/assets/accents/accent-sprite-a.png?v=2');mask-image:url('/assets/accents/accent-sprite-a.png?v=2');-webkit-mask-position:50% 100%;mask-position:50% 100%}
+.rk-sym--heart{-webkit-mask-image:url('/assets/accents/accent-sprite-b.png?v=2');mask-image:url('/assets/accents/accent-sprite-b.png?v=2');-webkit-mask-position:0 0;mask-position:0 0}
 .rk-sym--heart-commas{
  --sym-rot:6deg;
  -webkit-mask:url('/assets/accents/heart-commas.svg?v=4') center/68% 68% no-repeat;
  mask:url('/assets/accents/heart-commas.svg?v=4') center/68% 68% no-repeat;
 }
 .rk-sym--heart-commas.is-wiggling:not(.is-popping){animation:rk-heart-beat 920ms var(--ease-inout) 1}
-.rk-sym--plus{--sym-rot:8deg;-webkit-mask-image:url('/assets/accents/accent-sprite-b.png');mask-image:url('/assets/accents/accent-sprite-b.png');-webkit-mask-position:100% 0;mask-position:100% 0}
-.rk-sym--quotes{--sym-rot:-6deg;-webkit-mask-image:url('/assets/accents/accent-sprite-b.png');mask-image:url('/assets/accents/accent-sprite-b.png');-webkit-mask-position:0 100%;mask-position:0 100%}
-.rk-sym--bang{--sym-rot:9deg;-webkit-mask-image:url('/assets/accents/accent-sprite-b.png');mask-image:url('/assets/accents/accent-sprite-b.png');-webkit-mask-position:100% 100%;mask-position:100% 100%}
+.rk-sym--plus{--sym-rot:8deg;-webkit-mask-image:url('/assets/accents/accent-sprite-b.png?v=2');mask-image:url('/assets/accents/accent-sprite-b.png?v=2');-webkit-mask-position:100% 0;mask-position:100% 0}
+.rk-sym--quotes{--sym-rot:-6deg;-webkit-mask-image:url('/assets/accents/accent-sprite-b.png?v=2');mask-image:url('/assets/accents/accent-sprite-b.png?v=2');-webkit-mask-position:0 100%;mask-position:0 100%}
+.rk-sym--bang{--sym-rot:9deg;-webkit-mask-image:url('/assets/accents/accent-sprite-b.png?v=2');mask-image:url('/assets/accents/accent-sprite-b.png?v=2');-webkit-mask-position:100% 100%;mask-position:100% 100%}
 
 /* Heading with bold chalk symbol anchored at top-right shoulder (NEVER drops to orphan line or overlaps last letter!) */
 .rk-sym-head{
@@ -476,8 +476,8 @@ body,.foot{overflow-y:visible}
 .star .star-drawn{
  display:block;width:var(--sym-size);height:var(--sym-size);
  background-color:var(--li);
- -webkit-mask:url('/assets/accents/accent-sprite-a.png') 50% 0/300% 300% no-repeat;
- mask:url('/assets/accents/accent-sprite-a.png') 50% 0/300% 300% no-repeat;
+ -webkit-mask:url('/assets/accents/accent-sprite-a.png?v=2') 50% 0/300% 300% no-repeat;
+ mask:url('/assets/accents/accent-sprite-a.png?v=2') 50% 0/300% 300% no-repeat;
  transform-origin:51.4% 64%;
  transition:transform var(--dur-hover,320ms) var(--ease-spring,cubic-bezier(.34,1.56,.64,1));
 }
@@ -505,7 +505,7 @@ body,.foot{overflow-y:visible}
 .motion-page .motion-dot-stage{display:flex;align-items:baseline;gap:6px;font:540 42px/1.05 var(--inter);letter-spacing:-.028em}
 .motion-page .motion-demo-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--li);cursor:pointer;transform-origin:center bottom}
 .motion-page .motion-box .star{position:static}
-.motion-page .motion-box .demo-heart{width:40px;height:40px;display:inline-block;background:url('/assets/accents/accent-sprite-b.png') 0 0/300% 300% no-repeat}
+.motion-page .motion-box .demo-heart{width:40px;height:40px;display:inline-block;background:url('/assets/accents/accent-sprite-b.png?v=2') 0 0/300% 300% no-repeat}
 .motion-page .motion-box .demo-card{max-width:340px}
 @media(max-width:850px){.motion-page .motion-cards{grid-template-columns:1fr}}
 
