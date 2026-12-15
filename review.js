@@ -659,4 +659,139 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     window.addEventListener('resize', sync);
     sync();
   });
+
+  // v24.13 · Visualizations Contact-Sheet + Zone Photo Gallery + Clean 0px Fullscreen Lightbox
+  (() => {
+    const openLightbox = (items, startIdx) => {
+      if (!items.length) return;
+      let idx = ((startIdx % items.length) + items.length) % items.length;
+      const prev = document.querySelector('.rk-photo-lb');
+      if (prev) prev.remove();
+      const lb = document.createElement('div');
+      lb.className = 'rk-photo-lb';
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.innerHTML =
+        '<div class="rk-plb-top">' +
+        '<span class="rk-plb-count" data-lb-count></span>' +
+        '<span class="rk-plb-cap" data-lb-cap></span>' +
+        '<button type="button" class="rk-plb-close" aria-label="Закрыть" data-no-marker>×</button>' +
+        '</div>' +
+        '<div class="rk-plb-stage"><img data-lb-img alt=""></div>' +
+        '<div class="rk-plb-nav">' +
+        '<button type="button" data-lb-prev data-no-marker>← Назад</button>' +
+        '<button type="button" data-lb-next data-no-marker>Дальше →</button>' +
+        '</div>';
+      const imgEl = lb.querySelector('[data-lb-img]');
+      const capEl = lb.querySelector('[data-lb-cap]');
+      const cntEl = lb.querySelector('[data-lb-count]');
+      const show = (i) => {
+        idx = ((i % items.length) + items.length) % items.length;
+        imgEl.src = items[idx].src;
+        imgEl.alt = items[idx].cap || '';
+        capEl.textContent = items[idx].cap || '';
+        cntEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      };
+      const close = () => { lb.remove(); document.removeEventListener('keydown', onKey); };
+      const onKey = (e) => {
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+      };
+      lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('rk-plb-stage')) close(); });
+      lb.querySelector('.rk-plb-close').addEventListener('click', close);
+      lb.querySelector('[data-lb-prev]').addEventListener('click', () => show(idx - 1));
+      lb.querySelector('[data-lb-next]').addEventListener('click', () => show(idx + 1));
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(lb);
+      show(idx);
+    };
+
+    // Contact-Sheet Visualizations
+    document.querySelectorAll('[data-viz-sheet]').forEach(sec => {
+      const thumbs = [...sec.querySelectorAll('.viz-thumb')];
+      const mainImg = sec.querySelector('[data-viz-main]');
+      const capEl = sec.querySelector('[data-viz-caption]');
+      const cntEl = sec.querySelector('[data-viz-count]');
+      const zoomBtn = sec.querySelector('[data-viz-zoom]');
+      const prevBtn = sec.querySelector('[data-viz-prev]');
+      const nextBtn = sec.querySelector('[data-viz-next]');
+      if (!thumbs.length || !mainImg) return;
+      let cur = 0;
+      const items = thumbs.map(t => ({ src: t.dataset.vizSrc, cap: t.dataset.vizCap }));
+      const set = (i) => {
+        cur = ((i % items.length) + items.length) % items.length;
+        thumbs.forEach((t, k) => t.classList.toggle('is-active', k === cur));
+        mainImg.src = items[cur].src;
+        mainImg.alt = items[cur].cap;
+        if (capEl) capEl.textContent = items[cur].cap;
+        if (cntEl) cntEl.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+        thumbs[cur].scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      };
+      thumbs.forEach((t, i) => t.addEventListener('click', () => set(i)));
+      if (prevBtn) prevBtn.addEventListener('click', () => set(cur - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => set(cur + 1));
+      if (zoomBtn) zoomBtn.addEventListener('click', () => openLightbox(items, cur));
+    });
+
+    // Real Photo Gallery by Zones
+    document.querySelectorAll('[data-park-gallery]').forEach(sec => {
+      const btns = [...sec.querySelectorAll('[data-pg-zone]')];
+      const figs = [...sec.querySelectorAll('[data-pg-item]')];
+      const moreBtn = sec.querySelector('[data-pg-more]');
+      let expanded = false;
+      let activeZone = 'all';
+
+      const apply = () => {
+        let shown = 0;
+        let hiddenCount = 0;
+        figs.forEach(f => {
+          const match = activeZone === 'all' || f.dataset.zone === activeZone;
+          if (!match) {
+            f.hidden = true;
+            return;
+          }
+          if (activeZone === 'all' && !expanded && shown >= 9) {
+            f.hidden = true;
+            hiddenCount++;
+          } else {
+            f.hidden = false;
+            shown++;
+          }
+        });
+        if (moreBtn) {
+          moreBtn.hidden = hiddenCount === 0;
+          moreBtn.textContent = `Показать ещё фото (${hiddenCount})`;
+        }
+      };
+
+      btns.forEach(b => b.addEventListener('click', () => {
+        activeZone = b.dataset.pgZone || 'all';
+        btns.forEach(x => {
+          const on = x === b;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', String(on));
+        });
+        apply();
+      }));
+
+      if (moreBtn) moreBtn.addEventListener('click', () => { expanded = true; apply(); });
+
+      figs.forEach(f => {
+        const btn = f.querySelector('.pg-btn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const visible = figs.filter(x => !x.hidden).map(x => {
+            const b = x.querySelector('.pg-btn');
+            return { src: b.dataset.lbSrc, cap: b.dataset.lbCap };
+          });
+          const mySrc = btn.dataset.lbSrc;
+          const idx = Math.max(0, visible.findIndex(v => v.src === mySrc));
+          openLightbox(visible, idx);
+        });
+      });
+
+      apply();
+    });
+  })();
 })();
