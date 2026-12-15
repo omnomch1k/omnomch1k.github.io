@@ -20,10 +20,10 @@ for(const el of [...$$('nav a',mast),...$$('.foot a.line')]){
  el.addEventListener('click',ev=>{if(reduce||ev.defaultPrevented||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0||el.origin!==location.origin||el.hash)return;ev.preventDefault();setTimeout(()=>location.assign(el.href),200)});
 }
 const homeContact = footer.classList.contains('big');
-const contactTitle = en ? 'Get in touch' : 'Напишите нам!';
+const contactTitle = en ? 'In touch with you' : 'На связи с вами';
 const contactIntro = en
- ? 'Write to us about anything — a new project, collaboration, internship or simply a question. You can email or call the bureau.'
- : 'Пишите по любому поводу — обсудить проект, предложить сотрудничество, стажировку или просто задать вопрос. Мы всегда рады пообщаться.';
+ ? 'Discuss a project, propose collaboration, join our team or simply ask a question — we are always open to dialogue.'
+ : 'Обсудить проект, предложить сотрудничество, стать частью нашей команды или просто задать вопрос — мы всегда открыты к диалогу.';
 const socialNames = en
  ? ['MAX', 'VK', 'Pinterest', 'Behance', 'Telegram']
  : ['MAX', 'ВКонтакте', 'Pinterest', 'Behance', 'Telegram'];
