@@ -3227,3 +3227,78 @@ body.legacy #content .shgp-q blockquote,
 .shgp-ba-tab strong{font:520 14.5px/1.25 var(--inter);color:inherit}
 .shgp-ba-tab:hover,.shgp-ba-tab.is-active{border-bottom-color:var(--li);color:var(--ri)}
 .shgp-ba-desc{margin:0!important;max-width:72ch;color:var(--stone)}
+
+
+/* v24.18 · Editorial (/blog/) precision grid alignment, uniform card typography, bottom-image plum card & half-height hover highlight */
+/* 1. Laser-aligned vertical axis between Row 1 (lead spread) and Row 2 (2 equal 50/50 cards) */
+.editorial-bento .ed-spread-link{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(18px,2.2vw,28px)!important;
+}
+@media(max-width:860px){
+  .editorial-bento .ed-spread-link{grid-template-columns:1fr!important}
+}
+
+/* 2. Exact horizontal baseline across all 3-card rows (identical image ratio, 1-line meta height, identical padding & typography) */
+.editorial-bento .editorial-entry .issue-img{
+  aspect-ratio:16/10!important;
+}
+.editorial-bento .editorial-entry .issue-heading{
+  padding:20px 22px 8px!important;
+}
+.editorial-bento .editorial-entry .issue-meta{
+  display:block!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  height:20px!important;
+  line-height:20px!important;
+  font-size:13.5px!important;
+  margin:0 0 10px!important;
+}
+.editorial-bento .editorial-entry .issue-clean-card h3,
+.editorial-bento .is-plum-card h3,
+.editorial-bento .is-lime-card h3{
+  font-size:var(--t-h3)!important;
+  line-height:1.24!important;
+  font-weight:560!important;
+  margin:0 0 10px!important;
+}
+.editorial-bento .editorial-entry .issue-deck{
+  font-size:15px!important;
+  line-height:1.5!important;
+  margin:0!important;
+}
+.editorial-bento .editorial-entry .pc-tags{
+  padding:12px 22px 20px!important;
+  margin-top:auto!important;
+}
+
+/* 3. Plum card with text+tags at top and 16:10 visual flush at bottom — zero empty void */
+.editorial-bento .is-plum-card>.issue-clean-card{
+  padding-top:0!important;
+  background:var(--pl)!important;
+  color:#fff!important;
+}
+.editorial-bento .is-plum-card .issue-img-link{
+  display:block;
+  margin-top:auto;
+}
+.editorial-bento .is-plum-card .pc-tags{
+  margin-top:0!important;
+  padding-bottom:18px!important;
+}
+
+/* 4. Fix dark plum card hover highlight: rise cleanly to HALF text height (0.42em), never 100% solid muddy olive */
+.editorial-bento .is-plum-card .card-hl{
+  background-image:linear-gradient(rgba(209,227,75,.48),rgba(209,227,75,.48))!important;
+  background-repeat:no-repeat!important;
+  background-position:0 100%!important;
+  background-size:100% 0px!important;
+  color:#fff!important;
+  transition:background-size 240ms var(--ease-out)!important;
+}
+.editorial-bento .is-plum-card .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl{
+  background-size:100% .42em!important;
+  color:#fff!important;
+}
