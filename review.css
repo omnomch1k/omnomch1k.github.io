@@ -2660,3 +2660,70 @@ a.marquee-logo:is(:hover,:focus-visible) img{
   .f3-link{grid-template-columns:1fr;padding:14px}
   .f3-media{width:100%}
 }
+
+
+/* ============================================================================
+   v24.7 · Unified REIKA Visual Code for Project Case Studies (ЩГП & legacy)
+   ============================================================================ */
+body.legacy #content section{
+  font-family:var(--inter)!important;
+}
+body.legacy #content h1{
+  font-size:var(--t-h1)!important;
+  font-weight:520!important;
+  line-height:1.05!important;
+  letter-spacing:-.028em!important;
+}
+body.legacy #content h2{
+  font-size:var(--t-h2)!important;
+  font-weight:500!important;
+  line-height:1.12!important;
+  letter-spacing:-.024em!important;
+}
+body.legacy #content h3{
+  font-size:var(--t-h3)!important;
+  font-weight:540!important;
+  line-height:1.22!important;
+}
+body.legacy #content p{
+  font-size:var(--t-body)!important;
+  line-height:1.58!important;
+}
+/* Remove dashed/dotted outlines & noisy legacy bouncing dots inside project case */
+body.legacy #content [style*="dashed"],
+body.legacy #content [style*="dotted"]{
+  border-style:solid!important;
+  border-color:var(--hair)!important;
+}
+body.legacy #content .rk-accent{
+  opacity:.85;
+}
+/* Unify legacy carousel buttons (< >) to clean REIKA lavender -> lime circles (zero harsh ink borders) */
+body.legacy #content button[aria-label="Назад"],
+body.legacy #content button[aria-label="Вперёд"]{
+  width:44px!important;height:44px!important;
+  border-radius:50%!important;border:0!important;box-shadow:none!important;
+  background:var(--lav)!important;color:var(--pl)!important;
+  font-size:22px!important;line-height:1!important;padding:0 0 2px!important;
+  transition:background 200ms ease,color 200ms ease!important;
+}
+body.legacy #content button[aria-label="Назад"]:hover,
+body.legacy #content button[aria-label="Вперёд"]:hover{
+  background:var(--li)!important;color:var(--pl)!important;
+}
+/* Unify quote / testimonial blocks inside project pages to Editorial spread style */
+body.legacy #content blockquote{
+  background:var(--lav)!important;
+  border:0!important;border-left:3px solid var(--li)!important;border-radius:0!important;
+  padding:16px 20px!important;color:var(--ri)!important;
+}
+/* Real implementation 6-photo strip in "Парк открылся" */
+.shgp-real-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;margin-top:8px;width:100%;
+}
+.shgp-real-strip figure{margin:0;overflow:hidden;background:rgba(255,255,255,.06)}
+.shgp-real-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+@media(max-width:780px){
+  .shgp-real-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
