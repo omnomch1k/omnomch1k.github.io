@@ -3063,3 +3063,67 @@ body.legacy #content .shgp-q blockquote,
 }
 .fb-r-title{font:580 17px/1.25 var(--inter);color:var(--ri)}
 .fb-r-desc{font:400 15px/1.45 var(--inter);color:var(--stone)}
+
+
+/* v24.15 · Schelkovo Park "Проект — Реализация" (zero circle arrows, zero white capsules over photos, smooth interactive divider) */
+.shgp-ba-wrap{
+  border-top:1px solid var(--hair);
+  padding-top:clamp(36px,4.5vw,56px);
+  display:flex;flex-direction:column;gap:22px;
+}
+.shgp-ba-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 28px;
+}
+.shgp-ba-titles{display:flex;flex-direction:column;gap:8px}
+.shgp-ba-titles h2{margin:0!important}
+.shgp-ba-sub{font:450 clamp(18px,1.8vw,24px)/1.25 var(--inter);color:var(--stone)}
+.shgp-ba-stage{
+  position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+  background:var(--lav);user-select:none;cursor:ew-resize;
+}
+.shgp-ba-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
+}
+.shgp-ba-before-clip{
+  position:absolute;inset:0;
+  clip-path:inset(0 calc(100% - var(--ba-pos,50%)) 0 0);
+  pointer-events:none;
+}
+.shgp-ba-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(49,41,48,0) 72%,rgba(49,41,48,.58) 100%);
+}
+.shgp-ba-divider{
+  position:absolute;top:0;bottom:0;left:var(--ba-pos,50%);
+  width:2px;margin-left:-1px;background:#fff;pointer-events:none;
+}
+.shgp-ba-knob{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:var(--rk-brand-dot,16px);height:var(--rk-brand-dot,16px);border-radius:50%;
+  background:var(--li);box-shadow:0 0 0 2.5px #fff;
+}
+/* Clean plain typography over subtle bottom shade — ZERO white pill capsules over photos */
+.shgp-ba-lbl{
+  position:absolute;bottom:18px;z-index:2;pointer-events:none;
+  font:500 12.5px/1.2 var(--inter);letter-spacing:.06em;text-transform:uppercase;
+  color:#fff;text-shadow:0 1px 6px rgba(20,16,22,.45);
+}
+.shgp-ba-lbl-l{left:22px}
+.shgp-ba-lbl-r{right:22px}
+.shgp-ba-range{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;
+}
+.shgp-ba-tabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+}
+@media(max-width:780px){.shgp-ba-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shgp-ba-tab{
+  appearance:none;border:0;border-bottom:2px solid var(--hair);
+  background:transparent;padding:10px 4px 12px;text-align:left;cursor:pointer;
+  display:flex;align-items:baseline;gap:8px;color:var(--stone);
+  transition:border-color 180ms ease,color 180ms ease;
+}
+.shgp-ba-tab span{font:600 11.5px/1 var(--inter);letter-spacing:.04em}
+.shgp-ba-tab strong{font:520 14.5px/1.25 var(--inter);color:inherit}
+.shgp-ba-tab:hover,.shgp-ba-tab.is-active{border-bottom-color:var(--li);color:var(--ri)}
+.shgp-ba-desc{margin:0!important;max-width:72ch;color:var(--stone)}

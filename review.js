@@ -817,3 +817,74 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     btn.addEventListener('click', () => activate(btn));
   });
 })();
+
+
+/* v24.15 · Interactive "Проект — Реализация" before/after slider + Genplan 4-tab switcher */
+(() => {
+  const wrap = document.querySelector('[data-ba-slider]');
+  if (wrap) {
+    const stage = wrap.querySelector('[data-ba-stage]');
+    const range = wrap.querySelector('[data-ba-range]');
+    const imgBefore = wrap.querySelector('[data-ba-img-before]');
+    const imgAfter = wrap.querySelector('[data-ba-img-after]');
+    const sub = wrap.querySelector('[data-ba-sub]');
+    const count = wrap.querySelector('[data-ba-count]');
+    const desc = wrap.querySelector('[data-ba-desc-el]');
+    const tabs = [...wrap.querySelectorAll('[data-ba-tab]')];
+    const prev = wrap.querySelector('[data-ba-prev]');
+    const next = wrap.querySelector('[data-ba-next]');
+    let idx = 0;
+
+    const setPos = (val) => {
+      const clamped = Math.max(0, Math.min(100, Number(val)));
+      if (stage) stage.style.setProperty('--ba-pos', clamped + '%');
+      if (range) range.value = String(clamped);
+    };
+    if (range) {
+      range.addEventListener('input', () => setPos(range.value));
+      range.addEventListener('change', () => setPos(range.value));
+    }
+
+    const show = (n) => {
+      if (!tabs.length) return;
+      idx = (n + tabs.length) % tabs.length;
+      const t = tabs[idx];
+      tabs.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+      if (imgBefore && t.dataset.baBefore) imgBefore.src = t.dataset.baBefore;
+      if (imgAfter && t.dataset.baAfter) imgAfter.src = t.dataset.baAfter;
+      if (sub && t.dataset.baTitle) sub.textContent = t.dataset.baTitle;
+      if (desc && t.dataset.baDesc) desc.textContent = t.dataset.baDesc;
+      if (count) count.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(tabs.length).padStart(2, '0');
+      setPos(50);
+    };
+    tabs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    if (prev) prev.addEventListener('click', () => show(idx - 1));
+    if (next) next.addEventListener('click', () => show(idx + 1));
+  }
+
+  // Also restore interactive 4-tab switcher in Genplan section
+  const gpHeading = document.getElementById('genplan');
+  const gpSec = gpHeading && gpHeading.closest('section');
+  if (gpSec) {
+    const stage = gpSec.querySelector('[style*="scheme-genplan.jpg"]');
+    const btns = [...gpSec.querySelectorAll('button[type="button"]')].filter((b) => !b.closest('[data-ba-slider]'));
+    const fullMap = [
+      '/assets/park/scheme-genplan.jpg',
+      '/assets/schelkovo/axo.jpg',
+      '/assets/park/scheme-zoning.jpg',
+      '/assets/park/scheme-routes.jpg',
+    ];
+    if (stage && btns.length === 4) {
+      btns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          stage.style.backgroundImage = `url(${fullMap[i]})`;
+          btns.forEach((b, j) => {
+            const divs = b.querySelectorAll('div');
+            if (divs[0]) divs[0].style.opacity = j === i ? '1' : '0.55';
+            if (divs[1]) divs[1].style.background = j === i ? 'var(--lime)' : 'transparent';
+          });
+        });
+      });
+    }
+  }
+})();
