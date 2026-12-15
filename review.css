@@ -916,34 +916,30 @@ body,.foot{overflow-y:visible}
 .coop-citation p{font-size:14.5px;line-height:1.5;color:var(--stone);margin:0}
 @media(max-width:860px){.coop-recognition-grid{grid-template-columns:1fr}}
 
-/* Viewport-balanced spread: crisp book container on laptops, proportional scaling on Ultrawide & 4K/5K, exact 1-screen Hero & Footer */
-.wrap{width:min(100%,clamp(1440px,88vw,1840px))}
+/* Viewport-balanced spread: crisp book container, exact 1-screen Hero, sculpted Footer (no empty vertical void), proportional 4K/5K scaling */
+.wrap{width:min(100%,1560px)}
 @media(min-width:631px){
  .hero:not(.shgp-slideshow){
-  height:calc(100dvh - 118px);
-  min-height:560px;
-  max-height:none;
+  height:clamp(560px,calc(100dvh - 118px),940px);
  }
- .hero h1{font-size:clamp(48px,min(5.6vw,8.4dvh),124px)}
- .hero p{font-size:clamp(16px,min(1.35vw,2.2dvh),26px);max-width:46ch}
+ .hero h1{font-size:clamp(48px,min(5.6vw,8.4dvh),104px)}
+ .hero p{font-size:clamp(16px,min(1.35vw,2.2dvh),22px);max-width:46ch}
 }
 @media(min-width:851px){
  .foot.big>.wrap{
-  height:calc(100dvh - var(--footer-header-height,77px));
-  min-height:600px;
-  max-height:none;
+  height:auto!important;
+  min-height:clamp(540px,64vh,720px)!important;
+  max-height:none!important;
+  gap:clamp(36px,4.5vh,56px)!important;
  }
- .foot.big .footer-wordmark{flex:1 1 80px;min-height:80px}
+ .foot.big .footer-wordmark{flex:0 0 auto;min-height:0}
 }
-@media(min-width:1920px){
- :root{
-  --t-h1:clamp(54px,4.2vw,84px);
-  --t-h2:clamp(38px,2.8vw,58px);
-  --t-h3:clamp(22px,1.45vw,30px);
-  --t-body:clamp(17px,1.02vw,20px);
-  --t-cap:clamp(13.5px,.82vw,16px);
-  --sym-size:clamp(112px,7.2vw,164px);
- }
+/* Proportional optical scaling on true 4K/5K displays (tall + wide) without distorting 2560x1080 ultrawides */
+@media(min-width:2200px) and (min-height:1150px){
+ html{zoom:1.22}
+}
+@media(min-width:3000px) and (min-height:1600px){
+ html{zoom:1.48}
 }
 
 /* Yandex Maps building preview in contact popup & /contacts/ page */
