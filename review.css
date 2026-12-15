@@ -2762,3 +2762,69 @@ body.legacy #content [gallery-arrows]{display:none!important}
 :root{--sym-size:clamp(32px,3vw,42px)}
 .rk-sym-head{--sym-size:clamp(32px,3vw,42px)}
 .team-shuffle-sym .rk-sym--spiral{width:28px!important;height:28px!important}
+
+/* v24.11 · Schelkovo Park SEC 7 ("Соучаствующее проектирование") — pure white bg, 1-line H2, editorial quotes, zero fake clickable pills */
+.shgp-part-sec{
+  background:#fff!important;
+  border-top:1px solid var(--hair)!important;
+  padding-block:clamp(52px,6.5vw,88px)!important;
+  display:flex;flex-direction:column;gap:clamp(28px,3.6vw,44px);
+}
+.shgp-part-head{
+  display:flex;flex-direction:column;gap:12px;
+}
+.shgp-part-head h2{
+  margin:0!important;white-space:nowrap;
+}
+@media(max-width:720px){.shgp-part-head h2{white-space:normal}}
+.shgp-part-head p{
+  margin:0!important;max-width:64ch;color:var(--stone);
+}
+.shgp-quotes-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+}
+@media(max-width:960px){.shgp-quotes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.shgp-quotes-grid{grid-template-columns:1fr}}
+.shgp-q{
+  margin:0;padding:18px 20px;
+  background:var(--lav);border-left:3px solid var(--li);border-radius:0;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+}
+.shgp-q blockquote{
+  margin:0!important;padding:0!important;background:transparent!important;border:0!important;
+  font:450 15.5px/1.5 var(--inter)!important;color:var(--ri)!important;
+}
+.shgp-q figcaption{
+  font:450 12.5px/1.2 var(--inter);color:var(--stone);
+}
+.shgp-part-bottom{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(24px,3.6vw,48px);align-items:start;
+}
+@media(max-width:920px){.shgp-part-bottom{grid-template-columns:1fr}}
+.shgp-part-photos{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+}
+.shgp-part-photos img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;display:block;
+}
+.shgp-part-values{display:flex;flex-direction:column;gap:14px}
+.shgp-part-kicker{
+  font:600 12.5px/1.2 var(--inter);letter-spacing:.05em;text-transform:uppercase;color:var(--stone);
+}
+.shgp-values-list{
+  list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+}
+.shgp-values-list li{
+  display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;
+  gap:3px 10px;padding:14px 0;border-top:1px solid var(--hair);
+}
+.shgp-values-list li span{
+  grid-row:1/3;font:600 12.5px/1.4 var(--inter);color:var(--stone);padding-top:2px;
+}
+.shgp-values-list li strong{
+  font:560 16.5px/1.3 var(--inter);color:var(--ri);
+}
+.shgp-values-list li em{
+  font-style:normal;font:400 14px/1.45 var(--inter);color:var(--stone);
+}
