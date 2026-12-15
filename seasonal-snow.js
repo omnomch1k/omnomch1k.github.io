@@ -6,7 +6,7 @@
 
   const cfg = Object.assign({
     enabled: true,
-    idleMs: 2000,
+    idleMs: 10000,
     count: 135,
     size: 1,
     wind: 0.3,
@@ -255,8 +255,8 @@
 
   const startLoop = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
-  // Start softly 1.4s after load so visitor sees fresh snow right away if idle
-  scheduleSnow(1400);
+  // Start softly after 10s of cursor inactivity
+  scheduleSnow(cfg.idleMs);
 
   window.ReikaSeason = {
     configure(next) {
