@@ -2350,3 +2350,131 @@ a.marquee-logo:is(:hover,:focus-visible) img{
   font-size: var(--t-cap)!important;
   line-height: 1.48!important;
 }
+
+
+/* v24.4 · Now in Focus — exact Figma 18:957 implementation */
+.focus-v2{
+  display:grid;
+  grid-template-columns:minmax(0,446px) minmax(0,1fr);
+  gap:clamp(28px,3.6vw,48px);
+  align-items:stretch;
+  padding-block:clamp(44px,5vw,68px);
+}
+.f2-intro{
+  display:flex;flex-direction:column;justify-content:space-between;gap:48px;
+  padding-left:clamp(0px,2.5vw,36px);
+  padding-top:clamp(16px,8vw,116px);
+  padding-bottom:12px;
+}
+.f2-intro-top{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.f2-intro h2{
+  margin:0;font:500 clamp(38px,4.1vw,58px)/1.05 var(--inter)!important;
+  letter-spacing:-.028em!important;color:#312930;
+}
+.f2-lead{
+  margin:0;max-width:400px;
+  font:400 17px/1.53 var(--inter)!important;letter-spacing:-.006em;color:#625b61;
+}
+.f2-all-btn{
+  margin-top:8px;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 20px 13px 22px;border-radius:999px;
+  background:#d1e34b;color:#312930;
+  font:600 14.5px/18px var(--inter);text-decoration:none!important;
+  transition:background 200ms ease,color 200ms ease,transform 200ms var(--ease-out);
+}
+.f2-all-btn:hover,.f2-all-btn:focus-visible{background:#312930;color:#fff}
+.f2-all-btn svg{transition:transform 220ms var(--ease-out)}
+.f2-all-btn:hover svg{transform:translate(2px,-2px)}
+.f2-motto{
+  margin:0;max-width:340px;
+  font:600 19px/24px var(--inter)!important;letter-spacing:-.02em;color:#312930;
+}
+.f2-stack{display:flex;flex-direction:column;gap:20px}
+.f2-card{
+  background:#f6f5fa;border:1px solid #e7e4ef;border-radius:0;
+  transition:border-color 220ms ease;
+}
+.f2-card:hover{border-color:#d1e34b}
+.f2-card.is-plum{background:#352b34;border-color:#352b34;color:#fff}
+.f2-card.is-plum:hover{border-color:#d1e34b}
+.f2-link{
+  display:grid;grid-template-columns:296px minmax(0,1fr);gap:24px;
+  padding:16px 24px 16px 16px;text-decoration:none!important;color:inherit;
+  min-height:215px;align-items:stretch;
+}
+.f2-media{
+  position:relative;width:296px;min-height:183px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;padding:12px;
+}
+.f2-media img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+}
+.f2-media-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(48,41,48,.12) 0%,rgba(48,41,48,0) 55%,rgba(48,41,48,.28) 100%);
+}
+.f2-card.is-plum .f2-media-shade{
+  background:linear-gradient(180deg,rgba(48,41,48,.12) 0%,rgba(48,41,48,0) 55%,rgba(48,41,48,.38) 100%);
+}
+.f2-badge{
+  position:relative;z-index:2;align-self:flex-start;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(255,255,255,.92);color:#312930;
+  font:500 12px/15px var(--inter);white-space:nowrap;
+}
+.f2-badge i{width:6px;height:6px;border-radius:50%;flex:none;background:#d1e34b}
+.f2-badge.is-lilac i{background:#847783}
+.f2-badge.is-dark{background:#d1e34b;font-weight:600}
+.f2-badge.is-dark i{background:#312930}
+.f2-orb{
+  position:relative;z-index:2;align-self:flex-end;
+  width:36px;height:36px;border-radius:50%;
+  background:#fff;color:#312930;
+  box-shadow:0 4px 12px rgba(48,41,48,.18);
+  display:flex;align-items:center;justify-content:center;
+  transition:background 200ms ease,transform 220ms var(--ease-out);
+}
+.f2-card.is-plum .f2-orb{background:#d1e34b;color:#312930}
+.f2-card:hover .f2-orb svg{transform:translate(1.5px,-1.5px)}
+.f2-orb svg{transition:transform 220ms var(--ease-out)}
+.f2-body{
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  padding:6px 0;min-width:0;
+}
+.f2-text{display:flex;flex-direction:column;gap:7px}
+.f2-meta{font:500 12.5px/16px var(--inter);color:#847783}
+.f2-card.is-plum .f2-meta{color:#b9aeb8}
+.f2-body h3{
+  margin:0;font:600 24px/29px var(--inter)!important;letter-spacing:-.02em;color:#312930;
+}
+.f2-card.is-plum .f2-body h3{color:#fff}
+.f2-card:hover .f2-body .card-hl{background-size:100% .44em!important}
+.f2-card.is-plum .f2-body .card-hl{background-image:linear-gradient(rgba(209,227,75,.34),rgba(209,227,75,.34))!important}
+.f2-body p{
+  margin:0;font:400 14.5px/21px var(--inter)!important;color:#625b61;
+}
+.f2-card.is-plum .f2-body p{color:#dad4dc}
+.f2-act{
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:6px;padding:4px 0;
+  font:600 14px/18px var(--inter);color:#312930;
+}
+.f2-act svg{transition:transform 220ms var(--ease-out)}
+.f2-card:hover .f2-act svg{transform:translate(2px,-2px)}
+.f2-act.is-pill{
+  padding:7px 12px 7px 14px;border-radius:999px;
+  background:rgba(209,227,75,.14);border:1px solid rgba(209,227,75,.35);
+  color:#d1e34b;
+  transition:background 200ms ease,color 200ms ease;
+}
+.f2-card.is-plum:hover .f2-act.is-pill{background:#d1e34b;color:#312930}
+@media(max-width:1080px){
+  .focus-v2{grid-template-columns:1fr}
+  .f2-intro{padding:0;gap:24px}
+}
+@media(max-width:680px){
+  .f2-link{grid-template-columns:1fr;padding:14px}
+  .f2-media{width:100%;aspect-ratio:16/10;min-height:0}
+}
