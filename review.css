@@ -2790,23 +2790,27 @@ body.legacy #content [gallery-arrows]{display:none!important}
   background:var(--lav);border-left:3px solid var(--li);border-radius:0;
   display:flex;flex-direction:column;justify-content:space-between;gap:12px;
 }
+body.legacy #content .shgp-q blockquote,
 .shgp-q blockquote{
-  margin:0!important;padding:0!important;background:transparent!important;border:0!important;
+  margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-left:0!important;border-radius:0!important;
   font:450 15.5px/1.5 var(--inter)!important;color:var(--ri)!important;
 }
 .shgp-q figcaption{
   font:450 12.5px/1.2 var(--inter);color:var(--stone);
 }
 .shgp-part-bottom{
-  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
-  gap:clamp(24px,3.6vw,48px);align-items:start;
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(24px,3.6vw,48px);align-items:center;
 }
 @media(max-width:920px){.shgp-part-bottom{grid-template-columns:1fr}}
-.shgp-part-photos{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+.shgp-part-photo{
+  margin:0;display:flex;flex-direction:column;gap:12px;
 }
-.shgp-part-photos img{
-  width:100%;aspect-ratio:4/5;object-fit:cover;display:block;
+.shgp-part-photo img{
+  width:100%;height:auto;display:block;
+}
+.shgp-part-photo figcaption{
+  font:400 13.5px/1.45 var(--inter);color:var(--stone);
 }
 .shgp-part-values{display:flex;flex-direction:column;gap:14px}
 .shgp-part-kicker{
