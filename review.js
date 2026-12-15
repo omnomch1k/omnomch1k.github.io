@@ -643,7 +643,7 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     onScroll();
   });
 
-  // v24.12 · Horizontal project rail progress bar (no circle arrows!)
+  // v24.16 · Unified REIKA 3-color horizontal scroll rail (like mast bar & editorial) + smooth drag
   document.querySelectorAll('[data-hrail]').forEach(sec => {
     const track = sec.querySelector('[data-hrail-track]');
     const fill = sec.querySelector('[data-hrail-fill]');
@@ -651,13 +651,37 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     const sync = () => {
       const max = Math.max(1, track.scrollWidth - track.clientWidth);
       const pct = Math.min(1, Math.max(0, track.scrollLeft / max));
-      const thumb = Math.max(22, Math.round((track.clientWidth / Math.max(1, track.scrollWidth)) * 100));
-      fill.style.width = thumb + '%';
-      fill.style.transform = `translateX(${pct * ((100 - thumb) / thumb) * 100}%)`;
+      const base = Math.max(14, Math.min(45, (track.clientWidth / Math.max(1, track.scrollWidth)) * 100));
+      fill.style.width = (base + pct * (100 - base)).toFixed(2) + '%';
+      fill.style.transform = 'none';
     };
     track.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
     sync();
+
+    // Smooth mouse drag-to-scroll without blocking clicks
+    let down = false, dragged = false, startX = 0, startLeft = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; dragged = false; startX = e.clientX; startLeft = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (dragged) track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      track.classList.remove('is-dragging');
+      if (dragged) {
+        const stopClick = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+        track.addEventListener('click', stopClick, { capture: true, once: true });
+        setTimeout(() => track.removeEventListener('click', stopClick, { capture: true }), 80);
+      }
+    });
   });
 
   // v24.13 · Visualizations Contact-Sheet + Zone Photo Gallery + Clean 0px Fullscreen Lightbox
@@ -707,31 +731,12 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       show(idx);
     };
 
-    // Contact-Sheet Visualizations
-    document.querySelectorAll('[data-viz-sheet]').forEach(sec => {
-      const thumbs = [...sec.querySelectorAll('.viz-thumb')];
-      const mainImg = sec.querySelector('[data-viz-main]');
-      const capEl = sec.querySelector('[data-viz-caption]');
-      const cntEl = sec.querySelector('[data-viz-count]');
-      const zoomBtn = sec.querySelector('[data-viz-zoom]');
-      const prevBtn = sec.querySelector('[data-viz-prev]');
-      const nextBtn = sec.querySelector('[data-viz-next]');
-      if (!thumbs.length || !mainImg) return;
-      let cur = 0;
-      const items = thumbs.map(t => ({ src: t.dataset.vizSrc, cap: t.dataset.vizCap }));
-      const set = (i) => {
-        cur = ((i % items.length) + items.length) % items.length;
-        thumbs.forEach((t, k) => t.classList.toggle('is-active', k === cur));
-        mainImg.src = items[cur].src;
-        mainImg.alt = items[cur].cap;
-        if (capEl) capEl.textContent = items[cur].cap;
-        if (cntEl) cntEl.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
-        thumbs[cur].scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-      };
-      thumbs.forEach((t, i) => t.addEventListener('click', () => set(i)));
-      if (prevBtn) prevBtn.addEventListener('click', () => set(cur - 1));
-      if (nextBtn) nextBtn.addEventListener('click', () => set(cur + 1));
-      if (zoomBtn) zoomBtn.addEventListener('click', () => openLightbox(items, cur));
+    // Visualizations Horizontal Card Rail -> Fullscreen Lightbox
+    document.querySelectorAll('.shgp-viz-rail').forEach(rail => {
+      const btns = [...rail.querySelectorAll('.shgp-viz-card-btn')];
+      if (!btns.length) return;
+      const items = btns.map(b => ({ src: b.dataset.lbSrc, cap: b.dataset.lbCap }));
+      btns.forEach((b, i) => b.addEventListener('click', () => openLightbox(items, i)));
     });
 
     // Real Photo Gallery by Zones
