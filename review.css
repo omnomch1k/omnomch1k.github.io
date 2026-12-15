@@ -2990,3 +2990,76 @@ body.legacy #content .shgp-q blockquote,
   transition:border-color 180ms ease,color 180ms ease;
 }
 .rk-plb-nav button:hover{color:var(--li);border-color:var(--li)}
+
+
+/* v24.14 · Schelkovo Park "Ткань парка" — Architectural rhythm & acoustic density gradient (pure white bg, strict REIKA palette, 0px weave bars) */
+.shgp-fabric-sec{
+  background:#fff!important;
+  border-top:1px solid var(--hair)!important;
+  padding-block:clamp(52px,6.5vw,88px)!important;
+  display:flex;flex-direction:column;gap:clamp(24px,3vw,36px);
+}
+.shgp-fabric-head{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:16px clamp(24px,4vw,64px);align-items:end;
+}
+@media(max-width:860px){.shgp-fabric-head{grid-template-columns:1fr}}
+.shgp-fabric-head h2{margin:0!important}
+.shgp-fabric-head p{margin:0!important;color:var(--stone)}
+.shgp-fabric-poles{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
+  font:600 11.5px/1.2 var(--inter);letter-spacing:.06em;text-transform:uppercase;color:var(--stone);
+}
+.fb-pole-l{color:var(--ri)}
+.fb-pole-line{
+  height:2px;
+  background:linear-gradient(90deg,var(--li) 0%,#d7d2e5 55%,rgba(64,49,61,.16) 100%);
+}
+.shgp-fabric-grid{
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+}
+@media(max-width:980px){.shgp-fabric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.shgp-fabric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shgp-fb-col{
+  appearance:none;border:0;border-right:1px solid var(--hair);border-top:2px solid transparent;
+  background:#fff;padding:22px 14px 18px;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:196px;
+  transition:background 180ms ease,border-top-color 180ms ease;
+}
+.shgp-fb-col:last-child{border-right:0}
+.shgp-fb-col:hover,
+.shgp-fb-col.is-active{
+  background:var(--lav);border-top-color:var(--li);
+}
+.fb-bars{
+  display:flex;flex-direction:column;justify-content:flex-end;gap:5px;
+  height:92px;width:100%;
+}
+.fb-bar{
+  display:block;width:100%;height:7px;border-radius:0;
+  transition:transform 220ms var(--ease-out),background 180ms ease;
+}
+.fb-lime .fb-bar{background:var(--li)}
+.fb-mid .fb-bar{background:#c5bed8}
+.fb-quiet .fb-bar{background:rgba(64,49,61,.26)}
+.shgp-fb-col.is-active .fb-bar,
+.shgp-fb-col:hover .fb-bar{
+  background:var(--li);
+}
+.fb-quiet.is-active .fb-bar,
+.fb-quiet:hover .fb-bar{
+  background:var(--pl);
+}
+.fb-meta{display:flex;flex-direction:column;gap:4px}
+.fb-num{font:600 11.5px/1.1 var(--inter);color:var(--stone);letter-spacing:.04em}
+.fb-name{font:540 14px/1.28 var(--inter);color:var(--ri)}
+.shgp-fabric-readout{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;
+  padding:16px 20px;background:var(--lav);border-left:3px solid var(--li);
+}
+.fb-r-mode{
+  font:600 11.5px/1.2 var(--inter);letter-spacing:.06em;text-transform:uppercase;color:var(--stone);
+}
+.fb-r-title{font:580 17px/1.25 var(--inter);color:var(--ri)}
+.fb-r-desc{font:400 15px/1.45 var(--inter);color:var(--stone)}

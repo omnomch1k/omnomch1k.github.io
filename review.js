@@ -795,3 +795,25 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     });
   })();
 })();
+
+
+/* v24.14 · Interactive "Ткань парка" rhythm gradient */
+(() => {
+  const sec = document.querySelector('[data-fabric]');
+  if (!sec) return;
+  const cols = [...sec.querySelectorAll('[data-fb-col]')];
+  const rMode = sec.querySelector('[data-fb-r-mode]');
+  const rTitle = sec.querySelector('[data-fb-r-title]');
+  const rDesc = sec.querySelector('[data-fb-r-desc]');
+  const activate = (btn) => {
+    cols.forEach((c) => c.classList.toggle('is-active', c === btn));
+    if (rMode) rMode.textContent = btn.dataset.fbMode || '';
+    if (rTitle) rTitle.textContent = btn.dataset.fbTitle || '';
+    if (rDesc) rDesc.textContent = btn.dataset.fbDesc || '';
+  };
+  cols.forEach((btn) => {
+    btn.addEventListener('mouseenter', () => activate(btn));
+    btn.addEventListener('focus', () => activate(btn));
+    btn.addEventListener('click', () => activate(btn));
+  });
+})();
