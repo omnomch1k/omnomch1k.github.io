@@ -2736,3 +2736,24 @@ body.legacy #content .rk-sparkle .rk-spark{
 body.legacy #content .rk-sparkle:hover .rk-spark{
   opacity:1!important;
 }
+
+/* v24.9 · Unified Home-style slideshow on Schelkovo Park + smooth anchor scrolling + no capsules/circles over photos */
+html{scroll-behavior:smooth}
+.shgp-hero-sec{padding-top:clamp(36px,4.5vw,60px);padding-bottom:clamp(28px,3.6vw,48px)}
+.shgp-hero-top{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:16px 32px;margin-bottom:clamp(22px,2.8vw,32px);
+}
+.shgp-hero-top h1{margin:0}
+.shgp-hero-sub{margin:12px 0 0;color:var(--stone);max-width:60ch}
+.shgp-slideshow{
+  min-height:clamp(420px,62vh,640px)!important;
+  aspect-ratio:16/9;
+}
+.shgp-slideshow .heroshade{
+  background:linear-gradient(180deg,rgba(49,41,48,0) 48%,rgba(49,41,48,.58) 100%)!important;
+}
+body.legacy #content [id]{scroll-margin-top:96px}
+/* Ban white capsules/circles on photos across legacy galleries */
+body.legacy #content [gallery-caption],
+body.legacy #content [gallery-arrows]{display:none!important}
