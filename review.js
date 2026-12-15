@@ -579,4 +579,67 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     });
     wrap.addEventListener('pointerleave', () => setActive(''));
   });
+
+  // v24.6 · Now in Focus v3: sync left sticky preview on hover AND on scroll
+  document.querySelectorAll('[data-focus-v3]').forEach(sec => {
+    const cards = [...sec.querySelectorAll('.f3-card[data-focus-idx]')];
+    const elNum = sec.querySelector('[data-fp-num]');
+    const elStatus = sec.querySelector('[data-fp-status]');
+    const elMeta = sec.querySelector('[data-fp-meta]');
+    const elTitle = sec.querySelector('[data-fp-title]');
+    const elWhy = sec.querySelector('[data-fp-why]');
+    const elLink = sec.querySelector('[data-fp-link]');
+    const elAct = sec.querySelector('[data-fp-act]');
+    if (!cards.length || !elTitle) return;
+
+    let activeIdx = 0;
+    let hoverLocked = false;
+    const total = '0' + cards.length;
+
+    const show = (idx) => {
+      const card = cards[idx];
+      if (!card) return;
+      activeIdx = idx;
+      cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+      if (elNum) elNum.textContent = `${card.dataset.focusNum} / ${total}`;
+      if (elStatus) elStatus.innerHTML = `<i aria-hidden="true"></i>${card.dataset.focusStatus || ''}`;
+      if (elMeta) elMeta.textContent = card.dataset.focusMeta || '';
+      elTitle.textContent = card.dataset.focusTitle || '';
+      if (elWhy) elWhy.textContent = card.dataset.focusWhy || '';
+      if (elLink) {
+        elLink.href = card.dataset.focusHref || '#';
+        if (card.dataset.focusExt === '1') {
+          elLink.target = '_blank';
+          elLink.rel = 'noopener noreferrer';
+        } else {
+          elLink.removeAttribute('target');
+          elLink.removeAttribute('rel');
+        }
+      }
+      if (elAct) elAct.textContent = card.dataset.focusAct || '';
+    };
+
+    cards.forEach((c, i) => {
+      c.addEventListener('pointerenter', () => { hoverLocked = true; show(i); });
+      c.addEventListener('focusin', () => { hoverLocked = true; show(i); });
+    });
+    sec.addEventListener('pointerleave', () => { hoverLocked = false; });
+
+    const onScroll = () => {
+      if (hoverLocked) return;
+      const vh = window.innerHeight || 800;
+      const anchor = vh * 0.42;
+      let best = activeIdx;
+      let bestDist = Infinity;
+      cards.forEach((c, i) => {
+        const r = c.getBoundingClientRect();
+        const mid = r.top + r.height * 0.5;
+        const d = Math.abs(mid - anchor);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      if (best !== activeIdx) show(best);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  });
 })();
