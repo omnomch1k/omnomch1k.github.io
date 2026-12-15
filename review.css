@@ -2727,3 +2727,12 @@ body.legacy #content blockquote{
 @media(max-width:780px){
   .shgp-real-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
+
+/* v24.8 · Keep original sparkling stars visible around the Zodchestvo award pill on white background */
+body.legacy #content .rk-sparkle .rk-spark{
+  opacity:.72!important;
+  transition:opacity 240ms ease,transform 320ms var(--ease-out)!important;
+}
+body.legacy #content .rk-sparkle:hover .rk-spark{
+  opacity:1!important;
+}
