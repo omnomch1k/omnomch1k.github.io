@@ -580,53 +580,43 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     wrap.addEventListener('pointerleave', () => setActive(''));
   });
 
-  // v24.6 · Now in Focus v3: sync left sticky preview on hover AND on scroll
+  // v24.17 · "Сейчас в фокусе": expand detailed editorial panel with inline links on hover, click, or scroll
   document.querySelectorAll('[data-focus-v3]').forEach(sec => {
     const cards = [...sec.querySelectorAll('.f3-card[data-focus-idx]')];
-    const elNum = sec.querySelector('[data-fp-num]');
-    const elStatus = sec.querySelector('[data-fp-status]');
-    const elMeta = sec.querySelector('[data-fp-meta]');
-    const elTitle = sec.querySelector('[data-fp-title]');
-    const elWhy = sec.querySelector('[data-fp-why]');
-    const elLink = sec.querySelector('[data-fp-link]');
-    const elAct = sec.querySelector('[data-fp-act]');
-    if (!cards.length || !elTitle) return;
+    const panels = [...sec.querySelectorAll('[data-fp-panel]')];
+    const tabs = [...sec.querySelectorAll('[data-fp-tab]')];
+    if (!cards.length || !panels.length) return;
 
     let activeIdx = 0;
-    let hoverLocked = false;
-    const total = '0' + cards.length;
+    let manualLock = false;
 
     const show = (idx) => {
-      const card = cards[idx];
-      if (!card) return;
+      if (!cards[idx] || !panels[idx]) return;
       activeIdx = idx;
       cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
-      if (elNum) elNum.textContent = `${card.dataset.focusNum} / ${total}`;
-      if (elStatus) elStatus.innerHTML = `<i aria-hidden="true"></i>${card.dataset.focusStatus || ''}`;
-      if (elMeta) elMeta.textContent = card.dataset.focusMeta || '';
-      elTitle.textContent = card.dataset.focusTitle || '';
-      if (elWhy) elWhy.textContent = card.dataset.focusWhy || '';
-      if (elLink) {
-        elLink.href = card.dataset.focusHref || '#';
-        if (card.dataset.focusExt === '1') {
-          elLink.target = '_blank';
-          elLink.rel = 'noopener noreferrer';
-        } else {
-          elLink.removeAttribute('target');
-          elLink.removeAttribute('rel');
-        }
-      }
-      if (elAct) elAct.textContent = card.dataset.focusAct || '';
+      tabs.forEach((t, i) => {
+        const on = i === idx;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach((p, i) => {
+        const on = i === idx;
+        p.classList.toggle('is-active', on);
+        p.hidden = !on;
+      });
     };
 
     cards.forEach((c, i) => {
-      c.addEventListener('pointerenter', () => { hoverLocked = true; show(i); });
-      c.addEventListener('focusin', () => { hoverLocked = true; show(i); });
+      c.addEventListener('pointerenter', () => { manualLock = true; show(i); });
+      c.addEventListener('focusin', () => { manualLock = true; show(i); });
     });
-    sec.addEventListener('pointerleave', () => { hoverLocked = false; });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { manualLock = true; show(i); });
+    });
+    sec.addEventListener('pointerleave', () => { manualLock = false; });
 
     const onScroll = () => {
-      if (hoverLocked) return;
+      if (manualLock) return;
       const vh = window.innerHeight || 800;
       const anchor = vh * 0.42;
       let best = activeIdx;
