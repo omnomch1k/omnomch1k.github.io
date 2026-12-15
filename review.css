@@ -2747,11 +2747,36 @@ html{scroll-behavior:smooth}
 .shgp-hero-top h1{margin:0}
 .shgp-hero-sub{margin:12px 0 0;color:var(--stone);max-width:60ch}
 .shgp-slideshow{
-  min-height:clamp(420px,62vh,640px)!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:clamp(420px,58vh,640px)!important;
   aspect-ratio:16/9;
 }
 .shgp-slideshow .heroshade{
-  background:linear-gradient(180deg,rgba(49,41,48,0) 48%,rgba(49,41,48,.58) 100%)!important;
+  background:linear-gradient(180deg,rgba(49,41,48,0) 48%,rgba(49,41,48,.62) 100%)!important;
+}
+/* Kill legacy full-height yellow ::after box on hero caption hover across Home & ShGP */
+.hero a.caption::after,
+.hero a.caption:is(:hover,:focus-visible)::after{
+  display:none!important;content:none!important;
+}
+.hero a.caption,
+.hero a.caption:is(:hover,:focus-visible){
+  background-color:transparent!important;
+  color:#fff!important;
+}
+.hero a.caption .page-marker-text{
+  background-image:linear-gradient(rgba(238,236,246,.42),rgba(238,236,246,.42))!important;
+  background-repeat:no-repeat!important;
+  background-position:0 100%!important;
+  background-size:100% 1px!important;
+  padding:0 1px 3px!important;
+  transition:background-size 240ms var(--ease-out),background-image 200ms ease!important;
+}
+.hero a.caption:is(:hover,:focus-visible) .page-marker-text{
+  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-size:100% 3.5px!important;
+  color:#fff!important;
 }
 body.legacy #content [id]{scroll-margin-top:96px}
 /* Ban white capsules/circles on photos across legacy galleries */
