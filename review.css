@@ -2478,3 +2478,9 @@ a.marquee-logo:is(:hover,:focus-visible) img{
   .f2-link{grid-template-columns:1fr;padding:14px}
   .f2-media{width:100%;aspect-ratio:16/10;min-height:0}
 }
+
+/* v24.5 · Lift chalk star cleanly above right edge of section H2 (never overlaps rows below) */
+.sectiontop .rk-sym-head > .rk-sym--star{
+  top: calc(var(--sym-size) * -0.58)!important;
+  right: calc(var(--sym-size) * -0.16)!important;
+}
