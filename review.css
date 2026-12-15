@@ -2828,3 +2828,30 @@ body.legacy #content [gallery-arrows]{display:none!important}
 .shgp-values-list li em{
   font-style:normal;font:400 14px/1.45 var(--inter);color:var(--stone);
 }
+
+/* v24.12 · Unified horizontal-scroll "Другие проекты" rail (identical /projects/ cards, zero circle arrows, thin progress bar) */
+.other-projects-sec{
+  background:#fff!important;
+  border-top:1px solid var(--hair)!important;
+  padding-block:clamp(44px,5.5vw,76px)!important;
+}
+.other-projects-rail{
+  display:flex;gap:clamp(18px,2.2vw,28px);
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding-bottom:14px;
+  scrollbar-width:none;
+}
+.other-projects-rail::-webkit-scrollbar{display:none}
+.other-projects-rail .pc{
+  flex:0 0 clamp(290px,31vw,380px);
+  scroll-snap-align:start;
+}
+.hrail-bar{
+  position:relative;width:100%;height:3px;
+  background:var(--lav);overflow:hidden;margin-top:8px;
+}
+.hrail-bar i{
+  display:block;height:100%;width:36%;
+  background:var(--li);
+  transition:transform 120ms linear;
+}

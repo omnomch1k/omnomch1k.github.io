@@ -642,4 +642,21 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   });
+
+  // v24.12 · Horizontal project rail progress bar (no circle arrows!)
+  document.querySelectorAll('[data-hrail]').forEach(sec => {
+    const track = sec.querySelector('[data-hrail-track]');
+    const fill = sec.querySelector('[data-hrail-fill]');
+    if (!track || !fill) return;
+    const sync = () => {
+      const max = Math.max(1, track.scrollWidth - track.clientWidth);
+      const pct = Math.min(1, Math.max(0, track.scrollLeft / max));
+      const thumb = Math.max(22, Math.round((track.clientWidth / Math.max(1, track.scrollWidth)) * 100));
+      fill.style.width = thumb + '%';
+      fill.style.transform = `translateX(${pct * ((100 - thumb) / thumb) * 100}%)`;
+    };
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
 })();
