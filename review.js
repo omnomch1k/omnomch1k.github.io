@@ -883,3 +883,64 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     }
   }
 })();
+
+
+/* v24.19 · A2 Interactive 12-stage timeline + role filter (/cooperation/#stages) */
+(() => {
+  const sec = document.querySelector('[data-a2-stages]');
+  if (!sec) return;
+  const nodes = [...sec.querySelectorAll('[data-a2-idx]')];
+  const roles = [...sec.querySelectorAll('[data-a2-role]')];
+  const cNum = sec.querySelector('[data-a2-c-num]');
+  const cBadge = sec.querySelector('[data-a2-c-badge]');
+  const cMeta = sec.querySelector('[data-a2-c-meta]');
+  const cTitle = sec.querySelector('[data-a2-c-title]');
+  const cDesc = sec.querySelector('[data-a2-c-desc]');
+  const prevBtn = sec.querySelector('[data-a2-prev]');
+  const nextBtn = sec.querySelector('[data-a2-next]');
+  const isEn = document.documentElement.lang === 'en';
+  let cur = 2;
+
+  const select = (idx) => {
+    cur = ((idx % nodes.length) + nodes.length) % nodes.length;
+    const n = nodes[cur];
+    nodes.forEach((b, i) => {
+      const on = i === cur;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (cNum) cNum.textContent = n.dataset.a2Num || '';
+    if (cBadge) {
+      cBadge.textContent = n.dataset.a2Badge || '';
+      cBadge.className = 'a2-badge mode-' + (n.dataset.a2Mode || 'reika');
+    }
+    if (cMeta) {
+      const ph = n.dataset.a2Phase || '';
+      cMeta.textContent = isEn
+        ? `Phase “${ph}” · stage ${cur + 1} of ${nodes.length}`
+        : `Фаза «${ph}» · этап ${cur + 1} из ${nodes.length}`;
+    }
+    if (cTitle) cTitle.textContent = n.dataset.a2Title || '';
+    if (cDesc) cDesc.textContent = n.dataset.a2Desc || '';
+  };
+
+  nodes.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  if (prevBtn) prevBtn.addEventListener('click', () => select(cur - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => select(cur + 1));
+
+  roles.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      roles.forEach((r) => {
+        const on = r === btn;
+        r.classList.toggle('is-active', on);
+        r.setAttribute('aria-pressed', String(on));
+      });
+      const allowed = new Set((btn.dataset.a2Steps || '').split(',').map(Number));
+      nodes.forEach((n, i) => n.classList.toggle('is-dimmed', !allowed.has(i + 1)));
+      if (!allowed.has(cur + 1)) {
+        const firstIdx = nodes.findIndex((_, i) => allowed.has(i + 1));
+        if (firstIdx !== -1) select(firstIdx);
+      }
+    });
+  });
+})();
