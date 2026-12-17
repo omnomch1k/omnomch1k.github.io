@@ -126,6 +126,62 @@
     .sl-b3-card strong{font:600 15.5px/1.25 var(--inter)}
     .sl-b3-card p{margin:2px 0 0;font:400 13.5px/1.45 var(--inter);opacity:.88}
 
+    /* Section 0: Unified REIKA Prev/Next Navigation Controls */
+    .nc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    @media(max-width:920px){.nc-grid{grid-template-columns:1fr}}
+    .nc-item{border-top:1px solid var(--hair);padding-top:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+    .nc-top{display:flex;flex-direction:column;gap:8px}
+    .nc-top h3{margin:0;font:560 21px/1.2 var(--inter);color:var(--ri)}
+    .nc-top p{margin:0;font:400 14.5px/1.55 var(--inter);color:var(--stone)}
+    .nc-top code{font-family:var(--inter);font-weight:600;color:var(--pl);background:var(--lav);padding:1px 6px}
+    .nc-preview{background:var(--lav);padding:22px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+    .nc-mock-meta{display:flex;align-items:baseline;gap:12px}
+    .nc-mock-meta strong{font:700 28px/1 var(--inter);letter-spacing:-.03em;color:var(--pl);min-width:34px}
+    .nc-mock-meta span{font:450 13.5px/1.3 var(--inter);color:var(--stone)}
+    .nc-mock-meta em{font-style:normal;font-weight:600;color:var(--ri)}
+
+    /* V1: Segmented REIKA Pill */
+    .nc-v1{display:inline-flex;align-items:center;background:#fff;border-radius:999px;padding:4px;gap:2px}
+    .nc-v1-btn{appearance:none;border:0;background:transparent;border-radius:999px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:540 13.5px/1 var(--inter);color:var(--pl);transition:background 180ms ease,color 180ms ease}
+    .nc-v1-btn .nc-ar{display:inline-block;transition:transform 200ms var(--ease-out)}
+    .nc-v1-btn:hover{background:var(--li);color:var(--pl)}
+    .nc-v1-btn.is-prev:hover .nc-ar{transform:translateX(-3px)}
+    .nc-v1-btn.is-next:hover .nc-ar{transform:translateX(3px)}
+    .nc-v1-sep{display:block;width:1px;height:18px;background:var(--hair)}
+
+    /* V2: Editorial Typography + Rising Lime Marker */
+    .nc-v2{display:inline-flex;align-items:center;gap:16px}
+    .nc-v2-btn{appearance:none;border:0;background:transparent;padding:4px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:540 14.5px/1.2 var(--inter);color:var(--pl)}
+    .nc-v2-hl{background-image:linear-gradient(var(--li),var(--li));background-repeat:no-repeat;background-position:0 100%;background-size:100% 1.5px;padding-bottom:2px;transition:background-size 220ms var(--ease-out)}
+    .nc-v2-btn:hover .nc-v2-hl{background-size:100% .46em}
+    .nc-v2-btn .nc-ar{display:inline-block;transition:transform 200ms var(--ease-out)}
+    .nc-v2-btn:first-child:hover .nc-ar{transform:translateX(-3px)}
+    .nc-v2-btn:last-child:hover .nc-ar{transform:translateX(3px)}
+    .nc-v2-cnt{font:600 12px/1 var(--inter);letter-spacing:.06em;color:var(--stone)}
+
+    /* V3: Architectural Rail + Gliding Brand Dot */
+    .nc-v3{display:inline-flex;align-items:center;gap:10px}
+    .nc-v3-btn{appearance:none;border:0;background:transparent;padding:8px 10px;cursor:pointer;font:500 20px/1 var(--inter);color:var(--pl);position:relative;transition:transform 200ms var(--ease-out)}
+    .nc-v3-btn::after{content:'';position:absolute;left:8px;right:8px;bottom:2px;height:2.5px;background:var(--li);transform:scaleX(0);transition:transform 200ms var(--ease-out)}
+    .nc-v3-btn:hover::after{transform:scaleX(1)}
+    .nc-v3-btn.is-prev:hover{transform:translateX(-3px)}
+    .nc-v3-btn.is-next:hover{transform:translateX(3px)}
+    .nc-v3-track{position:relative;width:54px;height:2px;background:rgba(64,49,61,.2);display:flex;align-items:center;justify-content:center}
+    .nc-v3-dot{width:12px;height:12px;border-radius:50%;background:var(--li);display:block;transition:transform 260ms var(--ease-out)}
+    .nc-v3:has(.is-prev:hover) .nc-v3-dot{transform:translateX(-18px)}
+    .nc-v3:has(.is-next:hover) .nc-v3-dot{transform:translateX(18px)}
+
+    /* V4: Brand Chalk Arrow */
+    .nc-v4{display:inline-flex;align-items:center;gap:12px}
+    .nc-v4-btn{appearance:none;border:0;background:transparent;padding:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .nc-v4-ico{display:block;width:30px;height:30px;background:var(--pl);-webkit-mask:url('/assets/accents/symbols/arrow.png') center/contain no-repeat;mask:url('/assets/accents/symbols/arrow.png') center/contain no-repeat;transition:background 180ms ease,transform 220ms var(--ease-out)}
+    .nc-v4-btn.is-next .nc-v4-ico{transform:rotate(45deg)}
+    .nc-v4-btn.is-prev .nc-v4-ico{transform:rotate(-135deg)}
+    .nc-v4-btn:hover .nc-v4-ico{background:var(--li)}
+    .nc-v4-btn.is-next:hover .nc-v4-ico{transform:rotate(45deg) translate(3px,-3px) scale(1.08)}
+    .nc-v4-btn.is-prev:hover .nc-v4-ico{transform:rotate(-135deg) translate(3px,-3px) scale(1.08)}
+    .nc-v4-cnt{font:600 12.5px/1 var(--inter);letter-spacing:.06em;color:var(--stone)}
+
     /* Legacy A/B Venn & Compass styles */
     .sl-venn-item{cursor:pointer;outline:none}
     .sl-venn-c{fill:rgba(238,236,246,.52);stroke:rgba(64,49,61,.18);stroke-width:1.4;transition:fill 220ms ease,stroke 220ms ease,opacity 220ms ease}
@@ -147,7 +203,85 @@
     .sl-comp-dot{fill:var(--li)}
     .sl-comp-txt{font-size:12px;font-weight:700;letter-spacing:.08em;fill:#fff}
     .sl-comp-sub{font-size:10px;fill:rgba(238,236,246,.75)}
-    </style><div class="pagehead wrap"><h1>Конфигуратор схем — РЕЙКА</h1><p>Живая витрина вариантов для обсуждения с Лией: 4 анимированные схемы «Общая цель» и 3 варианта схемы «Как создаётся проект благоустройства».</p></div><div class="wrap"><div class="sl-nav-pills"><a href="#goal-ring" data-no-marker>1 · Результат в центре</a><a href="#goal-thread" data-no-marker>2 · Сквозная нить</a><a href="#goal-layers" data-no-marker>3 · Слои кальки</a><a href="#goal-level" data-no-marker>4 · Круглый уровень</a><a href="#stages-variants" data-no-marker>Схема благоустройства (A2 / B1 / B3)</a><a href="#goal-archive" data-no-marker>Ранние эскизы (Венн / Компас)</a></div></div><section class="wrap sl-page">
+    </style><div class="pagehead wrap"><h1>Конфигуратор схем — РЕЙКА</h1><p>Живая витрина вариантов для обсуждения с Лией: 4 анимированные схемы «Общая цель» и 3 варианта схемы «Как создаётся проект благоустройства».</p></div><div class="wrap"><div class="sl-nav-pills"><a href="#nav-controls" data-no-marker>0 · Кнопки Назад / Дальше</a><a href="#goal-ring" data-no-marker>1 · Результат в центре</a><a href="#goal-thread" data-no-marker>2 · Сквозная нить</a><a href="#goal-layers" data-no-marker>3 · Слои кальки</a><a href="#goal-level" data-no-marker>4 · Круглый уровень</a><a href="#stages-variants" data-no-marker>Схема благоустройства (A2 / B1 / B3)</a><a href="#goal-archive" data-no-marker>Ранние эскизы (Венн / Компас)</a></div></div><section class="wrap sl-page">
+    <section class="sl-sec-block" id="nav-controls">
+      <div class="sl-sec-head">
+        <span class="sl-kicker">Раздел 0 · Единые кнопки перелистывания для всего сайта</span>
+        <h2>Кнопки «Назад / Дальше» в языке РЕЙКИ</h2>
+        <p>Никаких квадратных рамок и кружочков со стрелками. Покликайте и поводите мышкой по 4 фирменным системам на реальной карточке этапа — выбранный вариант применим единообразно везде по сайту (этапы, «Проект — Реализация», галереи).</p>
+      </div>
+      <div class="nc-grid">
+
+        <!-- Variant 1: Segmented REIKA Pill -->
+        <article class="nc-item" data-nc-demo>
+          <div class="nc-top">
+            <span class="sl-badge"><i></i>Вариант 1 · Рекомендую</span>
+            <h3>Фирменная пилюля-качели</h3>
+            <p>Цельная капсула <code>999px</code> без грубых рамок — в том же языке, что кнопка «Обсудить проект», чипсы ролей и переключатель партнёрства. При наведении половинка заливается лаймом, стрелка мягко сдвигается по ходу движения.</p>
+          </div>
+          <div class="nc-preview">
+            <div class="nc-mock-meta"><strong data-nc-num>03</strong><span>Фаза «Предпроект» · <em data-nc-name>Изыскания</em></span></div>
+            <div class="nc-v1" role="group" aria-label="Переключение этапов">
+              <button type="button" class="nc-v1-btn is-prev" data-nc-prev data-no-marker aria-label="Назад"><span class="nc-ar">←</span><span>Назад</span></button>
+              <i class="nc-v1-sep" aria-hidden="true"></i>
+              <button type="button" class="nc-v1-btn is-next" data-nc-next data-no-marker aria-label="Дальше"><span>Дальше</span><span class="nc-ar">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 2: Editorial Text + Rising Lime Marker -->
+        <article class="nc-item" data-nc-demo>
+          <div class="nc-top">
+            <span class="sl-badge"><i></i>Вариант 2 · Чистая типографика</span>
+            <h3>Типографика + счётчик с маркером</h3>
+            <p>Ноль коробочек и кнопок-прямоугольников. Чистая строка со счётчиком в центре и нашим фирменным лаймовым маркером, поднимающимся снизу вверх на половину высоты текста — 100% единая анимация со всеми ссылками сайта.</p>
+          </div>
+          <div class="nc-preview">
+            <div class="nc-mock-meta"><strong data-nc-num>03</strong><span>Фаза «Предпроект» · <em data-nc-name>Изыскания</em></span></div>
+            <div class="nc-v2" role="group" aria-label="Переключение этапов">
+              <button type="button" class="nc-v2-btn" data-nc-prev data-no-marker><span class="nc-ar">←</span> <span class="nc-v2-hl">Предыдущий</span></button>
+              <span class="nc-v2-cnt" data-nc-cnt>03 / 12</span>
+              <button type="button" class="nc-v2-btn" data-nc-next data-no-marker><span class="nc-v2-hl">Следующий</span> <span class="nc-ar">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 3: REIKA Rail + Gliding Brand Dot -->
+        <article class="nc-item" data-nc-demo>
+          <div class="nc-top">
+            <span class="sl-badge"><i></i>Вариант 3 · Метафора «Рейки»</span>
+            <h3>Линейка с фирменной точкой</h3>
+            <p>Минималистичная направляющая со стрелками без рамок: между ними тонкая рейка и наша фирменная лаймовая точка из логотипа <code>.REIKA</code>, которая плавно скользит к той стрелке, на которую навели курсор.</p>
+          </div>
+          <div class="nc-preview">
+            <div class="nc-mock-meta"><strong data-nc-num>03</strong><span>Фаза «Предпроект» · <em data-nc-name>Изыскания</em></span></div>
+            <div class="nc-v3" data-nc-rail role="group" aria-label="Переключение этапов">
+              <button type="button" class="nc-v3-btn is-prev" data-nc-prev data-no-marker aria-label="Предыдущий">←</button>
+              <span class="nc-v3-track" aria-hidden="true"><i class="nc-v3-dot"></i></span>
+              <button type="button" class="nc-v3-btn is-next" data-nc-next data-no-marker aria-label="Следующий">→</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Variant 4: Brand Chalk Arrow Accent -->
+        <article class="nc-item" data-nc-demo>
+          <div class="nc-top">
+            <span class="sl-badge"><i></i>Вариант 4 · Живая графика</span>
+            <h3>Фирменные меловые стрелки</h3>
+            <p>Используем вашу новую меловую стрелку из набора знаков РЕЙКИ (без рамок и коробок) — в покое спокойная слива, при наведении оживает лаймом и слегка наклоняется в сторону перелистывания.</p>
+          </div>
+          <div class="nc-preview">
+            <div class="nc-mock-meta"><strong data-nc-num>03</strong><span>Фаза «Предпроект» · <em data-nc-name>Изыскания</em></span></div>
+            <div class="nc-v4" role="group" aria-label="Переключение этапов">
+              <button type="button" class="nc-v4-btn is-prev" data-nc-prev data-no-marker aria-label="Предыдущий"><i class="nc-v4-ico" aria-hidden="true"></i></button>
+              <span class="nc-v4-cnt" data-nc-cnt>03 / 12</span>
+              <button type="button" class="nc-v4-btn is-next" data-nc-next data-no-marker aria-label="Следующий"><i class="nc-v4-ico" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
     <section class="sl-sec-block" id="goal-animated">
       <div class="sl-sec-head">
         <span class="sl-kicker">Раздел 1 · Общая цель · 4 анимированные концепции</span>
@@ -516,6 +650,25 @@
           tabs.forEach(b => b.classList.toggle('is-active', b === t));
           panels.forEach(p => { p.hidden = p.dataset.b3Panel !== idx; });
         }));
+      });
+
+      // 0. Live Prev/Next Nav Controls Demo
+      const demoNames = ['Инициализация','Выбор бюро','Изыскания','Концепция','Согласование','Минблаг','Проектная док.','Сметы','Госэкспертиза','Подрядчик','Строительство','Надзор и сдача'];
+      document.querySelectorAll('[data-nc-demo]').forEach(box => {
+        let idx = 2;
+        const nEl = box.querySelector('[data-nc-num]');
+        const tEl = box.querySelector('[data-nc-name]');
+        const cEl = box.querySelector('[data-nc-cnt]');
+        const sync = () => {
+          const s = String(idx + 1).padStart(2, '0');
+          if (nEl) nEl.textContent = s;
+          if (tEl) tEl.textContent = demoNames[idx];
+          if (cEl) cEl.textContent = s + ' / 12';
+        };
+        const p = box.querySelector('[data-nc-prev]');
+        const n = box.querySelector('[data-nc-next]');
+        if (p) p.addEventListener('click', () => { idx = (idx + 11) % 12; sync(); });
+        if (n) n.addEventListener('click', () => { idx = (idx + 1) % 12; sync(); });
       });
 
       // 3. Earlier static Venn & Compass hover
