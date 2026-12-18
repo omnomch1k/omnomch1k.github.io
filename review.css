@@ -4142,29 +4142,16 @@ body.legacy #content .shgp-q blockquote,
   filter: grayscale(0) contrast(1)!important;
   transform: scale(1.015);
 }
-@media(min-width: 861px){
-  .aw-list-wrap{
-    position: relative;
-    padding-right: 18px;
-  }
-  .aw-list{
-    max-height: 524px; overflow-y: auto;
-    scrollbar-width: none; -ms-overflow-style: none;
-  }
-  .aw-list::-webkit-scrollbar{ display: none; }
-  .aw-rail{
-    position: absolute; top: 0; right: 0; bottom: 0; width: 3px;
-    background: var(--lav); overflow: hidden;
-    transition: opacity 220ms ease;
-  }
-  .aw-rail i{
-    position: absolute; left: 0; right: 0; top: 0; height: 34%;
-    background: linear-gradient(180deg, var(--li) 0%, var(--li) 62%, var(--pl) 100%);
-    transition: top 90ms linear;
-  }
+/* Parallel page scroll: full list visible, sticky diploma glides alongside page scroll */
+.awards-stage{
+  position: sticky!important;
+  top: 108px!important;
+  display: flex; justify-content: center; align-items: flex-start;
 }
-@media(max-width: 860px){
-  .aw-rail{ display: none; }
+.aw-list{
+  max-height: none!important;
+  overflow: visible!important;
+  padding-right: 0!important;
 }
 /* Award modal close button: no square background box */
 .rk-award-close{
