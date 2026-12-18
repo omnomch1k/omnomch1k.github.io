@@ -200,10 +200,11 @@ if(!d||!letter||reduce)return;
     const end = () => d.classList.remove('jump'); d.addEventListener('animationend', end);
     let armed = true, count = 0, busy = false;
     const hopTrip = () => {
+      const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
       const dr = d.getBoundingClientRect(), ir = letter.getBoundingClientRect();
-      const fs = Math.max(ir.height, 80);
-      const dx = (ir.left + ir.width / 2) - (dr.left + dr.width / 2);
-      const land = (ir.top - dr.bottom) - Math.max(8, dr.height * 0.2), g = fs * 16;
+      const fs = Math.max(ir.height / z, 80);
+      const dx = ((ir.left + ir.width / 2) - (dr.left + dr.width / 2)) / z;
+      const land = ((ir.top - dr.bottom) / z) - Math.max(8, (dr.height / z) * 0.2), g = fs * 16;
       const P = [[0, 0], [dx * 0.2, 0], [dx * 0.55, 0], [dx, land]];
       const rise = [fs * 0.1, fs * 0.24, fs * 0.2];
       const mk = (from, to, r) => { const top = Math.min(from[1], to[1]) - r; const tu = Math.sqrt(2 * (from[1] - top) / g), td = Math.sqrt(2 * (to[1] - top) / g); return { from, to, top, tu, td, T: tu + td }; };
