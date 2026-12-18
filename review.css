@@ -3792,16 +3792,19 @@ body.legacy #content .shgp-q blockquote,
 .fd-meta b{font-weight:600;color:var(--ri)}
 .fd-meta em{font-style:normal;color:var(--stone)}
 .fd-stage-title{
-  margin:0;font:540 clamp(22px,2.2vw,32px)/1.12 var(--inter);
+  margin:0;font:540 clamp(22px,2.2vw,32px)/1.15 var(--inter);
   letter-spacing:-.022em;color:var(--ri);
+  min-height:1.25em;
 }
 .fd-stage-desc{
   margin:0;font:400 clamp(15px,1.1vw,16.5px)/1.56 var(--inter);
-  color:var(--stone);max-width:56ch;min-height:4.7em;
+  color:var(--stone);max-width:56ch;
+  height:6.3em;overflow:hidden;
 }
 .fd-metrics{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;padding:14px 0;margin-top:4px;
+  min-height:78px;align-items:start;
   border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
 }
 .fd-met strong{
