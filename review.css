@@ -3998,38 +3998,36 @@ body.legacy #content .shgp-q blockquote,
 }
 
 /* 3. Dark plum backgrounds (#40313D, white text) — Card titles:
-      Clean lavender-plum marker (#6B5868) rising to .46em + crisp 2px lime base line */
+      Clearly visible light-plum marker (#82697E, WCAG AA 5:1 with white text) rising to .52em */
 .editorial-bento .is-plum-card .card-hl,
 .fd-card.is-plum .fd-card-body > strong{
-  background-image:
-    linear-gradient(var(--li), var(--li)),
-    linear-gradient(#6b5868, #6b5868)!important;
+  background-image: linear-gradient(#82697e, #82697e)!important;
   background-repeat: no-repeat!important;
-  background-position: 0 100%, 0 100%!important;
-  background-size: 100% 0px, 100% 0px!important;
-  padding-bottom: 2px!important;
+  background-position: 0 100%!important;
+  background-size: 100% 0px!important;
+  padding-bottom: 1px!important;
   color: #fff!important;
   transition: background-size 260ms cubic-bezier(.22,1,.36,1)!important;
 }
 .editorial-bento .is-plum-card .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl,
 .fd-card.is-plum:hover .fd-card-body > strong,
 .fd-card.is-plum.is-active .fd-card-body > strong{
-  background-size: 100% 2px, 100% .46em!important;
+  background-size: 100% .52em!important;
   color: #fff!important;
 }
 
 /* 4. Dark plum links (Footer & dark Services card):
-      Resting 1.5px lime underline -> rises into .46em clean #6B5868 marker + 2px lime base */
+      Resting 1.5px lime underline -> rises into .54em clearly visible #82697E marker */
 .foot .footer-address a .page-marker-text,
 .foot .footbase a .page-marker-text,
 .srv-a-card.is-dark .srv-a-link{
   background-image:
-    linear-gradient(var(--li), var(--li)),
-    linear-gradient(#6b5868, #6b5868)!important;
+    linear-gradient(#82697e, #82697e),
+    linear-gradient(var(--li), var(--li))!important;
   background-repeat: no-repeat!important;
   background-position: 0 100%, 0 100%!important;
-  background-size: 100% 1.5px, 100% 0px!important;
-  padding-bottom: 2px!important;
+  background-size: 100% 0px, 100% 1.5px!important;
+  padding: 0 2px 2px!important;
   color: #fff!important;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -4038,7 +4036,7 @@ body.legacy #content .shgp-q blockquote,
 .foot .footer-address a:is(:hover,:focus-visible) .page-marker-text,
 .foot .footbase a:is(:hover,:focus-visible) .page-marker-text,
 .srv-a-card.is-dark .srv-a-link:is(:hover,:focus-visible){
-  background-size: 100% 2px, 100% .46em!important;
+  background-size: 100% .54em, 100% 0px!important;
   color: #fff!important;
 }
 
