@@ -158,8 +158,8 @@ html[lang=en] .atlas-source[open] summary span+span:after{content:'Close'}
 @media(any-pointer:coarse){.mast .locale{--lang-size:44px}}
 
 /* Team portraits on the About page */
-.team-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:-14px 0 28px}
-.team-intro p{max-width:64ch;color:var(--stone);font-size:16px;line-height:1.45}
+.team-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:-10px 0 28px}
+.team-intro p{flex:1 1 320px;max-width:none;color:var(--stone);font-size:16px;line-height:1.52;margin:0}
 .team-shuffle{padding:7px 14px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--pl);font:500 14px/1.2 var(--inter);transition:border-color .18s,background .18s}
 .team-shuffle:hover,.team-shuffle:focus-visible{border-color:var(--pl);background:var(--li)}
 .people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;margin-bottom:36px}
@@ -1536,52 +1536,93 @@ header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-h
 }
 
 
-/* v23.6 · Rebuilt About philosophy block (per Lia Frame 2: inline links + routine working photos) & clean white Contact popup */
+/* v23.7 · Full-width About layout: 2-col intro + monolithic photo collage + 3-col pillars + full-width team intro */
 .about-essence{
- display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
- gap:clamp(28px,4.5vw,72px);align-items:start;
- padding-bottom:clamp(40px,5.5vw,76px);
+ display:flex;flex-direction:column;
+ gap:clamp(36px,4.6vw,64px);
+ padding-bottom:clamp(48px,6vw,84px);
 }
-.about-copy{display:flex;flex-direction:column;gap:16px;max-width:58ch}
-.about-copy .about-lead{font:480 clamp(20px,1.85vw,26px)/1.34 var(--inter);color:var(--ri);letter-spacing:-.018em;margin-bottom:4px}
-.about-copy p{font:400 clamp(15.5px,1.15vw,17.5px)/1.62 var(--inter);color:var(--stone)}
-.about-copy a{color:var(--ri);font-weight:500}
-.about-routine{display:grid;grid-template-columns:1fr;gap:clamp(14px,2dvh,22px);position:sticky;top:92px}
-.about-routine figure img{width:100%;aspect-ratio:16/10;max-height:clamp(160px,calc((100dvh - 196px) / 2),320px);object-fit:cover;display:block}
-.about-routine figcaption{margin-top:7px;font-size:13px;color:var(--stone)}
-.about-pillars{padding:0 0 clamp(52px,7vw,96px);display:flex;flex-direction:column}
-.about-pillar{
- display:grid;grid-template-columns:minmax(180px,.34fr) minmax(0,.66fr);
- gap:clamp(18px,3.5vw,56px);align-items:start;
- padding:clamp(28px,3.6vw,44px) 0;
+.about-intro-grid{
+ display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+ gap:clamp(24px,4.5vw,72px);align-items:start;
+}
+.about-lead{
+ font:480 clamp(21px,1.9vw,27px)/1.34 var(--inter);
+ color:var(--ri);letter-spacing:-.018em;margin:0;
+}
+.about-lead a,.about-intro-body a{color:var(--ri);font-weight:500}
+.about-intro-body{display:flex;flex-direction:column;gap:16px}
+.about-intro-body p{font:400 clamp(15.5px,1.15vw,17.5px)/1.62 var(--inter);color:var(--stone);margin:0}
+
+/* Full-width monolithic photo collage (temporary placeholders until Anna provides bureau photos) */
+.about-collage{
+ display:grid;
+ grid-template-columns:1.35fr 1fr 1fr;
+ grid-template-rows:repeat(2,clamp(170px,18vw,250px));
+ gap:10px;
+ width:100%;
+}
+.about-collage-slot{
+ position:relative;overflow:hidden;
+ background:var(--lav);
+ display:flex;flex-direction:column;justify-content:space-between;
+ padding:16px 18px;
+}
+.about-collage-slot.is-lead{grid-row:1 / span 2}
+.about-collage-slot img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+}
+.about-collage-idx{
+ display:inline-flex;align-items:center;gap:8px;
+ font:600 12px/1 var(--inter);letter-spacing:.08em;color:var(--pl);opacity:.55;
+}
+.about-collage-idx::before{
+ content:'';width:7px;height:7px;border-radius:50%;background:var(--li);display:inline-block;
+}
+.about-collage-label{
+ font:450 13px/1.35 var(--inter);color:var(--stone);
+}
+
+/* 3-column Goal / Mission / Philosophy across full site width */
+.about-pillars-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(24px,3.2vw,48px);
+ padding-top:clamp(28px,3.2vw,40px);
  border-top:1px solid var(--hair);
 }
-.about-pillar-head{display:flex;flex-direction:column;gap:8px;padding-top:4px}
-.about-pillar-num{font:500 12px/1 var(--inter);letter-spacing:.08em;color:var(--stone)}
-.about-pillar-head h2{font:500 clamp(20px,1.8vw,26px)/1.18 var(--inter);letter-spacing:-.018em;color:var(--ri);margin:0}
-.about-pillar-body{display:flex;flex-direction:column;gap:14px;max-width:62ch}
-.about-pillar-thesis{font:520 clamp(18px,1.5vw,22px)/1.36 var(--inter);letter-spacing:-.014em;color:var(--ri);margin:0}
-.about-pillar-body p:not(.about-pillar-thesis):not(.about-pillar-close){font:400 clamp(15.5px,1.12vw,17px)/1.62 var(--inter);color:var(--stone);margin:0}
-.about-copy .about-sub{font:550 clamp(17px,1.4vw,21px)/1.25 var(--inter);color:var(--ri);letter-spacing:-.014em;margin:16px 0 0}
-.about-copy .about-thesis{font:520 clamp(16.5px,1.25vw,19px)/1.45 var(--inter);color:var(--ri);margin:0}
+.about-pillar-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.about-pillar-col .about-sub{
+ font:560 clamp(17px,1.35vw,20px)/1.25 var(--inter);
+ color:var(--ri);letter-spacing:-.014em;margin:0;
+}
+.about-pillar-col .about-thesis{
+ font:520 clamp(15.5px,1.18vw,18px)/1.42 var(--inter);
+ color:var(--ri);margin:0;
+}
+.about-pillar-col p:not(.about-thesis){
+ font:400 clamp(14.5px,1.05vw,16px)/1.6 var(--inter);
+ color:var(--stone);margin:0;
+}
 .about-pillar-close{
- margin:8px 0 0;padding:16px 20px;
+ margin:0;padding:18px 24px;
  background:var(--lav);border-left:3px solid var(--li);
- font:500 clamp(15.5px,1.15vw,17.5px)/1.5 var(--inter);color:var(--ri);
+ font:500 clamp(16px,1.2vw,18.5px)/1.48 var(--inter);color:var(--ri);
 }
 .about-team-lead{
- max-width:68ch;
- margin:-6px 0 clamp(20px,2.4vw,28px);
+ max-width:none;
+ width:100%;
+ margin:-6px 0 clamp(16px,2vw,22px);
 }
 .about-team-lead p{font:400 clamp(15.5px,1.15vw,17.5px)/1.62 var(--inter);color:var(--stone);margin:0}
-@media(max-width:900px){
- .about-essence{grid-template-columns:1fr}
- .about-routine{position:static}
- .about-pillar{grid-template-columns:1fr;gap:12px}
- .about-team-lead{grid-template-columns:1fr}
+@media(max-width:960px){
+ .about-intro-grid{grid-template-columns:1fr;gap:20px}
+ .about-pillars-grid{grid-template-columns:1fr;gap:28px}
+ .about-collage{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}
+ .about-collage-slot.is-lead{grid-row:auto;grid-column:1 / span 2}
 }
-@media(max-height:640px){
- .about-routine{position:static}
+@media(max-width:560px){
+ .about-collage{grid-template-columns:1fr;grid-template-rows:repeat(5,160px)}
+ .about-collage-slot.is-lead{grid-column:auto}
 }
 
 /* Clean white Contact popup everywhere (replaces blinding all-green modal) */
