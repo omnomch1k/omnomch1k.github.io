@@ -2893,8 +2893,8 @@ html{scroll-behavior:smooth}
 .hero a.marker-link:is(:hover,:focus-visible) .page-marker-text,
 .foot .footer-address a:is(:hover,:focus-visible) .page-marker-text,
 .foot .footbase a:is(:hover,:focus-visible) .page-marker-text{
-  background-image:linear-gradient(rgba(209,227,75,.52),rgba(209,227,75,.52))!important;
-  background-size:100% .48em!important;
+  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-size:100% 3.5px!important;
   color:#fff!important;
 }
 body.legacy #content [id]{scroll-margin-top:96px}
@@ -3342,17 +3342,18 @@ body.legacy #content .shgp-q blockquote,
   padding-bottom:18px!important;
 }
 
-/* 4. Fix dark plum card hover highlight: rise cleanly to HALF text height (0.42em), never 100% solid muddy olive */
+/* 4. Dark plum card hover highlight: crisp pure brand lime underline (3.5px) — zero muddy olive */
 .editorial-bento .is-plum-card .card-hl{
-  background-image:linear-gradient(rgba(209,227,75,.48),rgba(209,227,75,.48))!important;
+  background-image:linear-gradient(var(--li),var(--li))!important;
   background-repeat:no-repeat!important;
   background-position:0 100%!important;
   background-size:100% 0px!important;
+  padding-bottom:2px!important;
   color:#fff!important;
   transition:background-size 240ms var(--ease-out)!important;
 }
 .editorial-bento .is-plum-card .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl{
-  background-size:100% .42em!important;
+  background-size:100% 3.5px!important;
   color:#fff!important;
 }
 
@@ -3617,18 +3618,20 @@ body.legacy #content .shgp-q blockquote,
 .srv-a-link{
   margin-top:4px;align-self:flex-start;
   font:550 15px/1.2 var(--inter);color:var(--ri);text-decoration:none;
-  background-image:linear-gradient(transparent calc(100% - 1.5px), var(--li) calc(100% - 1.5px));
-  background-size:100% 100%;background-repeat:no-repeat;
+  background-image:linear-gradient(var(--li),var(--li));
+  background-position:0 100%;background-size:100% 1.5px;background-repeat:no-repeat;
   padding-bottom:2px;
-  transition:background-image 200ms ease,color 180ms ease;
+  transition:background-size 260ms var(--ease-out),color 180ms ease;
 }
-.srv-a-link:hover{
-  background-image:linear-gradient(transparent 54%, rgba(209,227,75,.55) 54%);
+.srv-a-link:hover{background-size:100% .46em}
+.srv-a-card.is-accent .srv-a-link{
+  color:#fff;
+  background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55));
 }
-.srv-a-card.is-accent .srv-a-link{color:var(--li)}
 .srv-a-card.is-accent .srv-a-link:hover{
   color:#fff;
-  background-image:linear-gradient(transparent 54%, rgba(209,227,75,.45) 54%);
+  background-image:linear-gradient(var(--li),var(--li));
+  background-size:100% 3.5px;
 }
 .srv-a-foot{
   display:flex;justify-content:space-between;align-items:center;
