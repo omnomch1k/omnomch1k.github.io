@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Схема REIKA на сайте</title>
+<meta name="claude:search" content="Макет блока сайта архбюро REIKA «От общей цели к общему результату» с тремя интерактивными вариантами схемы: результат в центре с кольцом-посредником и подписями по дуге, слои кальки, которые раскладываются при наведении, и упругая капля баланса, которую можно тянуть к участникам. При наведении на участника под схемой появляется карточка с его интересом и тем, как бюро его учитывает.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#26222a;--text:#55525a;--mute:#8a868e;--line:#dedbe0;--lime:#c8dc2f;--lime2:#e6f09f;--lime3:#f4f8dc;--lav:#efeef7;--warn:#b2452c;--chrome:#f3f2f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/tokens/fonts.css"><style>html,body{background:#fff!important;margin:0;overflow-x:hidden}</style><script>function _postH(){try{window.parent.postMessage({rkLabHeight:document.documentElement.scrollHeight,rkLabSrc:location.pathname},location.origin)}catch(e){}}window.addEventListener("load",_postH);new ResizeObserver(_postH).observe(document.documentElement);setInterval(_postH,600);</script></head>
+<body>
+<style>
+.bar{background:var(--chrome);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.bar strong{font-size:15px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.bar small{color:var(--mute);font-size:13px;margin-left:auto}
+</style>
+<div class="bar"><div class="in">
+  <strong>Как это будет выглядеть на сайте</strong>
+  <div class="seg" role="group" aria-label="Вариант схемы">
+    <button type="button" data-v="ring" aria-pressed="true">Результат в центре</button>
+    <button type="button" data-v="layers" aria-pressed="false">Слои кальки</button>
+    <button type="button" data-v="level" aria-pressed="false">Капля баланса</button>
+  </div>
+  <small>Тексты в карточках — черновик, замените на свои</small>
+</div></div>
+
+<style>
+.site{max-width:1180px;margin:0 auto;padding:72px 20px 88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+@media(max-width:900px){.site{grid-template-columns:minmax(0,1fr);padding-top:44px;gap:28px}}
+.copy h2{font-size:clamp(30px,3.4vw,40px);line-height:1.15;font-weight:500;margin:0 0 26px;letter-spacing:-.01em;max-width:15ch}
+.copy p{color:var(--text);font-size:16px;line-height:1.7;margin:0 0 14px;max-width:56ch}
+.copy u{text-decoration:none;box-shadow:inset 0 -2px 0 var(--lime)}
+.viz{display:flex;flex-direction:column;gap:18px}
+.stage{position:relative;width:100%;max-width:580px;aspect-ratio:640/520;margin:0 auto;touch-action:manipulation}
+.stage[hidden]{display:none}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hint{background:var(--lav);border-left:3px solid var(--lime);padding:16px 20px;color:var(--text);font-size:15px;line-height:1.6;min-height:178px;max-width:560px;width:100%;margin:0 auto}
+.hint.fx{animation:fx .35s ease}
+@keyframes fx{from{opacity:.2;transform:translateY(4px)}}
+.hint u{text-decoration:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--lime)}
+.card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}
+.card h3{margin:2px 0 0;font-size:21px;line-height:1.2;font-weight:500;color:var(--ink)}
+.card h3.bad{color:var(--warn)}
+.card p{margin:6px 0 0;font-size:15px;line-height:1.55}
+.ico{display:grid;place-items:center;width:76px;height:76px;border-radius:10px;background:#fff}
+.ico.l{background:var(--lime)}
+.ico svg{width:100%;height:100%}
+.ico .paper{fill:#fff;stroke:var(--ink);stroke-width:1;cursor:default}
+.ico .d-axis{stroke-width:2}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:#fff;color:var(--ink)}
+.lead{margin:0;font-size:15.5px}
+.icons{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.icons .ico{width:46px;height:46px;border-radius:8px}
+@media(max-width:520px){.card{grid-template-columns:56px minmax(0,1fr);gap:12px}.card>.ico{width:56px;height:56px}.card h3{font-size:18px}}
+</style>
+<main class="site">
+  <div class="copy">
+    <h2>От общей цели к общему результату</h2>
+    <p>Проектирование городской среды объединяет интересы пяти равноправных сторон: заказчика, жителей, локального бизнеса, строителей и служб эксплуатации.</p>
+    <p>Мы не ставим своё бюро выше других участников — РЕЙКА выступает медиатором и связующим звеном, помогая найти компромисс и собрать все запросы в один целостный <u>проект</u>.</p>
+  </div>
+  <div class="viz">
+
+<style>
+.ring{fill:none;stroke:var(--ink);stroke-width:1}
+.guide{fill:none;stroke:var(--line);stroke-width:1}
+.ringtxt{font-size:11.5px;letter-spacing:.12em;fill:var(--mute);font-weight:500}
+.rot{transform-origin:260px 260px;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spoke{stroke:#cfccd2;stroke-width:1;transition:stroke .3s,stroke-width .3s}
+.spoke.on{stroke:var(--ink);stroke-width:1.4}
+.node{fill:var(--ink)}
+.halo{fill:var(--lime)}
+.pulse{fill:var(--lime);stroke:var(--ink);stroke-width:1.4}
+.sec{fill:var(--lime2);stroke:#fff;stroke-width:3;cursor:pointer;transform-origin:260px 260px;transition:fill .3s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.sec.on{fill:var(--lime)}
+.dim .sec:not(.on){fill:var(--lime3)}
+.clabel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-weight:700;font-size:15px;line-height:1.15;pointer-events:none;z-index:2}
+.clabel small{display:block;font-weight:500;font-size:11.5px;color:var(--text);margin-top:3px}
+.stage{user-select:none;-webkit-user-select:none}
+.lbl{position:absolute;z-index:3;border:0;background:none;padding:6px 8px;cursor:pointer;white-space:nowrap;line-height:1.2;transition:opacity .3s}
+.lbl b{display:inline-block;font-size:15px;font-weight:600;color:var(--ink);transition:box-shadow .3s}
+.lbl small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.lbl.on b{box-shadow:inset 0 -3px 0 var(--lime)}
+.lbl:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:6px}
+.dim .lbl:not(.on){opacity:.38}
+@media(max-width:520px){.clabel{font-size:12px}.clabel small{display:none}#vLevel .clabel{display:none}.lbl{padding:2px}.lbl b{font-size:12px}.lbl small{display:none}}
+</style>
+    <div class="stage" id="vRing">
+      <svg viewBox="-60 0 640 520" aria-hidden="true">
+        <g id="rSpokes"></g>
+        <circle class="ring" cx="260" cy="260" r="116"/>
+        <g class="rot">
+          <path id="tp" d="M260,126 a134,134 0 1,1 0,268 a134,134 0 1,1 0,-268" fill="none"/>
+          <text class="ringtxt"><textPath href="#tp">REIKA · связующее звено · REIKA · связующее звено · REIKA · связующее звено · REIKA · связующее звено ·</textPath></text>
+        </g>
+        <g id="rNodes"></g>
+        <g id="rSecs"></g>
+        <g id="rPulses"></g>
+      </svg>
+      <div class="clabel" id="rLabel">Общий<br>результат</div>
+    </div>
+
+<style>
+.paper{fill:#fff;stroke:var(--ink);stroke-width:1.2;cursor:pointer;transition:fill .3s}
+.sheet *{vector-effect:non-scaling-stroke}
+.sheet.on .paper{fill:var(--lime3);stroke-width:2}
+.d-axis{fill:none;stroke:var(--ink);stroke-width:3;pointer-events:none}
+.d-walk{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 4;pointer-events:none}
+.d-ink{fill:var(--ink);pointer-events:none}
+.d-fill{fill:var(--lime);stroke:var(--ink);stroke-width:1.2;pointer-events:none}
+.d-ring{fill:none;stroke:var(--ink);stroke-width:1.4;pointer-events:none}
+.d-grid{fill:none;stroke:var(--mute);stroke-width:.8;pointer-events:none}
+.d-serv{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:8 5;pointer-events:none}
+.pin{stroke:var(--lime);stroke-width:2;stroke-dasharray:2 4}
+.pindot{fill:var(--lime);stroke:var(--ink);stroke-width:1}
+.lay{position:absolute;transform:translateY(-50%);white-space:nowrap;line-height:1.2;font-size:14px;cursor:pointer;padding:4px 0;z-index:3}
+.lay b{font-weight:600}
+.lay small{display:block;color:var(--mute);font-size:12px}
+.lay.on b{box-shadow:inset 0 -2px 0 var(--lime)}
+.fin{position:absolute;transform:translateY(-50%);white-space:nowrap;line-height:1.25;pointer-events:none}
+.fin b{display:block;font-size:16px;font-weight:700}
+.fin small{display:block;font-size:12.5px;color:var(--text)}
+.reg{position:absolute;transform:translate(-50%,-100%);font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:var(--lime);white-space:nowrap;pointer-events:none}
+.cue{position:absolute;left:0;right:0;bottom:2%;text-align:center;font-size:13px;color:var(--mute);pointer-events:none}
+@media(max-width:520px){.lay{font-size:12.5px}.lay small{display:none}.fin b{font-size:13px}.fin small{display:none}}
+</style>
+    <div class="stage" id="vLayers" hidden>
+      <svg viewBox="-60 0 640 520" aria-hidden="true">
+        <line class="pin" id="lPin"/>
+        <g id="lSheets"></g>
+        <g id="lPins"></g>
+      </svg>
+      <div class="reg" id="lReg">REIKA сводит слои</div>
+      <div class="fin" id="lFin"><b>Общий результат</b><small>5 слоёв в одном плане</small></div>
+      <div class="cue" id="lCue">Наведите, чтобы разложить на слои</div>
+    </div>
+
+<style>
+.zone{fill:none;stroke:var(--line);stroke-width:1}
+.tick{stroke:#cfccd2;stroke-width:1}
+.drop{fill:var(--lime);stroke:var(--ink);stroke-width:1.6}
+.shine{fill:#fff;opacity:.7}
+.rim{fill:none;stroke:#fff;stroke-width:2.5;opacity:0}
+.lens{opacity:0}
+.glass .drop{fill:url(#gGlass);stroke:#9db01a;stroke-width:1.3}
+.glass .rim{opacity:.75}
+.glass .lens{opacity:1}
+.glass .shine{opacity:.95}
+.lvctl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.lvctl[hidden]{display:none}
+.mode{display:flex;gap:4px;background:var(--chrome);border-radius:999px;padding:3px}
+.mode button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:38px;font-size:13px;cursor:pointer;color:var(--text)}
+.mode button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.mode button:focus-visible{outline:3px solid var(--lime)}
+.eq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.eqc i{display:block;position:relative;height:52px;border-radius:6px;background:#fff;overflow:hidden}
+.eqc em{position:absolute;left:0;right:0;bottom:0;height:85%;background:var(--lime);transition:height .45s,background .3s}
+.eqc.low em{background:#e7b3a5}
+.eqc span{display:block;font-size:11.5px;text-align:center;margin-top:4px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eqc.top span{color:var(--ink);font-weight:600}
+.lv-f{font-size:14px;margin:12px 0 0}
+.lv-f b{color:var(--ink);font-weight:600}
+.dropico{width:46px;height:46px}
+.speed{display:flex;align-items:center;gap:8px;background:var(--chrome);border-radius:999px;padding:0 12px;min-height:40px;font-size:13px;color:var(--text)}
+.speed input{width:140px;accent-color:#9db01a;height:28px;cursor:pointer}
+.speed input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.speed output{min-width:3.2em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.speed{flex:1 1 240px}.speed input{flex:1;min-width:90px}.mode{flex:none}
+
+</style>
+    <div class="stage glass" id="vLevel" hidden>
+      <svg viewBox="-60 0 640 520" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.1" fill="#cfccd4"/></pattern>
+          <clipPath id="dropClip"><path id="vClip"/></clipPath>
+          <radialGradient id="gGlass" cx="42%" cy="38%" r="68%"><stop offset="0" stop-color="#c8dc2f" stop-opacity=".05"/><stop offset=".72" stop-color="#c8dc2f" stop-opacity=".16"/><stop offset="1" stop-color="#a9bd1c" stop-opacity=".55"/></radialGradient>
+        </defs>
+        <circle cx="260" cy="260" r="168" fill="url(#dots)"/>
+        <circle class="guide" cx="260" cy="260" r="168"/>
+        <g id="vTicks"></g>
+        <circle class="zone" cx="260" cy="260" r="86"/>
+        <g class="lens" clip-path="url(#dropClip)"><g id="vLensIn"><circle cx="260" cy="260" r="168" fill="url(#dots)"/><circle class="zone" cx="260" cy="260" r="86"/></g></g>
+        <path class="drop" id="vDrop"/>
+        <path class="rim" id="vRim"/>
+        <ellipse class="shine" id="vShine" rx="11" ry="6"/>
+        <circle class="shine" id="vShine2" r="3"/>
+      </svg>
+      <div class="clabel" id="vCore">Общий<br>результат</div>
+    </div>
+
+    <div class="lvctl" id="layCtl" hidden>
+      <label class="speed"><span>Скорость</span><input type="range" id="lSpeed" min="0.3" max="2" step="0.05" value="1"><output id="lSpeedOut">1.0×</output></label>
+    </div>
+    <div class="lvctl" id="lvCtl" hidden>
+      <div class="mode" role="group" aria-label="Вид капли"><button type="button" data-m="glass" aria-pressed="true">Прозрачная</button><button type="button" data-m="solid" aria-pressed="false">Плотная</button></div>
+      <label class="speed"><span>Скорость</span><input type="range" id="vSpeed" min="0.3" max="2" step="0.05" value="1"><output id="vSpeedOut">1.0×</output></label>
+    </div>
+    <div class="hint" id="panel" aria-live="polite"></div>
+  </div>
+</main>
+
+<script>
+{
+  const W = 520, C = 260, NS = 'http://www.w3.org/2000/svg';
+  const P = [
+    {n:'Заказчик', s:'цели развития', say:'Слышим стратегию и <u>цели развития территории</u> — и сверяем с ними каждое решение.', tags:['Стратегия','Бюджет','Сроки'],
+     bad:'Эффектно на рендере, неудобно в жизни', fix:'сверяем цели с <u>реальной жизнью места</u>'},
+    {n:'Жители', s:'живой запрос', say:'Постоянно спрашиваем и закладываем <u>реальные повседневные сценарии</u>.', tags:['Опросы','Маршруты','Тихие зоны'],
+     bad:'Все пожелания учтены, но проект не окупается', fix:'берём пожелания, <u>совместимые с экономикой</u>'},
+    {n:'Бизнес', s:'кафе и сервисы', say:'Заранее находим <u>сильные точки трафика</u> для кафе, ресторана, проката.', tags:['Павильоны','Сети','Логистика'],
+     bad:'Парк превращается в торговый ряд', fix:'точки трафика — бизнесу, <u>тишина — жителям</u>'},
+    {n:'Строители', s:'понятная рабочка', say:'Выпускаем <u>понятные и реализуемые чертежи</u> — без сюрпризов на стройке.', tags:['Узлы','Модуль','Рабочка'],
+     bad:'Легко построить, но место безликое', fix:'упрощаем невидимое, <u>сохраняем характер</u>'},
+    {n:'Эксплуатация', s:'жизнь после нас', say:'Думаем, как объект будет <u>жить и обслуживаться</u> долгие годы после нас.', tags:['Материалы','Свет','Сервис'],
+     bad:'Дёшево содержать, но пусто и голо', fix:'простое обслуживание <u>без потери зелени</u>'}
+  ];
+  const pct = v => (v / W * 100) + '%';
+  const put = (el, x, y) => { el.style.left = ((x + 60) / 640 * 100) + '%'; el.style.top = (y / 520 * 100) + '%'; };
+  const sv = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+  const ease = x => x < .5 ? 2 * x * x : 1 - ((-2 * x + 2) ** 2) / 2;
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ang = P.map((_, i) => (-90 + i * 72) * Math.PI / 180);
+
+  /* ---------- карточка-подсказка ---------- */
+  const panel = document.getElementById('panel');
+  let panelKey = '';
+  const show = (key, html) => {
+    if (key === panelKey) return;
+    panelKey = key; panel.innerHTML = html;
+    panel.classList.remove('fx'); void panel.offsetWidth; panel.classList.add('fx');
+  };
+  const icoSVG = i => `<svg viewBox="0 0 80 80" class="sheet"><g transform="matrix(33,16.5,-33,16.5,40,23.5)"><rect class="paper" width="1" height="1"/>${drawings[i]}</g></svg>`;
+  const ico = (i, extra = '') => `<span class="ico${i % 2 ? '' : ' l'}${extra}">${icoSVG(i)}</span>`;
+  const detail = i => `<div class="card">${ico(i)}<div><h3>${P[i].n}</h3><p>${P[i].say}</p>
+    <div class="tags">${P[i].tags.map(t => `<span>${t}</span>`).join('')}</div></div></div>`;
+  const iconsRow = () => `<div class="icons">${P.map((_, i) => ico(i)).join('')}</div>`;
+  const summary = () => `<h3 style="margin:0;font-size:21px;font-weight:500;color:var(--ink)">Общий результат</h3>
+    <p class="lead" style="margin-top:6px">Пять интересов складываются в <u>целостный проект</u>: архитектура + инженерия + люди.</p>${iconsRow()}`;
+  const hintCard = txt => `<p class="lead">${txt}</p>${iconsRow()}`;
+  const defaults = {
+    get ring() { return hintCard('Наведите на любого участника — увидите, как РЕЙКА учитывает <u>его интерес</u> в общем проекте.'); },
+    get layers() { return hintCard('Наведите на схему — общий план <u>разложится на слои</u>. Выберите слой, чтобы увидеть, чей это интерес.'); }
+  };
+
+  /* ---------- подписи по дуге ---------- */
+  const deg = Math.PI / 180;
+  const arcPath = (r, a, span, rev) => {
+    const a0 = a - span, a1 = a + span;
+    const x0 = C + r * Math.cos(a0), y0 = C + r * Math.sin(a0), x1 = C + r * Math.cos(a1), y1 = C + r * Math.sin(a1);
+    return rev ? `M${x1} ${y1}A${r} ${r} 0 0 0 ${x0} ${y0}` : `M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}`;
+  };
+  const arcLabels = (stageId, R) => {
+    const st = document.getElementById(stageId);
+    return P.map((p, i) => {
+      const a = ang[i], c = Math.cos(a), sn = Math.sin(a);
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'lbl'; el.dataset.i = i;
+      el.innerHTML = `<b>${p.n}</b><small>${p.s}</small>`;
+      el.style.transform = `translate(${-50 + 50 * c}%, ${-50 + 50 * sn}%)`;
+      el.style.textAlign = Math.abs(c) < .3 ? 'center' : c > 0 ? 'left' : 'right';
+      put(el, C + R * c, C + R * sn);
+      st.appendChild(el);
+      return el;
+    });
+  };
+
+  /* ---------- вариант 1: результат в центре ---------- */
+  const vRing = document.getElementById('vRing');
+  const RR = 116, RC = 70, RS = 170;
+  const rLabs = arcLabels('vRing', 178);
+  const spokes = [], halos = [], secs = [], pulses = [];
+  ang.forEach((a, i) => {
+    const cx = Math.cos(a), cy = Math.sin(a);
+    spokes.push(sv('line', {class:'spoke', x1:C + RC * cx, y1:C + RC * cy, x2:C + RS * cx, y2:C + RS * cy}, document.getElementById('rSpokes')));
+    halos.push(sv('circle', {class:'halo', cx:C + RR * cx, cy:C + RR * cy, r:5, opacity:0}, document.getElementById('rNodes')));
+    sv('circle', {class:'node', cx:C + RR * cx, cy:C + RR * cy, r:4}, document.getElementById('rNodes'));
+    sv('circle', {class:'node', cx:C + RS * cx, cy:C + RS * cy, r:2.5}, document.getElementById('rNodes'));
+    const a0 = a - 36 * deg, a1 = a + 36 * deg;
+    secs.push(sv('path', {class:'sec', 'data-i':i, d:`M${C} ${C}L${C + RC * Math.cos(a0)} ${C + RC * Math.sin(a0)}A${RC} ${RC} 0 0 1 ${C + RC * Math.cos(a1)} ${C + RC * Math.sin(a1)}Z`}, document.getElementById('rSecs')));
+    pulses.push([0, 1, 2].map(() => sv('circle', {class:'pulse', r:5.5, opacity:0}, document.getElementById('rPulses'))));
+  });
+  const coreHit = sv('circle', {cx:C, cy:C, r:30, fill:'transparent', style:'cursor:pointer'}, document.getElementById('rSecs'));
+  let rSel = null, rCenter = false;
+  const lastArr = P.map(() => -1e9), prevPh = P.map(() => [0, 0, 0]);
+  const rApply = () => {
+    vRing.classList.toggle('dim', rSel !== null);
+    rLabs.forEach((el, j) => el.classList.toggle('on', j === rSel));
+    secs.forEach((el, j) => {
+      el.classList.toggle('on', j === rSel || rCenter);
+      el.style.transform = j === rSel ? `translate(${Math.cos(ang[j]) * 10}px,${Math.sin(ang[j]) * 10}px) scale(1.24)` : rCenter ? 'scale(1.07)' : '';
+    });
+    spokes.forEach((el, j) => el.classList.toggle('on', j === rSel || rCenter));
+  };
+  const rSet = i => { rSel = i; rCenter = false; rApply(); if (i === null) show('ring', defaults.ring); else show('ring' + i, detail(i)); };
+  const rCenterOn = () => { rSel = null; rCenter = true; rApply(); show('ringC', summary()); };
+  const bindHover = (el, on, off, toggle) => {
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
+    el.addEventListener('click', toggle);
+  };
+  rLabs.forEach((el, i) => bindHover(el, () => rSet(i), () => rSet(null), () => rSet(rSel === i ? null : i)));
+  secs.forEach((el, i) => bindHover(el, () => rSet(i), () => rSet(null), () => rSet(rSel === i ? null : i)));
+  bindHover(coreHit, rCenterOn, () => rSet(null), () => rCenter ? rSet(null) : rCenterOn());
+  const placePulse = (el, a, ph) => {
+    const r = (RS - 4) - (RS - 4 - RC) * ease(ph);
+    el.setAttribute('cx', C + r * Math.cos(a)); el.setAttribute('cy', C + r * Math.sin(a));
+    el.setAttribute('opacity', ph > .9 ? (1 - ph) / .1 : 1);
+    return r;
+  };
+  const frameRing = t => {
+    const T = t / 1000;
+    ang.forEach((a, i) => {
+      let halo = 0;
+      pulses[i].forEach((el, k) => {
+        let ph = -1;
+        if (rCenter) ph = ((T / 2) + i * .2 + k / 3) % 1;
+        else if (rSel === i) ph = ((T / 1.5) + k / 3) % 1;
+        else if (rSel === null && k === 0) ph = ((T % 5.2) - i * .7) / 1.8;
+        if (ph >= 0 && ph <= 1) {
+          const r = placePulse(el, a, ph);
+          halo = Math.max(halo, 1 - Math.abs(r - RR) / 24);
+          if (ph >= .97 && prevPh[i][k] < .97) lastArr[i] = t;
+        } else el.setAttribute('opacity', 0);
+        prevPh[i][k] = ph;
+      });
+      halo = Math.max(0, halo);
+      halos[i].setAttribute('r', 4 + 11 * halo); halos[i].setAttribute('opacity', halo * .85);
+      const fl = Math.exp(-(t - lastArr[i]) / 260);
+      secs[i].style.fill = fl > .05 && rSel !== i ? `color-mix(in srgb, var(--lime) ${Math.round(fl * 100)}%, var(--lime2))` : '';
+    });
+  };
+
+  /* ---------- вариант 2: слои кальки ---------- */
+  const drawings = [
+    '<path class="d-axis" d="M.5 .08V.92M.08 .5H.92"/><circle class="d-ring" cx=".5" cy=".5" r=".09"/><circle class="d-ink" cx=".5" cy=".5" r=".03"/>',
+    '<path class="d-walk" d="M.1 .2C.35 .28 .28 .6 .55 .62S.8 .85 .92 .86"/><path class="d-walk" d="M.78 .1C.7 .35 .9 .45 .7 .6"/><circle class="d-ring" cx=".26" cy=".78" r=".07"/><circle class="d-ring" cx=".82" cy=".28" r=".05"/>',
+    '<rect class="d-fill" x=".6" y=".18" width=".13" height=".13"/><rect class="d-fill" x=".16" y=".6" width=".11" height=".11"/><rect class="d-fill" x=".68" y=".7" width=".1" height=".1"/>',
+    '<path class="d-grid" d="M.2 0V1M.4 0V1M.6 0V1M.8 0V1M0 .2H1M0 .4H1M0 .6H1M0 .8H1"/>',
+    '<rect class="d-serv" x=".07" y=".07" width=".86" height=".86"/><circle class="d-ink" cx=".07" cy=".07" r=".022"/><circle class="d-ink" cx=".93" cy=".07" r=".022"/><circle class="d-ink" cx=".93" cy=".93" r=".022"/><circle class="d-ink" cx=".07" cy=".93" r=".022"/><circle class="d-ink" cx=".5" cy=".07" r=".022"/><circle class="d-ink" cx=".5" cy=".93" r=".022"/>'
+  ];
+  const vLayers = document.getElementById('vLayers');
+  const CX = 220, HW = 142, HH = 71, Y0 = 120, GAP = 64, YM = 262;
+  const sheetG = document.getElementById('lSheets'), pinG = document.getElementById('lPins');
+  const sheets = [], lpins = [];
+  for (let i = P.length - 1; i >= 0; i--) {
+    const g = sv('g', {class:'sheet', 'data-i':i}, sheetG);
+    g.innerHTML = '<rect class="paper" width="1" height="1"/>' + drawings[i];
+    sheets[i] = g;
+  }
+  vLayers.insertAdjacentHTML('beforeend', P.map((p, i) => `<div class="lay" data-i="${i}"><b>${p.n}</b><small>${p.s}</small></div>`).join(''));
+  const labs = [...vLayers.querySelectorAll('.lay')];
+  const lPin = document.getElementById('lPin'), lReg = document.getElementById('lReg'), lFin = document.getElementById('lFin'), lCue = document.getElementById('lCue');
+  let lOpen = 0, lSel = null;
+  const st = P.map((_, i) => ({y: YM, s: 1, o: 1}));
+  let eCur = 0;
+  const lSet = (open, sel) => {
+    lOpen = open; lSel = sel;
+    sheets.forEach((g, j) => g.classList.toggle('on', j === sel));
+    labs.forEach((el, j) => el.classList.toggle('on', j === sel));
+    if (sel !== null) show('lay' + sel, detail(sel));
+    else if (open) show('layOpen', defaults.layers);
+    else show('layers', defaults.layers);
+  };
+  vLayers.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') lSet(1, lSel); });
+  vLayers.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') lSet(0, null); });
+  const hoverLayer = i => e => { if (e.pointerType === 'mouse' && lOpen) lSet(1, i); };
+  sheets.forEach((g, i) => g.addEventListener('pointerenter', hoverLayer(i)));
+  labs.forEach((el, i) => el.addEventListener('pointerenter', hoverLayer(i)));
+  vLayers.addEventListener('click', e => {
+    const hit = e.target.closest('[data-i]');
+    if (!lOpen) { lSet(1, null); return; }
+    if (hit) { const i = +hit.dataset.i; lSet(1, lSel === i ? null : i); }
+    else lSet(0, null);
+  });
+  document.addEventListener('click', e => { if (!vLayers.contains(e.target) && lOpen && !e.target.closest('.seg')) lSet(0, null); });
+  const lsIn = document.getElementById('lSpeed'), lsOut = document.getElementById('lSpeedOut');
+  let lsp = 1;
+  const setLsp = v => { lsp = +v; lsIn.value = v; lsOut.textContent = lsp.toFixed(2).replace(/0$/, '') + '×'; };
+  try { const saved = localStorage.getItem('reikaLayerSpeed'); if (saved) setLsp(saved); } catch (_) {}
+  lsIn.addEventListener('input', () => { setLsp(lsIn.value); try { localStorage.setItem('reikaLayerSpeed', lsIn.value); } catch (_) {} });
+  const frameLayers = () => {
+    const k = still ? 1 : 1 - (1 - .14) ** lsp, kY = still ? 1 : 1 - (1 - .196) ** lsp;
+    eCur = lerp(eCur, lOpen, k);
+    const e = eCur;
+    P.forEach((_, i) => {
+      const spread = lSel === null ? 0 : i < lSel ? -16 : i > lSel ? 16 : 0;
+      const ty = lerp(YM, Y0 + i * GAP + spread, ease(clamp(e)));
+      const ts = lSel === i ? 1.13 : 1;
+      const to = lSel !== null && lSel !== i ? .4 : 1;
+      const s = st[i];
+      s.y = lerp(s.y, ty, kY); s.s = lerp(s.s, ts, k); s.o = lerp(s.o, to, k);
+      const g = sheets[i];
+      g.setAttribute('transform', `matrix(${HW * s.s},${HH * s.s},${-HW * s.s},${HH * s.s},${CX},${s.y - HH * s.s})`);
+      g.style.opacity = s.o;
+      const paper = g.firstChild;
+      if (i === P.length - 1) paper.style.fill = e < .5 ? `color-mix(in srgb, var(--lime) ${Math.round((1 - e * 2) * 55)}%, #fff)` : '';
+      else paper.style.fillOpacity = .92 * clamp(e * 1.6);
+      paper.style.strokeOpacity = i === P.length - 1 ? 1 : clamp(e * 1.6);
+      put(labs[i], CX + HW * s.s + 18, s.y);
+      labs[i].style.opacity = clamp(e * 2.2 - 1.1) * (lSel !== null && lSel !== i ? .5 : 1);
+      labs[i].style.pointerEvents = e > .6 ? 'auto' : 'none';
+    });
+    const top = st[0].y - HH * st[0].s, bot = st[4].y - HH * st[4].s;
+    lPin.setAttribute('x1', CX); lPin.setAttribute('x2', CX); lPin.setAttribute('y1', top); lPin.setAttribute('y2', bot);
+    put(lReg, CX, top - 10);
+    put(lFin, CX + HW + 18, YM);
+    lFin.style.opacity = clamp(1 - e * 3);
+    lCue.style.opacity = clamp(1 - e * 3);
+  };
+
+  /* ---------- вариант 3: капля баланса ---------- */
+  const vLevel = document.getElementById('vLevel');
+  const vLabs = arcLabels('vLevel', 184);
+  ang.forEach(a => sv('line', {class:'tick', x1:C + 160 * Math.cos(a), y1:C + 160 * Math.sin(a), x2:C + 176 * Math.cos(a), y2:C + 176 * Math.sin(a)}, document.getElementById('vTicks')));
+  const dropEl = document.getElementById('vDrop'), shine = document.getElementById('vShine'), vCore = document.getElementById('vCore');
+  const R0 = 64, MAXL = 150, N = 72;
+  const TH = Array.from({length:N}, (_, i) => i / N * 2 * Math.PI);
+  const rr = TH.map(() => R0), vv = TH.map(() => 0);
+  let ox = 0, oy = 0, vx = 0, vy = 0;
+  let pull = null, dragging = false, lvLock = null;
+  let lvT, lvL, lvF, lvRows;
+  const buildLevelPanel = () => {
+    panelKey = 'level';
+    panel.innerHTML = `<div class="card"><span class="ico l" id="lvI"></span><div><h3 id="lvT"></h3><p id="lvL"></p></div></div>
+      <div class="eq">${P.map(p => `<div class="eqc"><i><em></em></i><span>${p.n}</span></div>`).join('')}</div>
+      <p class="lv-f" id="lvF"></p>`;
+    lvT = document.getElementById('lvT'); lvL = document.getElementById('lvL'); lvF = document.getElementById('lvF');
+    lvRows = [...panel.querySelectorAll('.eqc')];
+    lvLast = 'x';
+  };
+  const dropIco = '<svg viewBox="0 0 80 80"><ellipse cx="40" cy="40" rx="22" ry="20" fill="#fff" stroke="#26222a" stroke-width="1.4"/><ellipse cx="33" cy="32" rx="5" ry="3" fill="#c8dc2f"/></svg>';
+  let lvLast = 'x';
+  const levelVals = (i, m) => P.map((_, j) => {
+    if (i === null) return 85;
+    const d = Math.min(Math.abs(j - i), 5 - Math.abs(j - i));
+    return Math.round(d === 0 ? 85 + 15 * m : 85 - m * (d === 1 ? 40 : 60));
+  });
+  const lvShow = (i, m) => {
+    if (panelKey !== 'level') buildLevelPanel();
+    vLevel.classList.toggle('dim', i !== null);
+    vLabs.forEach((el, j) => el.classList.toggle('on', j === i));
+    const v = levelVals(i, m);
+    lvRows.forEach((r, j) => {
+      r.querySelector('em').style.height = v[j] + '%';
+      r.classList.toggle('low', v[j] < 60);
+      r.classList.toggle('top', j === i);
+    });
+    const key = i === null ? 'b' : 'i' + i;
+    if (key === lvLast) return;
+    lvLast = key;
+    const icoEl = document.getElementById('lvI');
+    if (i === null) {
+      icoEl.className = 'ico l'; icoEl.innerHTML = dropIco;
+      lvT.className = ''; lvT.textContent = 'Баланс';
+      lvL.innerHTML = 'РЕЙКА держит <u>все пять интересов</u> в равновесии.';
+      lvF.textContent = 'Потяните каплю к любому участнику — увидите, что будет при перекосе.';
+    } else {
+      icoEl.className = 'ico' + (i % 2 ? '' : ' l'); icoEl.innerHTML = icoSVG(i);
+      lvT.className = 'bad'; lvT.textContent = 'Перекос: только ' + P[i].n.toLowerCase();
+      lvL.textContent = P[i].bad;
+      lvF.innerHTML = '<b>РЕЙКА:</b> ' + P[i].fix;
+    }
+  };
+  const dirPull = i => [Math.cos(ang[i]) * 118, Math.sin(ang[i]) * 118];
+  const settle = () => { pull = lvLock === null ? null : dirPull(lvLock); lvShow(lvLock, lvLock === null ? 0 : .79); };
+  vLabs.forEach((el, i) => {
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !dragging) { pull = dirPull(i); lvShow(i, .79); } });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !dragging) settle(); });
+    el.addEventListener('click', () => { lvLock = lvLock === i ? null : i; settle(); });
+  });
+  const toLocal = e => {
+    const r = vLevel.getBoundingClientRect(), sc = 640 / r.width;
+    return [(e.clientX - r.left) * sc - 60 - C, (e.clientY - r.top) * sc - C];
+  };
+  const dragTo = e => {
+    const [x, y] = toLocal(e);
+    pull = [x, y];
+    const L = Math.min(MAXL, Math.hypot(x, y)), a = Math.atan2(y, x);
+    let best = 0, bd = 9;
+    ang.forEach((b, j) => { const d = Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))); if (d < bd) { bd = d; best = j; } });
+    const m = L / MAXL;
+    lvShow(m < .3 ? null : best, m);
+  };
+  vLevel.style.touchAction = 'none';
+  vLevel.addEventListener('pointerdown', e => {
+    if (e.target.closest('.lbl, .mode, .speed')) return;
+    e.preventDefault();
+    dragging = true; lvLock = null;
+    vLevel.setPointerCapture(e.pointerId);
+    vLevel.classList.add('drag');
+    dragTo(e);
+  });
+  vLevel.addEventListener('pointermove', e => { if (dragging) dragTo(e); });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false; vLevel.classList.remove('drag');
+    pull = null;
+    setTimeout(() => { if (!dragging) settle(); }, 700);
+  };
+  vLevel.addEventListener('pointerup', endDrag);
+  vLevel.addEventListener('pointercancel', endDrag);
+  const modeBtns = [...document.querySelectorAll('#lvCtl .mode button')];
+  modeBtns.forEach(b => b.addEventListener('click', () => {
+    vLevel.classList.toggle('glass', b.dataset.m === 'glass');
+    modeBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  const clipEl = document.getElementById('vClip'), rimEl = document.getElementById('vRim'), lensIn = document.getElementById('vLensIn'), shine2 = document.getElementById('vShine2');
+  const spIn = document.getElementById('vSpeed'), spOut = document.getElementById('vSpeedOut');
+  let sp = 1, clock = 0, lastT = 0;
+  const setSp = v => { sp = +v; spIn.value = v; spOut.textContent = sp.toFixed(2).replace(/0$/, '') + '×'; };
+  try { const saved = localStorage.getItem('reikaDropSpeed'); if (saved) setSp(saved); } catch (_) {}
+  spIn.addEventListener('input', () => { setSp(spIn.value); try { localStorage.setItem('reikaDropSpeed', spIn.value); } catch (_) {} });
+  const frameLevel = t => {
+    clock += Math.min(50, t - (lastT || t)) * sp; lastT = t;
+    let L = 0, phi = 0, tox = 0, toy = 0;
+    if (pull) {
+      L = Math.min(MAXL, Math.hypot(pull[0], pull[1]));
+      phi = Math.atan2(pull[1], pull[0]);
+      tox = .3 * L * Math.cos(phi); toy = .3 * L * Math.sin(phi);
+    }
+    const sN = L / MAXL, ex = 1 + .85 * sN, ea = R0 * ex, eb = R0 / Math.sqrt(ex);
+    const k = (dragging ? .07 : pull ? .045 : .022) * sp * sp, damp = (dragging ? .88 : pull ? .93 : .955) ** sp;
+    const T = TH.map(th => {
+      if (!pull) return R0 + 1.8 * Math.sin(clock / 900 + 2 * th) + 1.1 * Math.sin(clock / 620 + 3 * th + 1);
+      const ps = th - phi;
+      return ea * eb / Math.hypot(eb * Math.cos(ps), ea * Math.sin(ps)) + 6 * sN * Math.max(0, Math.cos(ps)) ** 4;
+    });
+    for (let i = 0; i < N; i++) {
+      const lap = rr[(i + N - 1) % N] + rr[(i + 1) % N] - 2 * rr[i];
+      vv[i] = vv[i] * damp + (T[i] - rr[i]) * k + lap * Math.min(.45, .1 * sp * sp);
+    }
+    for (let i = 0; i < N; i++) rr[i] = still ? T[i] : rr[i] + vv[i];
+    vx = vx * damp + (tox - ox) * k; vy = vy * damp + (toy - oy) * k;
+    ox = still ? tox : ox + vx; oy = still ? toy : oy + vy;
+    const pts = TH.map((th, i) => [C + ox + rr[i] * Math.cos(th), C + oy + rr[i] * Math.sin(th)]);
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < N; i++) {
+      const p0 = pts[(i + N - 1) % N], p1 = pts[i], p2 = pts[(i + 1) % N], p3 = pts[(i + 2) % N];
+      d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    d += 'Z';
+    dropEl.setAttribute('d', d); clipEl.setAttribute('d', d); rimEl.setAttribute('d', d);
+    const dcx = C + ox, dcy = C + oy;
+    rimEl.setAttribute('transform', `translate(${dcx} ${dcy}) scale(.9) translate(${-dcx} ${-dcy})`);
+    lensIn.setAttribute('transform', `translate(${dcx} ${dcy}) scale(1.16) translate(${-dcx} ${-dcy})`);
+    shine.setAttribute('cx', dcx - 24); shine.setAttribute('cy', dcy - 30);
+    shine2.setAttribute('cx', dcx - 10); shine2.setAttribute('cy', dcy - 36);
+    put(vCore, C + ox, C + oy + 4);
+  };
+
+  /* ---------- переключение вариантов ---------- */
+  const views = {ring: vRing, layers: vLayers, level: vLevel};
+  const segBtns = [...document.querySelectorAll('.seg button')];
+  let cur = 'ring';
+  const go = v => {
+    if (!views[v]) v = 'ring';
+    cur = v;
+    for (const k in views) views[k].hidden = k !== v;
+    document.getElementById('lvCtl').hidden = v !== 'level';
+    document.getElementById('layCtl').hidden = v !== 'layers';
+    segBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    panelKey = '';
+    if (v === 'ring') rSet(null);
+    if (v === 'layers') { lSet(0, null); }
+    if (v === 'level') { lvLock = null; pull = null; lvShow(null, 0); }
+    try { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); } catch (_) {}
+  };
+  segBtns.forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
+  addEventListener('hashchange', () => go(location.hash.slice(1)));
+  go(location.hash.slice(1) || 'ring');
+
+  const loop = t => {
+    if (cur === 'ring' && !still) frameRing(t);
+    if (cur === 'layers') frameLayers();
+    if (cur === 'level') frameLevel(t);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

@@ -203,6 +203,14 @@
     .sl-comp-dot{fill:var(--li)}
     .sl-comp-txt{font-size:12px;font-weight:700;letter-spacing:.08em;fill:#fff}
     .sl-comp-sub{font-size:10px;fill:rgba(238,236,246,.75)}
+    .dl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
+    .dl-tabs{display:flex;flex-wrap:wrap;gap:8px}
+    .dl-tab{padding:10px 18px;border:0;border-radius:999px;background:var(--lav);color:var(--ri);font:520 14px/1.2 var(--inter);cursor:pointer;transition:background 180ms ease,color 180ms ease}
+    .dl-tab:hover{background:var(--li);color:var(--pl)}
+    .dl-tab.is-active{background:var(--pl);color:#fff}
+    .dl-open{font:520 13.5px/1.2 var(--inter);color:var(--ri);text-decoration:none}
+    .dl-frame-wrap{width:100%;border:1px solid var(--hair);background:#fff;overflow:hidden}
+    .dl-frame{display:block;width:100%;height:960px;border:0;background:#fff;transition:height 220ms ease}
     
     /* Danya's 4 Focus Variants (B, D, D1, D3) + Signature REIKA Motion */
     @keyframes flFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -349,7 +357,7 @@
     .fl-sitem.is-active .fl-sitem-num{color:#6a7c0b}
     .fl-sitem-txt strong{font:600 14.5px/1.25 var(--inter);color:var(--ri)}
     .fl-sitem-txt em{font-style:normal;font:400 12.5px/1.3 var(--inter);color:var(--stone)}
-</style><div class="pagehead wrap"><h1>Конфигуратор схем — РЕЙКА</h1><p>Живая витрина вариантов для обсуждения с Лией: 4 анимированные схемы «Общая цель» и 3 варианта схемы «Как создаётся проект благоустройства».</p></div><div class="wrap"><div class="sl-nav-pills"><a href="#focus-variants" data-no-marker>★ Сейчас в фокусе (B / D / D1 / D3 от Дани)</a><a href="#nav-controls" data-no-marker>0 · Кнопки Назад / Дальше</a><a href="#goal-ring" data-no-marker>1 · Результат в центре</a><a href="#goal-thread" data-no-marker>2 · Сквозная нить</a><a href="#goal-layers" data-no-marker>3 · Слои кальки</a><a href="#goal-level" data-no-marker>4 · Круглый уровень</a><a href="#stages-variants" data-no-marker>Схема благоустройства (A2 / B1 / B3)</a><a href="#goal-archive" data-no-marker>Ранние эскизы (Венн / Компас)</a></div></div><section class="wrap sl-page">
+</style><div class="pagehead wrap"><h1>Конфигуратор схем — РЕЙКА</h1><p>Живая витрина вариантов для обсуждения с Лией: услуги (A/C/D/D1/B3), интерактивная схема «Общая цель», блок «Сейчас в фокусе» и этапы благоустройства.</p></div><div class="wrap"><div class="sl-nav-pills"><a href="#services-variants" data-no-marker>★ Услуги от Дани (A / C / D / D1 / B3)</a><a href="#goal-live" data-no-marker>★ Схема «Общая цель» (новая от Дани)</a><a href="#focus-variants" data-no-marker>★ Сейчас в фокусе (B / D / D1 / D3)</a><a href="#nav-controls" data-no-marker>Кнопки Назад / Дальше</a><a href="#stages-variants" data-no-marker>Схема благоустройства (A2 / B1 / B3)</a><a href="#goal-archive" data-no-marker>Ранние эскизы</a></div></div><section class="wrap sl-page"><section class="sl-sec-block" id="services-variants"><div class="sl-sec-head"><span class="sl-kicker">Новое · от Дани (18.12)</span><h2>Варианты блока «Услуги»</h2><p>Пять отобранных вариантов от Дани (A, C, D, D1, B3) — переключайте вкладки и тестируйте прямо на сайте. Как выберете лучший, перенесём его в раздел «Сотрудничество».</p></div><div class="dl-bar"><div class="dl-tabs" role="tablist" aria-label="Варианты блока Услуги"><button type="button" class="dl-tab is-active" data-dl-srv="/scheme-lab/services/a.html" data-no-marker>A · Три направления с акцентом</button><button type="button" class="dl-tab" data-dl-srv="/scheme-lab/services/c.html" data-no-marker>C · От задачи клиента</button><button type="button" class="dl-tab" data-dl-srv="/scheme-lab/services/d.html" data-no-marker>D · Полный цикл + отдельные услуги</button><button type="button" class="dl-tab" data-dl-srv="/scheme-lab/services/d1.html" data-no-marker>D1 · Вкладки по направлениям</button><button type="button" class="dl-tab" data-dl-srv="/scheme-lab/services/b3.html" data-no-marker>B3 · Фазы-вкладки с этапами</button></div><a id="dlSrvOpen" class="dl-open line" href="/scheme-lab/services/a.html" target="_blank" rel="noopener">Открыть на весь экран <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div><div class="dl-frame-wrap"><iframe id="dlSrvFrame" class="dl-frame" src="/scheme-lab/services/a.html" title="Варианты блока Услуги — РЕЙКА" loading="eager"></iframe></div></section><section class="sl-sec-block" id="goal-live"><div class="sl-sec-head"><span class="sl-kicker">Новое · от Дани (18.12)</span><h2>От общей цели к общему результату — финальный интерактив</h2><p>Доработанный макет Дани с тремя живыми схемами: «Результат в центре», «Слои кальки» и «Капля баланса» (с переключением Прозрачная / Плотная и скоростью анимации).</p></div><div class="dl-bar"><span></span><a class="dl-open line" href="/scheme-lab/goal-live.html" target="_blank" rel="noopener">Открыть на весь экран <svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div><div class="dl-frame-wrap"><iframe id="dlGoalFrame" class="dl-frame" style="height:820px" src="/scheme-lab/goal-live.html" title="Схема REIKA на сайте" loading="lazy"></iframe></div></section>
     <section class="sl-sec-block" id="focus-variants" data-focus-lab>
       <div class="sl-sec-head">
         <span class="sl-kicker">Новое от Дани · «Сейчас в фокусе» · 4 живых варианта из Figma</span>
@@ -1041,6 +1049,27 @@
           el.addEventListener('click', () => set(el.classList.contains('is-active') ? '' : el.dataset.sl));
         });
         box.addEventListener('pointerleave', () => set(''));
+      });
+
+      // 4. Danya's Services variants (A, C, D, D1, B3) + auto-resizing embedded prototypes
+      const srvFrame = document.getElementById('dlSrvFrame');
+      const srvOpen = document.getElementById('dlSrvOpen');
+      document.querySelectorAll('[data-dl-srv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-dl-srv');
+          document.querySelectorAll('[data-dl-srv]').forEach(b => b.classList.toggle('is-active', b === btn));
+          if (srvFrame) srvFrame.src = src;
+          if (srvOpen) srvOpen.href = src;
+        });
+      });
+      window.addEventListener('message', e => {
+        if (e.origin !== location.origin || !e.data || !e.data.rkLabHeight) return;
+        const h = Math.max(540, Math.min(2400, Number(e.data.rkLabHeight) + 24));
+        document.querySelectorAll('iframe.dl-frame').forEach(fr => {
+          try {
+            if (fr.contentWindow === e.source) fr.style.height = h + 'px';
+          } catch (_) {}
+        });
       });
     })();
     </script></main><footer class="foot compact"><div class="wrap"><div class="foot-info"><div class="netstrip"><strong>Соцсети</strong><div><button type="button" data-net="MAX" title="Ссылка на профиль пока не добавлена">MAX</button><button type="button" data-net="ВКонтакте" title="Ссылка на профиль пока не добавлена">ВКонтакте</button><button type="button" data-net="Pinterest" title="Ссылка на профиль пока не добавлена">Pinterest</button><button type="button" data-net="Behance" title="Ссылка на профиль пока не добавлена">Behance</button><button type="button" data-net="Telegram" title="Ссылка на профиль пока не добавлена">Telegram</button></div><span class="net-status" role="status"></span></div><div class="footer-address"><strong>Контакты бюро</strong><a href="mailto:info@reika.black">info@reika.black</a><a href="tel:+74951203116">+7 (495) 120-31-16</a><a class="bureau-address" href="https://yandex.ru/maps/?ll=37.662910%2C55.744470&z=17&pt=37.662910%2C55.744470%2Cpm2gnm" target="_blank" rel="noopener">109004, г. Москва, ул. Александра Солженицына, д. 23А, стр. 4</a></div></div><div class="footbase"><span>© 2026 ООО «Рейка» · проектное бюро с 2019 года</span><div><a class="legal-link" href="/privacy/">Политика конфиденциальности</a></div></div></div></footer></body></html>
