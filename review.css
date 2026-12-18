@@ -2902,8 +2902,8 @@ body.legacy #content [id]{scroll-margin-top:96px}
 body.legacy #content [gallery-caption],
 body.legacy #content [gallery-arrows]{display:none!important}
 
-/* v24.10 · Keep approved bold fearless --sym-size (clamp(92px, 8.8vw, 134px)) across entire site; only inline button spiral stays compact */
-.team-shuffle-sym .rk-sym--spiral{width:28px!important;height:28px!important}
+/* v24.10 · Keep approved bold fearless --sym-size (clamp(92px, 8.8vw, 134px)) across entire site, including Team shuffle spiral */
+.team-shuffle-sym .rk-sym--spiral{width:var(--sym-size);height:var(--sym-size)}
 
 /* v24.11 · Schelkovo Park SEC 7 ("Соучаствующее проектирование") — pure white bg, 1-line H2, editorial quotes, zero fake clickable pills */
 .shgp-part-sec{
