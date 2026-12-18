@@ -1546,8 +1546,8 @@ header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-h
 .about-copy .about-lead{font:480 clamp(20px,1.85vw,26px)/1.34 var(--inter);color:var(--ri);letter-spacing:-.018em;margin-bottom:4px}
 .about-copy p{font:400 clamp(15.5px,1.15vw,17.5px)/1.62 var(--inter);color:var(--stone)}
 .about-copy a{color:var(--ri);font-weight:500}
-.about-routine{display:grid;grid-template-columns:1fr;gap:22px;position:sticky;top:92px}
-.about-routine figure img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.about-routine{display:grid;grid-template-columns:1fr;gap:clamp(14px,2dvh,22px);position:sticky;top:92px}
+.about-routine figure img{width:100%;aspect-ratio:16/10;max-height:clamp(160px,calc((100dvh - 196px) / 2),320px);object-fit:cover;display:block}
 .about-routine figcaption{margin-top:7px;font-size:13px;color:var(--stone)}
 .about-pillars{padding:0 0 clamp(52px,7vw,96px);display:flex;flex-direction:column}
 .about-pillar{
@@ -1579,6 +1579,9 @@ header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-h
  .about-routine{position:static}
  .about-pillar{grid-template-columns:1fr;gap:12px}
  .about-team-lead{grid-template-columns:1fr}
+}
+@media(max-height:640px){
+ .about-routine{position:static}
 }
 
 /* Clean white Contact popup everywhere (replaces blinding all-green modal) */
