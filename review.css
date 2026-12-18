@@ -170,8 +170,8 @@ html[lang=en] .atlas-source[open] summary span+span:after{content:'Close'}
 .person-card p{margin:0;color:var(--stone);font-size:14px;line-height:1.35}
 .person-toggle{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer}
 .person-toggle:focus-visible{outline:2px solid var(--pl);outline-offset:4px}
-.person-quote,.issue-details{position:absolute;inset:auto 0 0;max-height:48%;overflow:auto;overscroll-behavior:contain;z-index:1;background:var(--li);color:var(--ri);padding:clamp(9px,1.2vw,15px);opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .26s ease,transform .32s ease,visibility 0s .32s}
-.person-quote blockquote{margin:0;font-size:clamp(13px,1.25vw,17px);font-weight:600;line-height:1.22;overflow-wrap:anywhere}
+.person-quote,.issue-details{position:absolute;inset:auto 0 0;max-height:none;overflow:visible;z-index:1;background:var(--li);color:var(--ri);padding:clamp(9px,1vw,13px) clamp(10px,1.1vw,14px);opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .26s ease,transform .32s ease,visibility 0s .32s}
+.person-quote blockquote{margin:0;font-size:clamp(11.5px,.88vw,13.5px);font-weight:550;line-height:1.34;overflow-wrap:break-word}
 .person-card:is(:hover,.is-open) img{filter:grayscale(0)}
 .person-card.is-open .person-quote,.issue-reveal-card.is-open .issue-details{opacity:1;transform:none;visibility:visible;transition-delay:0s}
 @media(max-width:1080px){.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
