@@ -3950,3 +3950,119 @@ body.legacy #content .shgp-q blockquote,
 .shgp-real-sec{
   padding-block: var(--sec-pad)!important;
 }
+
+/* ==========================================================================
+   v25.4 · UNIFIED SITE-WIDE RISING-MARKER ANIMATION SYSTEM
+   Single rule everywhere: marker ALWAYS rises vertically from bottom (0 100%)
+   up to half line-height (.46em) with 260ms cubic-bezier(.22,1,.36,1).
+   Zero sideways slides, zero muddy olive rgba on dark, zero harsh 3.5px cuts.
+   ========================================================================== */
+
+/* 1. Light backgrounds (white / lavender) — Card titles & Award rows (0 -> .46em pure lime) */
+.card-hl,
+.aw-name,
+.award-name span,
+.fd-card-body > strong{
+  background-image: linear-gradient(var(--li), var(--li))!important;
+  background-repeat: no-repeat!important;
+  background-position: 0 100%!important;
+  background-size: 100% 0px!important;
+  padding-bottom: 1px!important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 260ms cubic-bezier(.22,1,.36,1), color 200ms ease!important;
+}
+.pc:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl,
+.focus-hcard:is(:hover,:focus-within) .card-hl,
+.ed-spread-link:is(:hover,:focus-within) .card-hl,
+.issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl,
+.shgp-viz-card-btn:is(:hover,:focus-visible) .card-hl,
+.aw-row:hover .aw-name,
+.aw-row.is-active .aw-name,
+.award-row:is(:hover,:focus-visible) .award-name span,
+.fd-card:hover .fd-card-body > strong,
+.fd-card.is-active .fd-card-body > strong{
+  background-size: 100% .46em!important;
+}
+
+/* 2. Lime background (#D1E34B, dark text) — pure crisp #FFFFFF marker rising to .46em */
+.editorial-bento .is-lime-card .card-hl{
+  background-image: linear-gradient(#fff, #fff)!important;
+  background-position: 0 100%!important;
+  background-size: 100% 0px!important;
+  color: var(--pl)!important;
+}
+.editorial-bento .is-lime-card .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl{
+  background-size: 100% .46em!important;
+  color: var(--pl)!important;
+}
+
+/* 3. Dark plum backgrounds (#40313D, white text) — Card titles:
+      Clean lavender-plum marker (#6B5868) rising to .46em + crisp 2px lime base line */
+.editorial-bento .is-plum-card .card-hl,
+.fd-card.is-plum .fd-card-body > strong{
+  background-image:
+    linear-gradient(var(--li), var(--li)),
+    linear-gradient(#6b5868, #6b5868)!important;
+  background-repeat: no-repeat!important;
+  background-position: 0 100%, 0 100%!important;
+  background-size: 100% 0px, 100% 0px!important;
+  padding-bottom: 2px!important;
+  color: #fff!important;
+  transition: background-size 260ms cubic-bezier(.22,1,.36,1)!important;
+}
+.editorial-bento .is-plum-card .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl,
+.fd-card.is-plum:hover .fd-card-body > strong,
+.fd-card.is-plum.is-active .fd-card-body > strong{
+  background-size: 100% 2px, 100% .46em!important;
+  color: #fff!important;
+}
+
+/* 4. Dark plum links (Footer & dark Services card):
+      Resting 1.5px lime underline -> rises into .46em clean #6B5868 marker + 2px lime base */
+.foot .footer-address a .page-marker-text,
+.foot .footbase a .page-marker-text,
+.srv-a-card.is-dark .srv-a-link{
+  background-image:
+    linear-gradient(var(--li), var(--li)),
+    linear-gradient(#6b5868, #6b5868)!important;
+  background-repeat: no-repeat!important;
+  background-position: 0 100%, 0 100%!important;
+  background-size: 100% 1.5px, 100% 0px!important;
+  padding-bottom: 2px!important;
+  color: #fff!important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 260ms cubic-bezier(.22,1,.36,1)!important;
+}
+.foot .footer-address a:is(:hover,:focus-visible) .page-marker-text,
+.foot .footbase a:is(:hover,:focus-visible) .page-marker-text,
+.srv-a-card.is-dark .srv-a-link:is(:hover,:focus-visible){
+  background-size: 100% 2px, 100% .46em!important;
+  color: #fff!important;
+}
+
+/* 5. Hero photo links (white text on photo):
+      Resting 1.5px soft white underline -> rises into .46em crisp frosted lavender marker + 2px lime base */
+.hero a.line .page-marker-text,
+.hero a.caption .page-marker-text,
+.hero a.marker-link .page-marker-text{
+  background-image:
+    linear-gradient(var(--li), var(--li)),
+    linear-gradient(rgba(238,236,246,.30), rgba(238,236,246,.30)),
+    linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72))!important;
+  background-repeat: no-repeat!important;
+  background-position: 0 100%, 0 100%, 0 100%!important;
+  background-size: 100% 0px, 100% 0px, 100% 1.5px!important;
+  padding: 0 1px 2px!important;
+  color: #fff!important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 260ms cubic-bezier(.22,1,.36,1)!important;
+}
+.hero a.line:is(:hover,:focus-visible) .page-marker-text,
+.hero a.caption:is(:hover,:focus-visible) .page-marker-text,
+.hero a.marker-link:is(:hover,:focus-visible) .page-marker-text{
+  background-size: 100% 2px, 100% .46em, 100% 0px!important;
+  color: #fff!important;
+}
