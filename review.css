@@ -4438,3 +4438,67 @@ body.legacy #content .shgp-q blockquote,
   margin-left: 0!important;
   padding-left: 0!important;
 }
+
+/* ==========================================================================
+   v25.8 · STRICT 5-STEP TYPOGRAPHY UNIFICATION ACROSS ALL SITE BLOCKS
+   Tokens: --t-h1 | --t-h2 | --t-h3 | --t-body (17px/1.56) | --t-cap (13.5px/1.4)
+   ========================================================================== */
+
+/* 1. ALL H3 / Card & Block Subheadings -> strict --t-h3 */
+.about-pillar-col .about-sub,
+.about-join-card h3,
+.partner-card h3,
+.a2-card-body h3,
+.rk-ly-card h3,
+.srv-a-card h3,
+.srv-a-shelf-head strong{
+  font-family: var(--inter)!important;
+  font-size: var(--t-h3)!important;
+  line-height: 1.22!important;
+  letter-spacing: -.016em!important;
+}
+
+/* 2. ALL Body paragraphs, leads, descriptions, team intro, scope lists -> strict --t-body (17px / 1.56) */
+.about-intro-body p,
+.about-team-lead p,
+.team-intro p,
+.team-intro .team-intro-copy p,
+.about-pillar-col .about-thesis,
+.about-pillar-col p:not(.about-thesis),
+.about-pillar-bridge p,
+.about-join-body p,
+.fd-head p,
+.fd-stage-desc,
+.partner-card p,
+.a2-sub,
+.a2-card-body p,
+.rk-ly-head-copy p,
+.rk-ly-def,
+.rk-ly-card p,
+.srv-a-head p,
+.srv-a-lead,
+.srv-a-shelf-list li,
+.srv-a-foot p,
+.aw-name{
+  font-family: var(--inter)!important;
+  font-size: var(--t-body)!important;
+  line-height: 1.56!important;
+  letter-spacing: 0!important;
+}
+
+/* 3. ALL Captions, metadata, dates, years, card summaries -> strict --t-cap (13.5px / 1.4) */
+.fd-meta,
+.fd-card-p,
+.fd-met span,
+.aw-year,
+.aw-proj,
+.aw-deg,
+.a2-card-meta,
+.a2-roles-lbl,
+.rk-ly-fin small,
+.ja-rail-deck,
+.ja-thesis-item{
+  font-family: var(--inter)!important;
+  font-size: var(--t-cap)!important;
+  line-height: 1.42!important;
+}
