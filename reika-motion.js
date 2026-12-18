@@ -385,17 +385,30 @@ header a.rk-hl::before{display:none}
     const cd = ov.querySelector('.cd'), inner = ov.querySelector('.in');
     ov.querySelectorAll('a.sn').forEach(a => beads(a, { color: INK, gap: 7 }));
     if (B.canvas) B.canvas.style.zIndex = 210;
-    const W = Math.min(916, innerWidth - 48);
-    inner.style.width = W + 'px';
-    const H = Math.min(inner.scrollHeight, innerHeight - 48);
-    inner.style.height = H + 'px';
-    const box = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: Math.min(r.width, r.height) / 2 + 'px' });
-    const target = { left: (innerWidth - W) / 2 + 'px', top: (innerHeight - H) / 2 + 'px', width: W + 'px', height: H + 'px', borderRadius: '22px' };
+    const zoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const calcTarget = () => {
+      const z = zoom();
+      const vw = ov.clientWidth || innerWidth / z;
+      const vh = ov.clientHeight || innerHeight / z;
+      const W = Math.min(916, vw - 48);
+      inner.style.width = W + 'px';
+      inner.style.height = 'auto';
+      const H = Math.min(inner.scrollHeight, vh - 48);
+      inner.style.height = H + 'px';
+      return { left: (vw - W) / 2 + 'px', top: (vh - H) / 2 + 'px', width: W + 'px', height: H + 'px', borderRadius: '0px' };
+    };
+    const box = r => {
+      const z = zoom();
+      return { left: r.left / z + 'px', top: r.top / z + 'px', width: r.width / z + 'px', height: r.height / z + 'px', borderRadius: Math.min(r.width, r.height) / (2 * z) + 'px' };
+    };
+    let target = calcTarget();
     const r0 = src.getBoundingClientRect();
     Object.assign(cd.style, target);
     src.style.visibility = 'hidden';
     const ease = 'cubic-bezier(.22,1,.36,1)';
     cd.animate([box(r0), target], { duration: 560, easing: ease });
+    const onResize = () => { target = calcTarget(); Object.assign(cd.style, target); };
+    addEventListener('resize', onResize);
     requestAnimationFrame(() => ov.classList.add('on'));
     const tIn = setTimeout(() => ov.classList.add('in-on'), 300);
     const prevFocus = document.activeElement;
@@ -404,6 +417,7 @@ header a.rk-hl::before{display:none}
     const close = () => {
       if (closing) return; closing = true; clearTimeout(tIn);
       removeEventListener('keydown', key);
+      removeEventListener('resize', onResize);
       ov.classList.remove('in-on');
       setTimeout(() => {
         ov.classList.remove('on');
