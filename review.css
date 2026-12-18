@@ -4107,8 +4107,17 @@ body.legacy #content .shgp-q blockquote,
 }
 .about-story-head{ margin-bottom: 18px; }
 .about-story-head h2{ margin: 0; }
-.team-intro-copy{ display: flex; flex-direction: column; gap: 10px; }
-.team-intro-copy p{ margin: 0; }
+.team-intro-copy{
+  display: flex; flex-direction: column; gap: 10px;
+  flex: 0 1 66ch; max-width: 66ch;
+  padding: 16px 22px; background: #fff; border-left: 3px solid var(--li);
+}
+.team-intro .team-intro-copy p{
+  flex: none!important; max-width: none!important;
+  padding: 0!important; margin: 0!important;
+  background: transparent!important; border: 0!important;
+  color: var(--ri);
+}
 
 /* 3. Awards ("Достижения команды"): centered dark frame, B&W -> color ONLY on image hover, parallel scroll */
 .awards-split{ align-items: start; }
