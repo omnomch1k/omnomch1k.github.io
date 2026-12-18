@@ -4076,34 +4076,66 @@ body.legacy #content .shgp-q blockquote,
 }
 .fd-card.is-locked::before{ width: 6px; transform: scaleY(1); }
 
-/* 2. About page: Goal / Mission / Philosophy as 3 crisp equal-height Variant-A cards */
+/* 2. About page: Goal / Mission / Philosophy — real Variant-A 3-card system with plum accent + light bridge mini-footer */
 .about-pillars-grid{
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px!important; padding-top: 0!important; align-items: stretch;
+  gap: 14px!important; padding-top: 0!important; align-items: stretch;
 }
 .about-pillar-col{
-  background: var(--lav); border-top: 3px solid var(--li); border-radius: 0;
-  padding: clamp(22px, 2.4vw, 32px);
-  display: flex; flex-direction: column; gap: 12px; height: 100%;
+  background: var(--lav); border: 0; border-radius: 0;
+  padding: clamp(24px, 2.6vw, 34px);
+  display: flex; flex-direction: column; gap: 14px; height: 100%;
+}
+.about-pillar-col.is-accent{
+  background: var(--pl); color: #fff;
+}
+.about-pillar-col.is-white{
+  background: #fff; border: 1px solid var(--hair);
+}
+.about-pillar-badge{
+  align-self: flex-start;
+  display: inline-block; padding: 5px 10px;
+  font: 600 11.5px/1 var(--inter); letter-spacing: .04em; text-transform: uppercase;
+  background: #fff; color: var(--pl);
+}
+.about-pillar-col.is-accent .about-pillar-badge{
+  background: var(--li); color: var(--pl);
+}
+.about-pillar-col.is-white .about-pillar-badge{
+  background: var(--lav); color: var(--pl);
 }
 .about-pillar-col .about-sub{
-  font: 600 clamp(18px, 1.45vw, 22px)/1.2 var(--inter);
-  color: var(--pl); letter-spacing: -.016em; margin: 0;
+  font: 580 clamp(22px, 1.9vw, 28px)/1.12 var(--inter);
+  color: var(--ri); letter-spacing: -.022em; margin: 2px 0 0;
 }
+.about-pillar-col.is-accent .about-sub{ color: #fff; }
 .about-pillar-col .about-thesis{
-  font: 540 clamp(15.5px, 1.15vw, 17.5px)/1.42 var(--inter);
+  font: 520 clamp(15.5px, 1.15vw, 17.5px)/1.42 var(--inter);
   color: var(--ri); margin: 0;
 }
+.about-pillar-col.is-accent .about-thesis{ color: #fff; }
 .about-pillar-col p:not(.about-thesis){
   font: 400 15px/1.58 var(--inter); color: var(--stone); margin: 0;
 }
-/* Transition mini-footer under the 3 cards (catches eye without overpowering Team H2) */
-.about-pillar-close{
-  margin: 16px 0 0!important;
-  padding: clamp(18px, 2vw, 24px) clamp(22px, 2.6vw, 32px)!important;
-  background: var(--pl)!important; color: #fff!important;
-  border-left: 4px solid var(--li)!important; border-radius: 0!important;
-  font: 500 clamp(16.5px, 1.25vw, 19.5px)/1.45 var(--inter)!important;
+.about-pillar-col.is-accent p:not(.about-thesis){ color: rgba(238, 236, 246, .82); }
+
+/* Light eye-catching bridge mini-footer directly attached under the 3 cards (does not overpower Team H2) */
+.about-pillar-bridge{
+  margin-top: 14px;
+  padding: clamp(16px, 1.8vw, 22px) clamp(22px, 2.6vw, 34px);
+  background: rgba(209, 227, 75, .22);
+  border-left: 4px solid var(--li);
+  display: flex; align-items: center; gap: 14px;
+}
+.about-bridge-dot{
+  width: 9px; height: 9px; border-radius: 50%; background: var(--pl); flex: none;
+}
+.about-pillar-bridge p{
+  margin: 0; flex: 1;
+  font: 540 clamp(16px, 1.25vw, 19px)/1.4 var(--inter); color: var(--pl);
+}
+.about-bridge-arrow{
+  font: 400 20px/1 var(--inter); color: var(--pl); opacity: .7;
 }
 .about-story-head{ margin-bottom: 18px; }
 .about-story-head h2{ margin: 0; }
