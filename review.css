@@ -3731,7 +3731,45 @@ body.legacy #content .shgp-q blockquote,
 .rk-ly-ico .ly-paper{fill:#fff;stroke:var(--pl);stroke-width:1;cursor:default}
 .rk-ly-ico .ly-axis{stroke-width:2}
 .rk-ly-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.rk-ly-tags span{font:500 12px/1 var(--inter);padding:5px 9px;background:#fff;color:var(--ri)}
+/* Clean Layers block: pill button in site style, zero height jump on switch */
+.rk-ly-lock{
+  border-radius: 999px!important;
+  padding: 9px 18px!important;
+  font: 540 13.5px/1.1 var(--inter)!important;
+  background: var(--lav)!important;
+  color: var(--pl)!important;
+  border: 1px solid rgba(64,49,61,.14)!important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease!important;
+}
+.rk-ly-lock:hover, .rk-ly-lock.is-locked:hover{
+  background: var(--li)!important;
+  color: var(--pl)!important;
+  border-color: var(--li)!important;
+}
+.rk-ly-lock.is-locked{
+  background: var(--pl)!important;
+  color: #fff!important;
+  border-color: var(--pl)!important;
+}
+.rk-ly-hint{
+  min-height: 142px!important;
+  display: flex!important;
+  align-items: center!important;
+}
+.rk-ly-card-wide{
+  width: 100%;
+  display: flex!important;
+  align-items: center!important;
+  justify-content: flex-start!important;
+  min-height: 100px;
+}
+.rk-ly-card p{
+  min-height: 3.1em;
+}
+.rk-ly-tags span{
+  border-radius: 999px!important;
+  padding: 5px 12px!important;
+}
 .rk-ly-pills{display:flex;flex-wrap:wrap;gap:6px;flex:none}
 .rk-ly-pill{
   padding:8px 13px;border:0;background:#fff;color:var(--ri);
