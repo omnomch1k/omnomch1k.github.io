@@ -4350,6 +4350,24 @@ body.legacy #content .shgp-q blockquote,
   .srv-a-shelf{ grid-template-columns: 1fr; min-height: 0; }
   .srv-a-shelf-list{ grid-template-columns: 1fr; }
 }
+.srv-a-foot{
+  margin-top: 20px!important; padding-top: 0!important; border-top: 0!important;
+}
+.srv-a-foot p{
+  margin: 0; font: 400 15.5px/1.5 var(--inter); color: var(--stone);
+}
+.srv-a-foot-link{
+  color: var(--ri)!important; font-weight: 560; text-decoration: none!important;
+  background-image: linear-gradient(var(--li), var(--li))!important;
+  background-repeat: no-repeat!important;
+  background-position: 0 100%!important;
+  background-size: 100% 2px!important;
+  padding-bottom: 2px!important;
+  transition: background-size 260ms cubic-bezier(.22,1,.36,1)!important;
+}
+.srv-a-foot-link:hover, .srv-a-foot-link:focus-visible{
+  background-size: 100% .46em!important;
+}
 .pagehead h1{ max-width: none!important; }
 
 /* v25.7 · Tight About rhythm + strict vertical axis alignment in Footer Contacts */
