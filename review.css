@@ -4064,3 +4064,94 @@ body.legacy #content .shgp-q blockquote,
   background-size: 100% 2px, 100% .46em, 100% 0px!important;
   color: #fff!important;
 }
+
+/* ==========================================================================
+   v25.5 · CALL 18.12 POLISH PACK (Focus, About Cards, Team, Awards, Footer)
+   ========================================================================== */
+
+/* 1. Focus block: star icon on dark plum award card + locked indicator */
+.fd-star{
+  width: 13px; height: 13px; flex: none; display: inline-block;
+  color: var(--li); transform: translateY(-1px);
+}
+.fd-card.is-locked::before{ width: 6px; transform: scaleY(1); }
+
+/* 2. About page: Goal / Mission / Philosophy as 3 crisp equal-height Variant-A cards */
+.about-pillars-grid{
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px!important; padding-top: 0!important; align-items: stretch;
+}
+.about-pillar-col{
+  background: var(--lav); border-top: 3px solid var(--li); border-radius: 0;
+  padding: clamp(22px, 2.4vw, 32px);
+  display: flex; flex-direction: column; gap: 12px; height: 100%;
+}
+.about-pillar-col .about-sub{
+  font: 600 clamp(18px, 1.45vw, 22px)/1.2 var(--inter);
+  color: var(--pl); letter-spacing: -.016em; margin: 0;
+}
+.about-pillar-col .about-thesis{
+  font: 540 clamp(15.5px, 1.15vw, 17.5px)/1.42 var(--inter);
+  color: var(--ri); margin: 0;
+}
+.about-pillar-col p:not(.about-thesis){
+  font: 400 15px/1.58 var(--inter); color: var(--stone); margin: 0;
+}
+/* Transition mini-footer under the 3 cards (catches eye without overpowering Team H2) */
+.about-pillar-close{
+  margin: 16px 0 0!important;
+  padding: clamp(18px, 2vw, 24px) clamp(22px, 2.6vw, 32px)!important;
+  background: var(--pl)!important; color: #fff!important;
+  border-left: 4px solid var(--li)!important; border-radius: 0!important;
+  font: 500 clamp(16.5px, 1.25vw, 19.5px)/1.45 var(--inter)!important;
+}
+.about-story-head{ margin-bottom: 18px; }
+.about-story-head h2{ margin: 0; }
+.team-intro-copy{ display: flex; flex-direction: column; gap: 10px; }
+.team-intro-copy p{ margin: 0; }
+
+/* 3. Awards ("Достижения команды"): centered dark frame, B&W -> color ONLY on image hover, parallel scroll */
+.awards-split{ align-items: start; }
+.awards-stage{ display: flex; justify-content: center; align-items: flex-start; }
+.awards-scan-preview{
+  display: flex!important; justify-content: center; align-items: center;
+  width: 100%; padding: 0; margin: 0; border: 0; background: transparent; cursor: zoom-in;
+}
+.aw-frame{
+  display: inline-flex; justify-content: center; align-items: center;
+  padding: 14px; background: #2c222a; border: 1px solid #40313d;
+  box-shadow: 0 14px 36px rgba(49,41,48,.16);
+  max-width: 100%;
+}
+.awards-scan-preview img{
+  display: block; max-width: 100%; max-height: 492px; width: auto; height: auto;
+  filter: grayscale(1) contrast(1.04)!important;
+  box-shadow: none!important;
+  transition: filter 340ms cubic-bezier(.22,1,.36,1), transform 340ms cubic-bezier(.22,1,.36,1)!important;
+}
+.awards-scan-preview:is(:hover,:focus-visible) img{
+  filter: grayscale(0) contrast(1)!important;
+  transform: scale(1.015);
+}
+@media(min-width: 861px){
+  .aw-list{
+    max-height: 524px; overflow-y: auto; padding-right: 12px;
+    scrollbar-width: thin; scrollbar-color: rgba(64,49,61,.28) transparent;
+  }
+}
+/* Award modal close button: no square background box */
+.rk-award-close{
+  background: transparent!important; border: 0!important; outline: none;
+  font: 300 30px/1 var(--inter); color: var(--pl);
+  transition: transform 180ms ease, opacity 180ms ease!important;
+}
+.rk-award-close:hover, .rk-award-close:focus-visible{
+  background: transparent!important; transform: scale(1.18); opacity: .75;
+}
+
+/* 4. Footer: align "Контакты бюро" top baseline with "Соцсети" & left text */
+.foot .foot-info > *{ margin-top: 0!important; padding-top: 0!important; align-self: start!important; }
+.foot .footer-address, .foot .netstrip, .foot .footer-lead{ margin-top: 0!important; }
+.foot .footer-address strong, .foot .netstrip strong{
+  display: block; margin: 0 0 10px!important; line-height: 1.2!important;
+}

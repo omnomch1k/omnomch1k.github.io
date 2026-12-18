@@ -485,6 +485,8 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     const img = btn.dataset.awardImg || '';
     const extUrl = btn.dataset.awardUrl || '';
     const extLabel = btn.dataset.awardUrlLabel || '';
+    const projUrl = btn.dataset.awardProjUrl || '';
+    const projLabel = btn.dataset.awardProjLabel || '';
     if (!img) return;
     const prev = document.querySelector('.rk-award-modal');
     if (prev) prev.remove();
@@ -494,14 +496,19 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-label', title);
+    const leftLink = projUrl
+      ? `<a class="rk-award-pdf" href="${projUrl}" data-no-marker>${projLabel ? projLabel + ' ↗' : (en ? 'View project ↗' : 'Перейти к проекту ↗')}</a>`
+      : '<span></span>';
+    const rightLink = extUrl
+      ? `<a class="rk-award-pdf" href="${extUrl}" target="_blank" rel="noopener noreferrer" data-no-marker>${extLabel ? extLabel + ' ↗' : (en ? 'Award page ↗' : 'О премии ↗')}</a>`
+      : '';
     modal.innerHTML =
       `<div class="rk-award-card">` +
       `<div class="rk-award-head"><div><h3>${title}</h3><p>${sub}</p></div>` +
       `<button type="button" class="rk-award-close" aria-label="${en ? 'Close' : 'Закрыть'}" data-no-marker>×</button></div>` +
       `<div class="rk-award-body"><img src="${img}" alt="${title}"></div>` +
-      `<div class="rk-award-foot"><span>${en ? 'REIKA Bureau Award' : 'Награда проектного бюро РЕЙКА'}</span>` +
-      (extUrl ? `<a class="rk-award-pdf" href="${extUrl}" target="_blank" rel="noopener noreferrer" data-no-marker>${extLabel ? extLabel + ' ↗' : (en ? 'Award page ↗' : 'О премии ↗')}</a>` : '') +
-      `</div></div>`;
+      (projUrl || extUrl ? `<div class="rk-award-foot">${leftLink}${rightLink}</div>` : '') +
+      `</div>`;
     const close = () => { modal.remove(); document.removeEventListener('keydown', onKey); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
@@ -529,6 +536,8 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       preview.dataset.awardImg = btn.dataset.awardImg || '';
       preview.dataset.awardUrl = btn.dataset.awardUrl || '';
       preview.dataset.awardUrlLabel = btn.dataset.awardUrlLabel || '';
+      preview.dataset.awardProjUrl = btn.dataset.awardProjUrl || '';
+      preview.dataset.awardProjLabel = btn.dataset.awardProjLabel || '';
     };
     rows.forEach(btn => {
       btn.addEventListener('pointerenter', () => select(btn));

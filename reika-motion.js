@@ -104,7 +104,7 @@ header a.rk-hl::before{display:none}
 .rk-cm dd a.sn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 28px 0 26px;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:999px;font:400 14px/1 var(--font-sans);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
 .rk-cm dd a.sn::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
 .rk-cm dd a.sn:hover{text-decoration:none;color:var(--ink)}
-.rk-cm .x{position:absolute;right:22px;top:22px;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:transparent;color:var(--ink);font:300 34px/44px var(--font-sans);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease,background .2s}
+.rk-cm .x{position:absolute;right:22px;top:22px;width:44px;height:44px;border:0;padding:0 0 2px;border-radius:50%;background:transparent;color:var(--ink);font:300 32px/1 var(--font-sans);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease,background .2s}
 .rk-cm .x:hover{background:rgba(64,49,61,.1)}
 .rk-cm.in-on .x{opacity:1}
 .rk-fab{position:fixed;left:0;top:0;z-index:60;border:0;padding:0;margin:0;border-radius:999px;overflow:hidden;background:var(--lime);color:var(--ink);cursor:pointer;transform-origin:50% 50%;will-change:transform,width;-webkit-tap-highlight-color:transparent;transition:filter .2s}

@@ -82,9 +82,21 @@ function prepareContact(panel) {
  split.append(mapWrap.firstElementChild);
  trapContactFocus(panel);
 }
-function openContact(src){
+ function openContact(src){
  if(document.querySelector('.rk-cm'))return;
  motion.contactMorph(src, prepareContact);
+}
+if (!location.pathname.endsWith('/contacts/')) {
+ document.addEventListener('click', ev => {
+  const link = ev.target.closest('a[href="/contacts/"], a[href="/en/contacts/"]');
+  if (!link || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+  ev.preventDefault();
+  if (matchMedia('(max-width: 850px)').matches) {
+   const touchBtn = document.querySelector('.touch-contact-head');
+   if (touchBtn) { touchBtn.click(); return; }
+  }
+  openContact(link);
+ });
 }
 const mobile=matchMedia('(max-width: 850px)');
 if (location.pathname === (en ? '/en/' : '/')) {
