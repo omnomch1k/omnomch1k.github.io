@@ -3441,3 +3441,44 @@ body.legacy #content .shgp-q blockquote,
 .a2-prev:hover{border-right-color:transparent;border-radius:999px}
 .a2-next{border-radius:0 999px 999px 0;padding-left:16px}
 .a2-next:hover{border-radius:999px}
+
+
+/* v24.20 · Unified REIKA Prev/Next Navigation Control (Chalk Arrows V4 + Gliding Lime Bead on Rail V3) */
+.rk-nav-arrows{
+  display:inline-flex;align-items:center;gap:10px;
+}
+.rk-na-btn{
+  appearance:none;border:0;background:transparent;padding:6px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.rk-na-ico{
+  display:block;width:30px;height:30px;
+  background-color:var(--pl);
+  -webkit-mask:url('/assets/accents/symbols/arrow.png') center/contain no-repeat;
+  mask:url('/assets/accents/symbols/arrow.png') center/contain no-repeat;
+  transition:background-color 180ms ease,transform 240ms var(--ease-out);
+}
+.rk-na-btn.is-prev .rk-na-ico{transform:rotate(-135deg)}
+.rk-na-btn.is-next .rk-na-ico{transform:rotate(45deg)}
+.rk-na-btn:is(:hover,:focus-visible) .rk-na-ico{background-color:var(--li)}
+.rk-na-btn.is-prev:is(:hover,:focus-visible) .rk-na-ico{transform:rotate(-135deg) translate(3px,-3px) scale(1.08)}
+.rk-na-btn.is-next:is(:hover,:focus-visible) .rk-na-ico{transform:rotate(45deg) translate(3px,-3px) scale(1.08)}
+.rk-na-track{
+  position:relative;width:54px;height:2px;
+  background:rgba(64,49,61,.2);
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.rk-na-dot{
+  display:block;width:12px;height:12px;border-radius:50%;
+  background:var(--li);
+  transition:transform 260ms var(--ease-out);
+}
+.rk-nav-arrows:has(.is-prev:hover) .rk-na-dot,
+.rk-nav-arrows:has(.is-prev:focus-visible) .rk-na-dot{
+  transform:translateX(-19px);
+}
+.rk-nav-arrows:has(.is-next:hover) .rk-na-dot,
+.rk-nav-arrows:has(.is-next:focus-visible) .rk-na-dot{
+  transform:translateX(19px);
+}
