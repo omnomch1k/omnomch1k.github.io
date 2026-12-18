@@ -3628,10 +3628,11 @@ body.legacy #content .shgp-q blockquote,
   .srv-a-card h3,.srv-a-lead{min-height:0}
 }
 
-/* v25.1 · Interactive "Слои кальки" on /cooperation/#project (Danya's approved tracing-paper layers) */
-.rk-layers-viz{display:flex;flex-direction:column;gap:16px;min-width:0;width:100%}
+/* v25.1 · Interactive "Слои кальки" on /cooperation/#project (balanced 2-col layout: copy + live detail card left, pure diagram right) */
+.rk-ly-copy{display:flex;flex-direction:column;gap:0;min-width:0}
+.rk-layers-viz{display:flex;flex-direction:column;justify-content:center;min-width:0;width:100%}
 .rk-ly-stage{
-  position:relative;width:100%;max-width:580px;aspect-ratio:640/500;
+  position:relative;width:100%;max-width:600px;aspect-ratio:640/480;
   margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:manipulation;
 }
 .rk-ly-stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -3665,24 +3666,22 @@ body.legacy #content .shgp-q blockquote,
   padding:5px 10px;background:var(--li);color:var(--pl);
   white-space:nowrap;pointer-events:none;
 }
-.rk-ly-cue{
-  position:absolute;left:0;right:0;bottom:2%;text-align:center;
-  font:400 13px/1.3 var(--inter);color:var(--stone);pointer-events:none;
-}
 .rk-ly-hint{
   background:var(--lav);border-left:3px solid var(--li);
   padding:16px 20px;color:var(--stone);font:400 15px/1.55 var(--inter);
-  min-height:148px;max-width:560px;width:100%;margin:0 auto;
+  min-height:142px;width:100%;max-width:54ch;margin-top:24px;
 }
 .rk-ly-hint.is-fx{animation:rkLyFx .32s var(--ease-out)}
 @keyframes rkLyFx{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
 .rk-ly-hint u{text-decoration:none;color:var(--ri);box-shadow:inset 0 -2px 0 var(--li)}
 .rk-ly-def{margin:0;font-size:15px;color:var(--ri)}
 .rk-ly-icons{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.rk-ly-card{display:grid;grid-template-columns:68px minmax(0,1fr);gap:16px;align-items:start}
-.rk-ly-card h3{margin:0;font:560 19px/1.2 var(--inter);color:var(--ri)}
+.rk-ly-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.rk-ly-card h3{margin:0;font:560 18.5px/1.2 var(--inter);color:var(--ri)}
 .rk-ly-card p{margin:6px 0 0;font:400 14.5px/1.5 var(--inter);color:var(--stone)}
-.rk-ly-ico{display:grid;place-items:center;width:68px;height:68px;background:#fff}
+.rk-ly-ico{display:grid;place-items:center;width:64px;height:64px;background:#fff;border:0;padding:0}
+button.rk-ly-ico{cursor:pointer;transition:transform 180ms var(--ease-out)}
+button.rk-ly-ico:hover{transform:translateY(-2px)}
 .rk-ly-icons .rk-ly-ico{width:44px;height:44px}
 .rk-ly-ico.is-l{background:var(--li)}
 .rk-ly-ico svg{width:100%;height:100%}
