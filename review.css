@@ -3797,7 +3797,7 @@ body.legacy #content .shgp-q blockquote,
 }
 .fd-stage-desc{
   margin:0;font:400 clamp(15px,1.1vw,16.5px)/1.56 var(--inter);
-  color:var(--stone);max-width:56ch;
+  color:var(--stone);max-width:56ch;min-height:4.7em;
 }
 .fd-metrics{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
