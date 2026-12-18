@@ -457,9 +457,12 @@ header a.rk-hl::before{display:none}
     let icoRot = 0, mode = null, busy = false, docked = false, Wc = 220, openT = 0, hT = 0, dockHT = 0, rethreadAt = 0;
     let pScale = 1, snapNext = false, pointerIn = false, focusIn = false, closing = false, leaveTimer, pressAt = 0, beadColor = INK, particles = [], N = 24;
     const BD = { gap: 10, size: 5, spacing: 12, dur: 1100, force: 380 };
-    const vw = () => document.documentElement.clientWidth;
-    const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-    const cornerPt = (w = C) => [vw() - MARGIN() - w / 2, document.documentElement.clientHeight - MARGIN() - C / 2];
+    const zoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const rect = el => { const z = zoom(), r = el.getBoundingClientRect(); return { left: r.left / z, top: r.top / z, right: r.right / z, bottom: r.bottom / z, width: r.width / z, height: r.height / z }; };
+    const vw = () => innerWidth / zoom();
+    const vh = () => innerHeight / zoom();
+    const center = el => { const r = rect(el); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    const cornerPt = (w = C) => [vw() - MARGIN() - w / 2, vh() - MARGIN() - C / 2];
     const setLbl = (el, o) => { el.style.opacity = o; el.style.filter = o > 0 && o < 1 ? `blur(${(1 - o) * 3}px)` : ''; };
     function render() {
       ico.style.transform = `rotate(${icoRot}deg)`;
@@ -487,20 +490,20 @@ header a.rk-hl::before{display:none}
       docked = true; setLbl(lblH, which === 'header' ? 1 : 0); setLbl(lblD, which === 'footer' ? 1 : 0); ico.style.opacity = 0;
     }
     function undock() {
-      const r = fab.getBoundingClientRect(), hadFocus = document.activeElement === fab;
+      const r = rect(fab), hadFocus = document.activeElement === fab;
       document.body.appendChild(fab); fab.classList.remove('docked'); docked = false;
       Object.assign(cur, { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, rot: 0, sx: 1, sy: 1 });
       render(); if (hadFocus) fab.focus({ preventScroll: true });
     }
     function desired() {
       if (scrollY < HEADER_OFF) return 'header';
-      const fr = slotF.getBoundingClientRect();
-      if (fr.top < innerHeight * .82) return 'footer';
+      const fr = rect(slotF);
+      if (fr.top < vh() * .82) return 'footer';
       return 'corner';
     }
     async function collapse(from, r) {
       const lbl = from === 'header' ? lblH : lblD, w0 = cur.w, h0 = cur.h;
-      const a = r && activeLink(), ar = a && a.getBoundingClientRect(), pill = ar ? splitPill(r) : null;
+      const a = r && activeLink(), ar = a && rect(a), pill = ar ? splitPill(r) : null;
       await ctaTween(170, p => setLbl(lbl, 1 - p)); setLbl(lbl, 0);
       await ctaTween(520, p => {
         const e = E.back(p);
@@ -516,11 +519,11 @@ header a.rk-hl::before{display:none}
     async function expand(to) {
       const slot = to === 'header' ? HD().slot : slotF, lbl = to === 'header' ? lblH : lblD;
       const W = slot.offsetWidth, H = slot.offsetHeight;
-      const a = to === 'header' && activeLink(), ar = a && a.classList.contains('rk-hl') ? a.getBoundingClientRect() : null, pill = ar ? splitPill(ar) : null;
+      const a = to === 'header' && activeLink(), ar = a && a.classList.contains('rk-hl') ? rect(a) : null, pill = ar ? splitPill(ar) : null;
       if (pill) setHl(false);
       await ctaTween(480, p => {
         const e = E.back(p);
-        if (pill) placePill(pill, lerpRect(ar, slot.getBoundingClientRect(), E.out(p)));
+        if (pill) placePill(pill, lerpRect(ar, rect(slot), E.out(p)));
         cur.w = lerp(C, W, e); cur.h = lerp(C, H, E.out(p)); [cur.x, cur.y] = center(slot);
         ico.style.opacity = 1 - Math.min(1, p * 2.5); render();
       });
@@ -535,7 +538,7 @@ header a.rk-hl::before{display:none}
       const geo = () => {
         const P1 = targetFn(), dx = P1[0] - P0[0], dy = P1[1] - P0[1], len = Math.hypot(dx, dy) || 1;
         let nx = -dy / len, ny = dx / len; const mx = (P0[0] + P1[0]) / 2, my = (P0[1] + P1[1]) / 2;
-        if (nx * (vw() / 2 - mx) + ny * (innerHeight / 2 - my) < 0) { nx = -nx; ny = -ny; }
+        if (nx * (vw() / 2 - mx) + ny * (vh() / 2 - my) < 0) { nx = -nx; ny = -ny; }
         const k = Math.max(60, Math.min(180, len * .22));
         return { P1, Q: [mx + nx * k, my + ny * k] };
       };
@@ -584,7 +587,7 @@ header a.rk-hl::before{display:none}
       fab.classList.toggle('rk-up', to === 'header');
       if (to === 'header') setAway(false, null);
       if (from === 'corner') { await closeCorner(); closing = false; cur.rot = icoRot; icoRot = 0; render(); }
-      else { const r = from === 'header' ? fab.getBoundingClientRect() : null; undock(); await collapse(from, r); if (from === 'header') setTimeout(() => { if (to !== 'header') setAway(true); }, 240); }
+      else { const r = from === 'header' ? rect(fab) : null; undock(); await collapse(from, r); if (from === 'header') setTimeout(() => { if (to !== 'header') setAway(true); }, 240); }
       const target = to === 'corner' ? () => cornerPt() : () => center(to === 'header' ? HD().slot : slotF);
       await fly(target, to === 'corner');
       if (to !== 'corner') await expand(to);
@@ -616,8 +619,8 @@ header a.rk-hl::before{display:none}
       return .9 + .1 * E.back((t - .28) / .72);
     }
     function sampleTone() {
-      const [x, y] = cornerPt();
-      for (const el of document.elementsFromPoint(x - C, y)) {
+      const [x, y] = cornerPt(), z = zoom();
+      for (const el of document.elementsFromPoint((x - C) * z, y * z)) {
         if (el === fab || fab.contains(el) || el === canvas || el.closest('.rk-trail') || el.classList.contains('rk-canvas')) continue;
         let n = el;
         while (n && n.nodeType === 1) {
@@ -629,7 +632,7 @@ header a.rk-hl::before{display:none}
     }
     let last = performance.now(), lastTone = 0;
     function dGeom() {
-      const r = fab.getBoundingClientRect(), g = 7;
+      const r = rect(fab), g = 7;
       const w = r.width + 2 * g, h = r.height + 2 * g;
       return { x: r.left - g, y: r.top - g, w, h, R: h / 2 };
     }
