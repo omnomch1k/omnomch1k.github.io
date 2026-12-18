@@ -4001,10 +4001,10 @@ body.legacy #content .shgp-q blockquote,
 }
 
 /* 3. Dark plum backgrounds (#40313D, white text) — Card titles:
-      Clearly visible light-plum marker (#82697E, WCAG AA 5:1 with white text) rising to .52em */
+      100% solid pure brand lime (#D1E34B) rising to half line-height (.46em) */
 .editorial-bento .is-plum-card .card-hl,
 .fd-card.is-plum .fd-card-body > strong{
-  background-image: linear-gradient(#82697e, #82697e)!important;
+  background-image: linear-gradient(var(--li), var(--li))!important;
   background-repeat: no-repeat!important;
   background-position: 0 100%!important;
   background-size: 100% 0px!important;
@@ -4015,22 +4015,21 @@ body.legacy #content .shgp-q blockquote,
 .editorial-bento .is-plum-card .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl,
 .fd-card.is-plum:hover .fd-card-body > strong,
 .fd-card.is-plum.is-active .fd-card-body > strong{
-  background-size: 100% .52em!important;
+  background-size: 100% .46em!important;
   color: #fff!important;
 }
 
 /* 4. Dark plum links (Footer & dark Services card):
-      Resting 1.5px lime underline -> rises into .54em clearly visible #82697E marker */
+      Resting 1.5px solid lime underline -> rises into .46em 100% solid pure lime (#D1E34B) */
 .foot .footer-address a .page-marker-text,
 .foot .footbase a .page-marker-text,
+.srv-a-card.is-accent .srv-a-link,
 .srv-a-card.is-dark .srv-a-link{
-  background-image:
-    linear-gradient(#82697e, #82697e),
-    linear-gradient(var(--li), var(--li))!important;
+  background-image: linear-gradient(var(--li), var(--li))!important;
   background-repeat: no-repeat!important;
-  background-position: 0 100%, 0 100%!important;
-  background-size: 100% 0px, 100% 1.5px!important;
-  padding: 0 2px 2px!important;
+  background-position: 0 100%!important;
+  background-size: 100% 1.5px!important;
+  padding: 0 0 2px!important;
   color: #fff!important;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -4038,23 +4037,21 @@ body.legacy #content .shgp-q blockquote,
 }
 .foot .footer-address a:is(:hover,:focus-visible) .page-marker-text,
 .foot .footbase a:is(:hover,:focus-visible) .page-marker-text,
+.srv-a-card.is-accent .srv-a-link:is(:hover,:focus-visible),
 .srv-a-card.is-dark .srv-a-link:is(:hover,:focus-visible){
-  background-size: 100% .54em, 100% 0px!important;
+  background-size: 100% .46em!important;
   color: #fff!important;
 }
 
-/* 5. Hero photo links (white text on photo):
-      Resting 1.5px soft white underline -> rises into .46em crisp frosted lavender marker + 2px lime base */
+/* 5. Hero slideshow links (white text on photo):
+      Resting 1.5px solid white/lime underline -> rises into .46em 100% solid pure lime (#D1E34B), zero translucency */
 .hero a.line .page-marker-text,
 .hero a.caption .page-marker-text,
 .hero a.marker-link .page-marker-text{
-  background-image:
-    linear-gradient(var(--li), var(--li)),
-    linear-gradient(rgba(238,236,246,.30), rgba(238,236,246,.30)),
-    linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72))!important;
+  background-image: linear-gradient(var(--li), var(--li))!important;
   background-repeat: no-repeat!important;
-  background-position: 0 100%, 0 100%, 0 100%!important;
-  background-size: 100% 0px, 100% 0px, 100% 1.5px!important;
+  background-position: 0 100%!important;
+  background-size: 100% 1.5px!important;
   padding: 0 1px 2px!important;
   color: #fff!important;
   -webkit-box-decoration-break: clone;
@@ -4064,7 +4061,7 @@ body.legacy #content .shgp-q blockquote,
 .hero a.line:is(:hover,:focus-visible) .page-marker-text,
 .hero a.caption:is(:hover,:focus-visible) .page-marker-text,
 .hero a.marker-link:is(:hover,:focus-visible) .page-marker-text{
-  background-size: 100% 2px, 100% .46em, 100% 0px!important;
+  background-size: 100% .46em!important;
   color: #fff!important;
 }
 
