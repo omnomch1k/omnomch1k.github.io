@@ -544,6 +544,22 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       btn.addEventListener('focus', () => select(btn));
       btn.addEventListener('click', (e) => { e.preventDefault(); select(btn); openAward(btn); });
     });
+    const listEl = split.querySelector('[data-aw-scroll]');
+    const railFill = split.querySelector('[data-aw-rail-fill]');
+    if (listEl && railFill) {
+      const syncRail = () => {
+        const max = listEl.scrollHeight - listEl.clientHeight;
+        if (max <= 2) { railFill.parentElement.style.opacity = '0'; return; }
+        railFill.parentElement.style.opacity = '1';
+        const thumbPct = Math.max(18, (listEl.clientHeight / listEl.scrollHeight) * 100);
+        const topPct = (listEl.scrollTop / max) * (100 - thumbPct);
+        railFill.style.height = thumbPct + '%';
+        railFill.style.top = topPct + '%';
+      };
+      listEl.addEventListener('scroll', syncRail, { passive: true });
+      addEventListener('resize', syncRail);
+      syncRail();
+    }
   });
 
   // v24.1 · Cooperation 6+6 segmented partner mode switcher (core <-> unexpected collaborations & internships)

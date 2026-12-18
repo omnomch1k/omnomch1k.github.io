@@ -4143,10 +4143,28 @@ body.legacy #content .shgp-q blockquote,
   transform: scale(1.015);
 }
 @media(min-width: 861px){
-  .aw-list{
-    max-height: 524px; overflow-y: auto; padding-right: 12px;
-    scrollbar-width: thin; scrollbar-color: rgba(64,49,61,.28) transparent;
+  .aw-list-wrap{
+    position: relative;
+    padding-right: 18px;
   }
+  .aw-list{
+    max-height: 524px; overflow-y: auto;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .aw-list::-webkit-scrollbar{ display: none; }
+  .aw-rail{
+    position: absolute; top: 0; right: 0; bottom: 0; width: 3px;
+    background: var(--lav); overflow: hidden;
+    transition: opacity 220ms ease;
+  }
+  .aw-rail i{
+    position: absolute; left: 0; right: 0; top: 0; height: 34%;
+    background: linear-gradient(180deg, var(--li) 0%, var(--li) 62%, var(--pl) 100%);
+    transition: top 90ms linear;
+  }
+}
+@media(max-width: 860px){
+  .aw-rail{ display: none; }
 }
 /* Award modal close button: no square background box */
 .rk-award-close{
@@ -4297,3 +4315,31 @@ body.legacy #content .shgp-q blockquote,
 }
 .srv-a-card.is-accent .srv-a-list li{ color: rgba(238, 236, 246, .92); }
 .pagehead h1{ max-width: none!important; }
+
+/* v25.7 · Tight About rhythm + strict vertical axis alignment in Footer Contacts */
+.about-join-sec{
+  padding-block: clamp(28px, 3.2vw, 44px)!important;
+}
+.about-join-sec .about-join{
+  margin: 0!important; padding: 0!important; border: 0!important;
+}
+.about-close{
+  padding-top: clamp(20px, 2.4vw, 34px)!important;
+}
+.foot .footer-address a,
+.foot .footer-address a .page-marker-text,
+.foot .footbase a,
+.foot .footbase a .page-marker-text{
+  margin-left: 0!important;
+  padding-left: 0!important;
+}
+.foot .footer-address{
+  align-items: flex-start!important;
+  text-align: left!important;
+}
+.foot .footer-address strong,
+.foot .footer-address a,
+.foot .footer-address span{
+  margin-left: 0!important;
+  padding-left: 0!important;
+}
