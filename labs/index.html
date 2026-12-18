@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#40313d">
+<title>Все лаборатории и конфигураторы — РЕЙКА</title>
+<link rel="icon" href="/assets/favicon.svg?v=2">
+<link rel="stylesheet" href="/tokens/fonts.css">
+<style>
+  :root{
+    --pl:#40313D;--li:#D1E34B;--lav:#EEECF6;--ri:#312930;--stone:#6E666D;--hair:#DDD9E2;
+    --inter:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;color:var(--ri);font-family:var(--inter);overflow:hidden}
+  .lh-shell{display:flex;flex-direction:column;height:100dvh;width:100%}
+  .lh-bar{
+    flex:none;background:var(--pl);color:#fff;
+    padding:12px 20px 10px;border-bottom:3px solid var(--li);
+    display:flex;flex-direction:column;gap:9px;
+  }
+  .lh-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .lh-brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .lh-logo{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#fff;text-decoration:none;font:800 17px/1 var(--inter);letter-spacing:.03em;
+  }
+  .lh-dot{width:9px;height:9px;border-radius:50%;background:var(--li);display:inline-block}
+  .lh-title{font:500 14px/1.2 var(--inter);color:rgba(238,236,246,.82)}
+  .lh-desc{font:400 13px/1.25 var(--inter);color:var(--li);margin-left:4px}
+  .lh-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lh-act{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:6px 12px;border:1px solid rgba(238,236,246,.32);
+    color:#fff;text-decoration:none;font:500 12.5px/1.1 var(--inter);
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .lh-act:hover{background:var(--li);color:var(--pl);border-color:var(--li)}
+  .lh-act.is-primary{background:var(--li);color:var(--pl);border-color:var(--li);font-weight:600}
+  .lh-act.is-primary:hover{background:#fff;border-color:#fff}
+  .lh-rows{display:flex;flex-direction:column;gap:6px}
+  .lh-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .lh-grp{
+    font:600 10.5px/1 var(--inter);letter-spacing:.08em;text-transform:uppercase;
+    color:rgba(238,236,246,.56);margin-right:4px;min-width:68px;
+  }
+  .lh-tab{
+    appearance:none;border:1px solid rgba(238,236,246,.22);background:rgba(255,255,255,.06);
+    color:#fff;padding:6px 11px;cursor:pointer;
+    font:500 12.5px/1.15 var(--inter);border-radius:0;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .lh-tab:hover{background:rgba(238,236,246,.18);border-color:rgba(238,236,246,.5)}
+  .lh-tab.is-active{
+    background:var(--li);color:var(--pl);border-color:var(--li);font-weight:600;
+  }
+  .lh-stage{flex:1 1 auto;position:relative;background:#fff;min-height:0}
+  .lh-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+  @media(max-width:780px){
+    .lh-bar{padding:10px 12px 8px}
+    .lh-desc{display:none}
+    .lh-grp{display:none}
+    .lh-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+    .lh-tab{flex:none;white-space:nowrap}
+  }
+</style>
+<link rel="alternate" hreflang="ru" href="/labs/"><link rel="alternate" hreflang="en" href="/en/labs/"></head>
+<body>
+<div class="lh-shell">
+  <header class="lh-bar">
+    <div class="lh-top">
+      <div class="lh-brand">
+        <a class="lh-logo" href="/"><span class="lh-dot"></span>REIKA</a>
+        <span class="lh-title">Все лаборатории и конфигураторы</span>
+        <span class="lh-desc" data-lh-current-desc>· Фокус (B/D/D1/D3), Услуги (A/C/D/D1/B3), Схемы «От общей цели»</span>
+      </div>
+      <div class="lh-actions">
+        <a class="lh-act" href="/scheme-lab/" target="_blank" rel="noopener" data-lh-open>Открыть отдельно ↗</a>
+        <a class="lh-act is-primary" href="/">На сайт ↗</a>
+      </div>
+    </div>
+    <div class="lh-rows">
+      <div class="lh-row" role="tablist" aria-label="Основные лаборатории">
+        <span class="lh-grp">Основное</span>
+        <button type="button" class="lh-tab is-active" data-lh-slug="scheme-lab" data-lh-url="/scheme-lab/" data-lh-desc="Фокус (B/D/D1/D3), Услуги (A/C/D/D1/B3), Схемы «От общей цели»" aria-pressed="true">Данины блоки</button><button type="button" class="lh-tab" data-lh-slug="animations-lab" data-lh-url="/animations-lab/" data-lh-desc="Конфигуратор анимаций элементов и переходов" aria-pressed="false">Анимации (для Лии)</button><button type="button" class="lh-tab" data-lh-slug="cards-lab" data-lh-url="/cards-lab/" data-lh-desc="Варианты карточек проектов, Редакции и связок" aria-pressed="false">Карточки и связки</button><button type="button" class="lh-tab" data-lh-slug="motion" data-lh-url="/motion/" data-lh-desc="Все анимации и интерактивы РЕЙКИ" aria-pressed="false">Витрина интерактивов</button><button type="button" class="lh-tab" data-lh-slug="link-lab" data-lh-url="/link-lab/" data-lh-desc="Варианты подчёркивания, маркера и бусины" aria-pressed="false">Ссылки и маркер</button>
+      </div>
+      <div class="lh-row" role="tablist" aria-label="Остальные лаборатории">
+        <span class="lh-grp">Ещё</span>
+        <button type="button" class="lh-tab" data-lh-slug="awards-lab" data-lh-url="/awards-lab/" data-lh-desc="4 варианта подачи грамот и премий" aria-pressed="false">Награды и грамоты</button><button type="button" class="lh-tab" data-lh-slug="projects-lab" data-lh-url="/projects-lab/" data-lh-desc="3 варианта шапки блока «Проекты»" aria-pressed="false">Шапка «Проекты»</button><button type="button" class="lh-tab" data-lh-slug="reviews-lab" data-lh-url="/reviews-lab/" data-lh-desc="Сравнение 2 вариантов отзывов" aria-pressed="false">Отзывы жителей</button><button type="button" class="lh-tab" data-lh-slug="season-lab" data-lh-url="/season-lab/" data-lh-desc="Конфигуратор новогодних снежинок" aria-pressed="false">Сезонный снег</button><button type="button" class="lh-tab" data-lh-slug="text-lab" data-lh-url="/text-lab/" data-lh-desc="Варианты текста под заголовком и слоганов" aria-pressed="false">Тексты и слоганы</button><button type="button" class="lh-tab" data-lh-slug="header-lab" data-lh-url="/header-lab/" data-lh-desc="Варианты пунктов навигации" aria-pressed="false">Названия в шапке</button>
+      </div>
+    </div>
+  </header>
+  <main class="lh-stage">
+    <iframe class="lh-frame" data-lh-frame src="/scheme-lab/" title="Лаборатория РЕЙКИ"></iframe>
+  </main>
+</div>
+<script>
+(()=>{
+  const tabs=[...document.querySelectorAll('[data-lh-slug]')];
+  const frame=document.querySelector('[data-lh-frame]');
+  const openBtn=document.querySelector('[data-lh-open]');
+  const descEl=document.querySelector('[data-lh-current-desc]');
+  const pick=(slug,push)=>{
+    const t=tabs.find(b=>b.dataset.lhSlug===slug)||tabs[0];
+    if(!t)return;
+    tabs.forEach(b=>{const on=b===t;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
+    if(frame.getAttribute('src')!==t.dataset.lhUrl)frame.setAttribute('src',t.dataset.lhUrl);
+    if(openBtn)openBtn.href=t.dataset.lhUrl;
+    if(descEl)descEl.textContent='· '+t.dataset.lhDesc;
+    if(push)history.replaceState(null,'','#'+t.dataset.lhSlug);
+  };
+  tabs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.lhSlug,true)));
+  const h=location.hash.replace('#','');
+  if(h)pick(h,false);
+  addEventListener('hashchange',()=>{const nh=location.hash.replace('#','');if(nh)pick(nh,false);});
+})();
+</script>
+</body>
+</html>
