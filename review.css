@@ -158,8 +158,8 @@ html[lang=en] .atlas-source[open] summary span+span:after{content:'Close'}
 @media(any-pointer:coarse){.mast .locale{--lang-size:44px}}
 
 /* Team portraits on the About page */
-.team-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:-10px 0 28px}
-.team-intro p{flex:1 1 320px;max-width:none;color:var(--stone);font-size:16px;line-height:1.52;margin:0}
+.team-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 36px;margin:4px 0 32px}
+.team-intro p{flex:0 1 66ch;max-width:66ch;padding:16px 22px;background:#fff;border-left:3px solid var(--li);color:var(--ri);margin:0}
 .team-shuffle{padding:7px 14px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--pl);font:500 14px/1.2 var(--inter);transition:border-color .18s,background .18s}
 .team-shuffle:hover,.team-shuffle:focus-visible{border-color:var(--pl);background:var(--li)}
 .people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;margin-bottom:36px}
@@ -2395,7 +2395,7 @@ a.marquee-logo:is(:hover,:focus-visible) img{
   line-height: 1.04!important;
   letter-spacing: -.028em!important;
 }
-.sectiontop h2, .coop-hub-grid h2, .partner-top h2, .about-join h2{
+.sectiontop h2, .coop-hub-grid h2, .partner-top h2, .about-join h2, .srv-a-head h2, .fd-head h2, .a2-head h2{
   font-size: var(--t-h2)!important;
   line-height: 1.12!important;
   letter-spacing: -.022em!important;
@@ -2408,6 +2408,7 @@ a.marquee-logo:is(:hover,:focus-visible) img{
 .coop-hub-grid p,
 .about-copy p:not(.about-lead),
 .about-team-lead p,
+.team-intro p,
 .about-join p,
 .pagehead > p{
   font-size: var(--t-body)!important;
@@ -2415,7 +2416,6 @@ a.marquee-logo:is(:hover,:focus-visible) img{
 }
 .coop-hero figcaption,
 .about-routine figcaption,
-.team-intro p,
 .med-caption,
 .sl-note{
   font-size: var(--t-cap)!important;
