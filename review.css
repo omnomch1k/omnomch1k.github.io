@@ -3832,3 +3832,57 @@ button.rk-ly-ico:hover{transform:translateY(-2px)}
   .fd-card{grid-template-columns:1fr}
   .fd-metrics{grid-template-columns:1fr;gap:10px}
 }
+
+/* v25.3 · Unified Site-Wide Section Rhythm — zero horizontal divider hairlines between blocks, balanced consistent spacing */
+:root{
+  --sec-pad: clamp(40px, 4.6vw, 68px);
+  --sec-pad-tint: clamp(48px, 5.4vw, 80px);
+}
+.section{
+  padding-block: var(--sec-pad);
+}
+.section + .section,
+.coop-hub-clean,
+.coop-quote-pause,
+.rk-reviews-sec,
+.other-projects-sec,
+.shgp-part-sec,
+.shgp-viz-sec,
+.shgp-real-sec,
+.shgp-fabric-sec,
+.about-close,
+.about-pillars-grid,
+.edition main > section,
+.edition main > section + section{
+  border-top: 0!important;
+  border-bottom: 0!important;
+}
+/* Prevent double vertical gaps when two white sections stack directly */
+.edition main > .section + .section,
+.edition main > section:not(.tint) + section:not(.tint) > .section,
+.edition main > .section + section:not(.tint){
+  padding-top: clamp(24px, 2.8vw, 44px)!important;
+}
+.edition main > section.tint .section{
+  padding-block: var(--sec-pad-tint)!important;
+}
+.edition main > section.tint{
+  margin-block: clamp(16px, 2vw, 32px);
+}
+.pagehead{
+  padding-top: clamp(32px, 4vw, 56px)!important;
+  padding-bottom: clamp(20px, 2.6vw, 36px)!important;
+}
+.coop-hub-clean .section{
+  padding-block: var(--sec-pad)!important;
+}
+.coop-quote-pause{
+  padding-block: clamp(28px, 3.2vw, 44px)!important;
+}
+.rk-reviews-sec,
+.other-projects-sec,
+.shgp-part-sec,
+.shgp-viz-sec,
+.shgp-real-sec{
+  padding-block: var(--sec-pad)!important;
+}
