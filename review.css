@@ -4287,3 +4287,4 @@ body.legacy #content .shgp-q blockquote,
   overflow-y: auto;
 }
 .srv-a-card.is-accent .srv-a-list li{ color: rgba(238, 236, 246, .92); }
+.pagehead h1{ max-width: none!important; }
