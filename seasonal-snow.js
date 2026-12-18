@@ -33,55 +33,103 @@
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  // Pre-render 3 crisp pure-white snowflake sprites offscreen (60fps zero-lag + clean frosty ice halo on white backgrounds!)
-  const makeCrystalSprite = (sz, detailed) => {
+  // Pre-render 4 bespoke REIKA hand-drawn chalk snowflake sprites (distinct from generic unicode snowflakes!)
+  const makeRng = (seed) => () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const chalkStroke = (g, x1, y1, x2, y2, w, rng) => {
+    const dx = x2 - x1, dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    const steps = Math.max(8, Math.ceil(dist * 1.45));
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const taper = 1 - Math.abs(t - 0.5) * 0.45;
+      const x = x1 + dx * t + (rng() - 0.5) * w * 0.42;
+      const y = y1 + dy * t + (rng() - 0.5) * w * 0.42;
+      const r = Math.max(0.55, w * 0.52 * taper * (0.72 + rng() * 0.55));
+      g.globalAlpha = 0.68 + rng() * 0.32;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+      if (rng() < 0.45) {
+        g.globalAlpha = 0.35 + rng() * 0.35;
+        g.beginPath();
+        g.arc(x + (rng() - 0.5) * w * 0.9, y + (rng() - 0.5) * w * 0.9, r * 0.55, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    g.globalAlpha = 1;
+  };
+  const chalkDot = (g, cx, cy, rad, rng) => {
+    const grains = Math.max(10, Math.round(rad * 6));
+    for (let i = 0; i < grains; i++) {
+      const a = rng() * Math.PI * 2;
+      const d = Math.sqrt(rng()) * rad;
+      g.globalAlpha = 0.5 + rng() * 0.5;
+      g.beginPath();
+      g.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, Math.max(0.55, rad * (0.24 + rng() * 0.28)), 0, Math.PI * 2);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+  };
+
+  const makeChalkSprite = (kind, sz, seed) => {
+    const rng = makeRng(seed);
     const c = document.createElement('canvas');
-    const pad = 8, s = sz + pad * 2;
+    const pad = 10, s = sz + pad * 2;
     c.width = s * 2; c.height = s * 2;
     const g = c.getContext('2d');
     g.scale(2, 2);
     g.translate(s / 2, s / 2);
-    // Crisp frosty-sky shadow halo so pure white snowflakes read cleanly on BOTH dark Hero AND white margins (never grey/dirty!)
-    g.shadowColor = 'rgba(130, 175, 225, 0.55)';
+    // Clean frosty halo so hand-drawn white chalk flakes read softly on BOTH dark photos & white margins
+    g.shadowColor = 'rgba(115, 165, 220, 0.48)';
     g.shadowBlur = 4;
-    g.strokeStyle = '#ffffff';
     g.fillStyle = '#ffffff';
-    g.lineCap = 'round';
-    const arm = sz * 0.46;
-    if (detailed) {
-      g.lineWidth = Math.max(1.3, sz * 0.085);
-      for (let i = 0; i < 6; i++) {
-        g.beginPath();
-        g.moveTo(0, 0);
-        g.lineTo(0, -arm);
-        g.moveTo(0, -arm * 0.55);
-        g.lineTo(-arm * 0.24, -arm * 0.78);
-        g.moveTo(0, -arm * 0.55);
-        g.lineTo(arm * 0.24, -arm * 0.78);
-        g.stroke();
-        g.rotate(Math.PI / 3);
+    const arm = sz * 0.45;
+    const w = Math.max(1.5, sz * 0.095);
+
+    if (kind === 'reika-star') {
+      // 8-ray organic REIKA chalk star (sibling of Hero star)
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4 + (rng() - 0.5) * 0.12;
+        const len = arm * (i % 2 === 0 ? (0.9 + rng() * 0.16) : (0.64 + rng() * 0.16));
+        chalkStroke(g, 0, 0, Math.cos(a) * len, Math.sin(a) * len, w * 0.95, rng);
       }
-      g.beginPath();
-      g.arc(0, 0, Math.max(1.4, sz * 0.08), 0, Math.PI * 2);
-      g.fill();
+      chalkDot(g, 0, 0, w * 1.15, rng);
+    } else if (kind === 'bead-flake') {
+      // 6-ray hand-drawn chalk snowflake with signature REIKA dots at tips
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3 + (rng() - 0.5) * 0.08;
+        const len = arm * (0.86 + rng() * 0.16);
+        const ex = Math.cos(a) * len, ey = Math.sin(a) * len;
+        chalkStroke(g, 0, 0, ex, ey, w * 0.85, rng);
+        chalkDot(g, ex, ey, w * 0.88, rng);
+      }
+      chalkDot(g, 0, 0, w * 1.05, rng);
+    } else if (kind === 'spark') {
+      // Delicate 4+4 chalk spark crystal
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2 + (rng() - 0.5) * 0.1;
+        const len = arm * (0.92 + rng() * 0.14);
+        chalkStroke(g, 0, 0, Math.cos(a) * len, Math.sin(a) * len, w * 0.9, rng);
+        const a2 = a + Math.PI / 4 + (rng() - 0.5) * 0.1;
+        const len2 = arm * (0.48 + rng() * 0.12);
+        chalkStroke(g, 0, 0, Math.cos(a2) * len2, Math.sin(a2) * len2, w * 0.72, rng);
+      }
+      chalkDot(g, 0, 0, w * 0.95, rng);
     } else {
-      // Soft fresh snow puff (pure white core + airy halo)
-      const rad = g.createRadialGradient(0, 0, 0, 0, 0, arm);
-      rad.addColorStop(0, 'rgba(255,255,255,1)');
-      rad.addColorStop(0.55, 'rgba(244,249,255,0.92)');
-      rad.addColorStop(1, 'rgba(210,230,252,0)');
-      g.fillStyle = rad;
-      g.beginPath();
-      g.arc(0, 0, arm, 0, Math.PI * 2);
-      g.fill();
+      // Hand-drawn chalk snow dot / speck for airy depth
+      chalkDot(g, 0, 0, arm * 0.62, rng);
     }
     return c;
   };
 
   const builtinSprites = [
-    makeCrystalSprite(22, true),   // crisp detailed 6-branch snowflake
-    makeCrystalSprite(15, true),   // medium snowflake
-    makeCrystalSprite(14, false),  // soft pure-white snow puff
+    makeChalkSprite('reika-star', 24, 101),  // 8-ray REIKA chalk star
+    makeChalkSprite('bead-flake', 22, 207),  // 6-ray chalk flake with dot tips
+    makeChalkSprite('spark', 19, 313),       // 4+4 chalk spark crystal
+    makeChalkSprite('dot', 14, 419),         // textured chalk snow dot
   ];
 
   const customSprites = [];
@@ -98,8 +146,8 @@
   const makeFlake = (randomY) => {
     // 3 parallax depth layers: 0.35 (distant slow) .. 1.0 (foreground rich)
     const depth = 0.35 + Math.random() * 0.65;
-    const isCrystal = Math.random() < (depth > 0.6 ? 0.58 : 0.32);
-    const baseSize = (isCrystal ? (10 + depth * 14) : (6 + depth * 9)) * cfg.size;
+    const isCrystal = Math.random() < (depth > 0.58 ? 0.62 : 0.35);
+    const baseSize = (isCrystal ? (11 + depth * 15) : (6 + depth * 8)) * cfg.size;
     return {
       x: Math.random() * W,
       y: randomY ? Math.random() * H : -24 - Math.random() * 140,
@@ -112,8 +160,8 @@
       swayAmp: 0.45 + depth * 0.95,
       rot: Math.random() * Math.PI * 2,
       rotSpeed: (Math.random() - 0.5) * 0.026 * depth,
-      alpha: 0.55 + depth * 0.42,
-      spriteIdx: isCrystal ? (depth > 0.72 ? 0 : 1) : 2,
+      alpha: 0.58 + depth * 0.40,
+      spriteIdx: isCrystal ? Math.floor(Math.random() * 3) : 3,
       gustX: 0,
       gustY: 0,
       spinBoost: 0,
