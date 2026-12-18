@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+  <rect width="420" height="240" fill="#EEECF6"/>
+  <!-- Seamless botanical-geometric tile in REIKA brand colors (#40313D plum, #D1E34B lime, #FFFFFF) -->
+  <!-- Tile center flower (large, 2.5-3x scale) -->
+  <g transform="translate(210 120)">
+    <g fill="#40313D" opacity="0.13">
+      <ellipse rx="24" ry="54" transform="rotate(0) translate(0 -38)"/>
+      <ellipse rx="24" ry="54" transform="rotate(60) translate(0 -38)"/>
+      <ellipse rx="24" ry="54" transform="rotate(120) translate(0 -38)"/>
+      <ellipse rx="24" ry="54" transform="rotate(180) translate(0 -38)"/>
+      <ellipse rx="24" ry="54" transform="rotate(240) translate(0 -38)"/>
+      <ellipse rx="24" ry="54" transform="rotate(300) translate(0 -38)"/>
+    </g>
+    <circle r="22" fill="#D1E34B"/>
+    <circle r="8" fill="#40313D"/>
+  </g>
+  <!-- Corner flowers (mirrored across all 4 corners for exact seamless tiling) -->
+  <g fill="#40313D" opacity="0.16">
+    <!-- Top-left -->
+    <g transform="translate(0 0)">
+      <ellipse rx="22" ry="48" transform="rotate(30) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(90) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(150) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(210) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(270) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(330) translate(0 -34)"/>
+      <circle r="18" fill="#D1E34B" opacity="1"/>
+    </g>
+    <!-- Top-right -->
+    <g transform="translate(420 0)">
+      <ellipse rx="22" ry="48" transform="rotate(30) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(90) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(150) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(210) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(270) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(330) translate(0 -34)"/>
+      <circle r="18" fill="#D1E34B" opacity="1"/>
+    </g>
+    <!-- Bottom-left -->
+    <g transform="translate(0 240)">
+      <ellipse rx="22" ry="48" transform="rotate(30) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(90) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(150) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(210) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(270) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(330) translate(0 -34)"/>
+      <circle r="18" fill="#D1E34B" opacity="1"/>
+    </g>
+    <!-- Bottom-right -->
+    <g transform="translate(420 240)">
+      <ellipse rx="22" ry="48" transform="rotate(30) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(90) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(150) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(210) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(270) translate(0 -34)"/>
+      <ellipse rx="22" ry="48" transform="rotate(330) translate(0 -34)"/>
+      <circle r="18" fill="#D1E34B" opacity="1"/>
+    </g>
+  </g>
+  <!-- Crisp brand lime leaves / sparks in negative space -->
+  <g fill="#D1E34B" opacity="0.65">
+    <path d="M105 52 C118 52 126 60 126 73 C113 73 105 65 105 52 Z"/>
+    <path d="M315 188 C302 188 294 180 294 167 C307 167 315 175 315 188 Z"/>
+    <path d="M315 52 C315 65 307 73 294 73 C294 60 302 52 315 52 Z"/>
+    <path d="M105 188 C105 175 113 167 126 167 C126 180 118 188 105 188 Z"/>
+  </g>
+  <g fill="#40313D" opacity="0.22">
+    <circle cx="105" cy="120" r="6"/>
+    <circle cx="315" cy="120" r="6"/>
+    <circle cx="210" cy="0" r="6"/>
+    <circle cx="210" cy="240" r="6"/>
+  </g>
+</svg>

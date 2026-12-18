@@ -4155,3 +4155,135 @@ body.legacy #content .shgp-q blockquote,
 .foot .footer-address strong, .foot .netstrip strong{
   display: block; margin: 0 0 10px!important; line-height: 1.2!important;
 }
+
+/* ==========================================================================
+   v25.6 · PACKS 2, 3 & 4 (About Intro, Article Template, Seamless Pattern,
+           Cooperation 2-col Partners, Highlighted Alt-Formats, Non-jumping Services)
+   ========================================================================== */
+
+/* Pack 2A: About intro grid with returning brand graphic symbol */
+.about-lead-col{
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+}
+.about-intro-sym{
+  align-self: flex-start; margin-top: 4px;
+}
+
+/* Pack 2B: Minimalist Editorial Article Template with Sticky Parallel-Scroll Theses */
+.ja-v2 .ja-head{ max-width: 78ch; margin-bottom: clamp(22px, 3vw, 36px); }
+.ja-v2 .ja-hero-fig{ margin: 0 0 clamp(32px, 4vw, 52px); width: 100%; }
+.ja-v2 .ja-hero-fig img{
+  display: block; width: 100%; max-height: min(64vh, 580px);
+  object-fit: cover; border-radius: 0!important;
+}
+.ja-v2 .ja-hero-fig figcaption,
+.ja-v2 .ja-fig-break figcaption{
+  margin-top: 10px; font: 400 13.5px/1.45 var(--inter); color: var(--stone);
+}
+.ja-split{
+  display: grid; grid-template-columns: minmax(220px, .34fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 72px); align-items: start;
+}
+.ja-rail{ position: sticky; top: 104px; }
+.ja-rail-box{
+  padding: 20px 22px; background: var(--lav); border-top: 3px solid var(--li);
+}
+.ja-rail-label{
+  display: block; font: 600 11.5px/1 var(--inter); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--pl); margin-bottom: 10px;
+}
+.ja-rail-deck{
+  margin: 0 0 16px; font: 450 14px/1.48 var(--inter); color: var(--ri);
+}
+.ja-theses{ display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--hair); padding-top: 12px; }
+.ja-thesis-item{
+  display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: baseline;
+  padding: 6px 8px; text-decoration: none; color: var(--stone);
+  font: 450 13.5px/1.35 var(--inter); border-left: 2px solid transparent;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.ja-thesis-item:hover{ color: var(--ri); background: rgba(255,255,255,.55); }
+.ja-thesis-item.is-active{
+  color: var(--pl); font-weight: 600; border-left-color: var(--li); background: #fff;
+}
+.ja-thesis-num{ font: 600 11.5px/1 var(--inter); color: var(--pl); opacity: .65; }
+.ja-body{ max-width: 66ch; }
+.ja-body section + section{ margin-top: clamp(28px, 3.4vw, 44px); }
+.ja-body .ja-fig-break{ margin: clamp(28px, 3.6vw, 48px) 0; }
+.ja-body .ja-fig-break img{ display: block; width: 100%; height: auto; border-radius: 0!important; }
+@media(max-width: 860px){
+  .ja-split{ grid-template-columns: 1fr; gap: 28px; }
+  .ja-rail{ position: static; }
+}
+
+/* Pack 3: Seamless large-scale botanical pattern in REIKA brand colors (2.5-3x scale) */
+.pattern{
+  height: clamp(140px, 16vw, 220px)!important;
+  background: #eeecf6 url('/assets/park/pattern-reika-seamless.svg') center / 420px auto repeat!important;
+  border-top: 1px solid var(--hair);
+}
+
+/* Pack 4A: Cooperation Partners — 2-column editorial layout (distinct from 3-col projects) */
+.partner-grid-v2{
+  display: grid!important;
+  grid-template-columns: repeat(2, minmax(0, 1fr))!important;
+  gap: clamp(16px, 2vw, 24px)!important;
+}
+@media(max-width: 780px){
+  .partner-grid-v2{ grid-template-columns: 1fr!important; }
+}
+/* Pack 4B: Prominent clickable accent for "Нестандартные форматы и стажировки" */
+.partner-alt-trigger{
+  display: inline-flex!important; align-items: center; gap: 8px;
+  border: 1.5px solid var(--li)!important;
+  background: rgba(209, 227, 75, .20)!important;
+  color: var(--pl)!important; font-weight: 600!important;
+  transition: background .22s ease, transform .22s cubic-bezier(.22,1,.36,1), border-color .22s ease!important;
+}
+.partner-alt-trigger:hover{
+  background: var(--li)!important; transform: translateY(-1px);
+}
+.partner-alt-trigger.is-active{
+  background: var(--pl)!important; color: var(--li)!important; border-color: var(--pl)!important;
+}
+.partner-alt-star{
+  display: inline-block; font-size: 16px; line-height: 1; color: var(--pl);
+  transition: transform .36s cubic-bezier(.22,1,.36,1);
+}
+.partner-alt-trigger.is-active .partner-alt-star{ color: var(--li); transform: rotate(90deg); }
+.partner-alt-trigger:hover .partner-alt-star{ transform: rotate(90deg) scale(1.15); }
+
+/* Pack 4C: Non-jumping Services drawer — smooth curtain sliding up over the card photo (0px height jump) */
+.srv-a-media{
+  position: relative; overflow: hidden; margin-bottom: 14px;
+}
+.srv-a-media .srv-a-pic{
+  margin: 0!important; aspect-ratio: 16/10; overflow: hidden;
+}
+.srv-a-media .srv-a-drawer{
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  background: rgba(255, 255, 255, .96);
+  border-top: 2px solid var(--li);
+  max-height: 40px;
+  overflow: hidden;
+  transition: max-height 420ms cubic-bezier(.22,1,.36,1), background 240ms ease!important;
+}
+.srv-a-card.is-accent .srv-a-media .srv-a-drawer{
+  background: rgba(64, 49, 61, .95); color: #fff;
+}
+.srv-a-media .srv-a-cue{
+  padding: 10px 14px!important; margin: 0!important;
+  border-top: 0!important; cursor: pointer;
+}
+.srv-a-media .srv-a-scroll{
+  max-height: none!important; opacity: 1!important;
+  overflow-y: auto; padding: 0 14px 14px!important;
+  max-height: calc(100% - 40px)!important;
+}
+.srv-a-card:hover .srv-a-media .srv-a-drawer,
+.srv-a-card:focus-within .srv-a-media .srv-a-drawer,
+.srv-a-card.is-open .srv-a-media .srv-a-drawer{
+  max-height: 100%!important; height: 100%;
+  overflow-y: auto;
+}
+.srv-a-card.is-accent .srv-a-list li{ color: rgba(238, 236, 246, .92); }
