@@ -2382,10 +2382,11 @@ a.marquee-logo:is(:hover,:focus-visible) img{
 }
 
 
-/* v24.3 · Strict 5-step global typography scale (zero random per-block font sizes) */
+/* v25.9 · Official 6-step modular typography scale (~×1.3 progression) */
 :root{
   --t-h1: clamp(38px, 4.4vw, 64px);
   --t-h2: clamp(28px, 2.8vw, 42px);
+  --t-feature: clamp(24px, 2vw, 30px);
   --t-h3: clamp(19px, 1.45vw, 22px);
   --t-body: 17px;
   --t-cap: 13.5px;
@@ -4478,9 +4479,22 @@ body.legacy #content .shgp-q blockquote,
 }
 
 /* ==========================================================================
-   v25.8 · STRICT 5-STEP TYPOGRAPHY UNIFICATION ACROSS ALL SITE BLOCKS
-   Tokens: --t-h1 | --t-h2 | --t-h3 | --t-body (17px/1.56) | --t-cap (13.5px/1.4)
+   v25.9 · STRICT 6-STEP TYPOGRAPHY UNIFICATION ACROSS ALL SITE BLOCKS
+   Tokens: --t-h1 | --t-h2 | --t-feature (24-30px) | --t-h3 (19-22px) | --t-body (17px/1.56) | --t-cap (13.5px/1.42)
    ========================================================================== */
+
+/* 0. Editorial Feature / Sub-chapter titles -> strict --t-feature (clamp(24px, 2vw, 30px)) */
+.fd-stage-title,
+.ed-spread-body h3,
+.editorial-bento .is-plum-card h3,
+.editorial-bento .is-lime-card h3,
+.journal-article .ja-body section h2,
+.journal-copy h2{
+  font-family: var(--inter)!important;
+  font-size: var(--t-feature)!important;
+  line-height: 1.16!important;
+  letter-spacing: -.022em!important;
+}
 
 /* 1. ALL H3 / Card & Block Subheadings -> strict --t-h3 */
 .about-pillar-col .about-sub,
@@ -4489,11 +4503,22 @@ body.legacy #content .shgp-q blockquote,
 .a2-card-body h3,
 .rk-ly-card h3,
 .srv-a-card h3,
-.srv-a-shelf-head strong{
+.srv-a-shelf-head strong,
+.editorial-bento .editorial-entry .issue-clean-card h3{
   font-family: var(--inter)!important;
   font-size: var(--t-h3)!important;
   line-height: 1.22!important;
   letter-spacing: -.016em!important;
+}
+
+/* Switcher list titles (Focus right cards, Awards rows) -> bold --t-body (17px) */
+.fd-card-body > strong,
+.aw-name{
+  font-family: var(--inter)!important;
+  font-size: var(--t-body)!important;
+  font-weight: 560!important;
+  line-height: 1.28!important;
+  letter-spacing: -.01em!important;
 }
 
 /* 2. ALL Body paragraphs, leads, descriptions, team intro, scope lists -> strict --t-body (17px / 1.56) */
@@ -4507,6 +4532,7 @@ body.legacy #content .shgp-q blockquote,
 .about-join-body p,
 .fd-head p,
 .fd-stage-desc,
+.ed-spread-deck,
 .partner-card p,
 .a2-sub,
 .a2-card-body p,
@@ -4517,14 +4543,14 @@ body.legacy #content .shgp-q blockquote,
 .srv-a-lead,
 .srv-a-shelf-list li,
 .srv-a-foot p,
-.aw-name{
+.journal-copy p{
   font-family: var(--inter)!important;
   font-size: var(--t-body)!important;
   line-height: 1.56!important;
   letter-spacing: 0!important;
 }
 
-/* 3. ALL Captions, metadata, dates, years, card summaries -> strict --t-cap (13.5px / 1.4) */
+/* 3. ALL Captions, metadata, dates, years, card summaries -> strict --t-cap (13.5px / 1.42) */
 .fd-meta,
 .fd-card-p,
 .fd-met span,
@@ -4535,7 +4561,9 @@ body.legacy #content .shgp-q blockquote,
 .a2-roles-lbl,
 .rk-ly-fin small,
 .ja-rail-deck,
-.ja-thesis-item{
+.ja-thesis-item,
+.ja-hero-fig figcaption,
+.ja-fig-break figcaption{
   font-family: var(--inter)!important;
   font-size: var(--t-cap)!important;
   line-height: 1.42!important;
