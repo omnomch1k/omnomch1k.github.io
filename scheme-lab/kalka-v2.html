@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 концепции блока «Калька» — РЕЙКА</title>
+<link rel="icon" href="/assets/favicon.svg?v=2">
+<link rel="stylesheet" href="/tokens/fonts.css">
+<style>
+  :root{
+    --pl:#40313D;--li:#D1E34B;--lav:#EEECF6;--ri:#312930;--stone:#6E666D;--hair:#DDD9E2;
+    --inter:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ri);font-family:var(--inter);line-height:1.5}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+  .top{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--hair);padding:14px 0;
+  }
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .top h1{margin:0;font:600 18px/1.2 var(--inter);letter-spacing:-.015em}
+  .top p{margin:3px 0 0;font:400 13.5px/1.3 var(--inter);color:var(--stone)}
+  .switcher{display:flex;gap:8px;flex-wrap:wrap}
+  .sw-btn{
+    appearance:none;border:1px solid var(--hair);background:#fff;color:var(--ri);
+    padding:8px 16px;border-radius:999px;cursor:pointer;
+    font:500 13.5px/1.1 var(--inter);transition:all .18s ease;
+  }
+  .sw-btn:hover{border-color:var(--pl);background:var(--lav)}
+  .sw-btn.is-active{background:var(--pl);color:#fff;border-color:var(--pl)}
+  .sec{padding:clamp(34px,4.5vw,58px) 0}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:32px}
+  .sec-tag{
+    display:inline-block;padding:5px 10px;background:var(--li);color:var(--pl);
+    font:600 11.5px/1 var(--inter);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;
+  }
+  .sec-head h2{margin:0;font:600 clamp(26px,2.6vw,38px)/1.12 var(--inter);letter-spacing:-.022em}
+  .sec-head p{margin:0;font:400 17px/1.55 var(--inter);color:var(--stone);max-width:56ch}
+  .panel[hidden]{display:none!important}
+
+  /* ===================== CONCEPT 1: ARCHITECTURAL BOARD ===================== */
+  .c1-grid{display:grid;grid-template-columns:minmax(300px,.40fr) minmax(0,.60fr);gap:24px;align-items:stretch}
+  .c1-list{display:flex;flex-direction:column;gap:8px}
+  .c1-item{
+    appearance:none;text-align:left;width:100%;border:0;border-left:3px solid transparent;
+    background:var(--lav);padding:15px 18px;cursor:pointer;font-family:var(--inter);
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .c1-item:hover{background:#e4e0f0}
+  .c1-item.is-active{background:var(--pl);color:#fff;border-left-color:var(--li)}
+  .c1-item-top{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+  .c1-num{font:600 12px/1 var(--inter);color:var(--pl);opacity:.6}
+  .c1-item.is-active .c1-num{color:var(--li);opacity:1}
+  .c1-item strong{font:600 17px/1.2 var(--inter)}
+  .c1-item p{margin:4px 0 0;font:400 13.5px/1.42 var(--inter);color:var(--stone)}
+  .c1-item.is-active p{color:rgba(238,236,246,.86)}
+  .c1-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .c1-tags span{
+    padding:4px 9px;border-radius:999px;background:#fff;color:var(--pl);
+    font:500 11.5px/1 var(--inter);
+  }
+  .c1-item.is-active .c1-tags span{background:rgba(255,255,255,.15);color:#fff}
+  .c1-all-btn{
+    margin-top:6px;appearance:none;border:0;border-radius:999px;cursor:pointer;
+    background:var(--li);color:var(--pl);padding:12px 20px;font:600 14px/1.1 var(--inter);
+    transition:background .18s ease;align-self:flex-start;
+  }
+  .c1-all-btn:hover{background:#c5d83b}
+  .c1-all-btn.is-all{background:var(--pl);color:var(--li)}
+
+  .c1-board{
+    background:var(--lav);border-top:3px solid var(--li);padding:20px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  }
+  .c1-board-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .c1-board-top b{font:600 15px/1.2 var(--inter);color:var(--pl)}
+  .c1-board-top span{font:400 13px/1.2 var(--inter);color:var(--stone)}
+  .c1-svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--hair)}
+  .c1-layer{transition:opacity .32s cubic-bezier(.22,1,.36,1)}
+  .c1-note{
+    padding:12px 16px;background:#fff;border-left:3px solid var(--li);
+    font:400 14px/1.45 var(--inter);color:var(--ri);min-height:48px;
+  }
+
+  /* ===================== CONCEPT 2: 3D STACKED TRACING PAPER ===================== */
+  .c2-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+  .c2-toggle{
+    appearance:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;
+    background:var(--pl);color:#fff;font:500 14px/1.1 var(--inter);transition:background .18s ease;
+  }
+  .c2-toggle:hover{background:var(--li);color:var(--pl)}
+  .c2-stage{
+    position:relative;background:var(--lav);border-top:3px solid var(--li);
+    padding:36px 28px;display:grid;grid-template-columns:1fr minmax(280px,460px) 1fr;
+    gap:24px;align-items:center;min-height:460px;overflow:hidden;
+  }
+  .c2-col{display:flex;flex-direction:column;gap:10px}
+  .c2-callout{
+    appearance:none;text-align:left;width:100%;border:0;background:rgba(255,255,255,.72);
+    padding:12px 14px;cursor:pointer;border-left:3px solid transparent;transition:all .22s ease;
+    font-family:var(--inter);
+  }
+  .c2-callout:hover{background:#fff}
+  .c2-callout.is-active{background:#fff;border-left-color:var(--li);box-shadow:0 8px 24px rgba(64,49,61,.08)}
+  .c2-callout small{display:block;font:600 11px/1 var(--inter);letter-spacing:.06em;text-transform:uppercase;color:var(--stone);margin-bottom:5px}
+  .c2-callout strong{display:block;font:600 15px/1.2 var(--inter);color:var(--ri)}
+  .c2-callout span{display:block;font:400 13px/1.38 var(--inter);color:var(--stone);margin-top:3px}
+  .c2-stack{
+    position:relative;height:390px;display:flex;align-items:center;justify-content:center;
+    perspective:1200px;
+  }
+  .c2-sheet{
+    position:absolute;width:290px;height:186px;border:1.5px solid rgba(64,49,61,.42);
+    background:rgba(255,255,255,.86);cursor:pointer;
+    transform-style:preserve-3d;
+    display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;
+    transition:transform .52s cubic-bezier(.22,1,.36,1),opacity .32s ease,background .28s ease,border-color .28s ease,box-shadow .32s ease;
+    box-shadow:0 10px 24px rgba(64,49,61,.07);
+  }
+  .c2-sheet.is-active{
+    background:#fff!important;border:2px solid var(--pl)!important;
+    box-shadow:0 22px 42px rgba(64,49,61,.18);z-index:10!important;
+  }
+  .c2-sheet-lbl{font:600 12px/1 var(--inter);letter-spacing:.05em;text-transform:uppercase;color:var(--pl)}
+  .c2-sheet-sub{font:500 13.5px/1.3 var(--inter);color:var(--ri)}
+  .c2-result{
+    padding:18px 22px;background:var(--pl);color:#fff;margin-top:14px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .c2-result b{font:600 16px/1.2 var(--inter)}
+  .c2-result span{font:400 14px/1.4 var(--inter);color:rgba(238,236,246,.86)}
+
+  /* ===================== CONCEPT 3: EDITORIAL MATRIX ===================== */
+  .c3-grid{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;
+  }
+  .c3-col{
+    display:flex;flex-direction:column;background:var(--lav);border-top:3px solid transparent;
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .c3-col:hover{border-top-color:var(--li);transform:translateY(-2px)}
+  .c3-top{padding:20px 18px 18px;flex:1 1 auto;display:flex;flex-direction:column;gap:12px}
+  .c3-num{font:600 11.5px/1 var(--inter);letter-spacing:.06em;text-transform:uppercase;color:var(--pl);opacity:.65}
+  .c3-top h3{margin:0;font:600 19px/1.2 var(--inter);color:var(--ri)}
+  .c3-block small{display:block;font:600 10.5px/1 var(--inter);letter-spacing:.06em;text-transform:uppercase;color:var(--stone);margin-bottom:5px}
+  .c3-block p{margin:0;font:400 13.5px/1.42 var(--inter);color:var(--ri)}
+  .c3-risk p{color:var(--stone)}
+  .c3-solve{
+    margin-top:auto;padding:16px 18px;background:var(--pl);color:#fff;
+    border-top:2px solid var(--li);min-height:112px;
+  }
+  .c3-solve small{display:block;font:600 10.5px/1 var(--inter);letter-spacing:.06em;text-transform:uppercase;color:var(--li);margin-bottom:6px}
+  .c3-solve p{margin:0;font:400 13.5px/1.42 var(--inter);color:rgba(238,236,246,.92)}
+
+  @media(max-width:980px){
+    .sec-head{grid-template-columns:1fr;gap:14px}
+    .c1-grid{grid-template-columns:1fr}
+    .c2-stage{grid-template-columns:1fr;padding:24px 16px}
+    .c2-stack{height:300px}
+    .c3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:560px){
+    .c3-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>3 новые концепции блока «Калька» (От общей цели к общему результату)</h1>
+      <p>Покликай все три варианта — выберем один и перенесём на страницу «Сотрудничество».</p>
+    </div>
+    <nav class="switcher" role="tablist" aria-label="Варианты концепции">
+      <button type="button" class="sw-btn is-active" data-tab="c1">1 · Архитектурный планшет</button>
+      <button type="button" class="sw-btn" data-tab="c2">2 · Стопка кальки (3D-веер)</button>
+      <button type="button" class="sw-btn" data-tab="c3">3 · Журнальная таблица</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- CONCEPT 1 -->
+  <section class="sec panel" id="c1">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Концепция 1 · Рекомендую</span>
+        <h2>От общей цели к общему результату</h2>
+      </div>
+      <p>Реальный читаемый план территории вместо абстрактных ромбиков. Нажми на любую из 5 сторон — на плане подсветится именно её слой, а кнопка снизу соберёт всё в один проект.</p>
+    </div>
+    <div class="c1-grid">
+      <div class="c1-list" data-c1-list></div>
+      <div class="c1-board">
+        <div class="c1-board-top">
+          <b data-c1-board-title>Слой 01 · Заказчик</b>
+          <span>Схема общественного пространства</span>
+        </div>
+        <svg class="c1-svg" viewBox="0 0 720 460" role="img" aria-label="Интерактивный план территории с 5 слоями">
+          <!-- Neutral base territory -->
+          <rect width="720" height="460" fill="#F9F8FC"/>
+          <path d="M0 365 C150 325 270 390 420 350 C540 318 630 345 720 320 L720 460 L0 460 Z" fill="#EEECF6"/>
+          <path d="M40 42 L680 42 L680 318 C570 338 480 315 390 340 C260 375 150 315 40 352 Z" fill="#fff" stroke="#DDD9E2" stroke-width="1.5"/>
+          <!-- Layer 0: Client (axes, boundary, anchor plaza) -->
+          <g class="c1-layer" data-c1-layer="0">
+            <rect x="44" y="46" width="632" height="296" fill="none" stroke="#40313D" stroke-width="2.5" stroke-dasharray="10 6"/>
+            <line x1="60" y1="190" x2="660" y2="190" stroke="#40313D" stroke-width="3"/>
+            <line x1="360" y1="60" x2="360" y2="332" stroke="#40313D" stroke-width="3"/>
+            <circle cx="360" cy="190" r="46" fill="rgba(209,227,75,.28)" stroke="#40313D" stroke-width="2.5"/>
+            <text x="360" y="195" text-anchor="middle" font-size="13" font-weight="600" fill="#40313D">ЯДРО</text>
+            <rect x="54" y="56" width="136" height="26" fill="#40313D"/>
+            <text x="64" y="73" font-size="11" font-weight="600" fill="#D1E34B">СТРАТЕГИЯ И ОСИ</text>
+          </g>
+          <!-- Layer 1: Residents (soft curves, play zones, lawns, trees) -->
+          <g class="c1-layer" data-c1-layer="1">
+            <path d="M70 295 C160 220 230 270 360 190 C465 125 530 140 650 96" fill="none" stroke="#859B0B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M120 90 C190 155 245 140 315 190 C405 255 480 285 620 265" fill="none" stroke="#859B0B" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+            <circle cx="170" cy="138" r="34" fill="#D1E34B" opacity=".55"/>
+            <circle cx="545" cy="238" r="40" fill="#D1E34B" opacity=".55"/>
+            <circle cx="255" cy="268" r="22" fill="#D1E34B" opacity=".75"/>
+            <text x="170" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#312930">Игры</text>
+            <text x="545" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#312930">Отдых</text>
+            <text x="255" y="272" text-anchor="middle" font-size="10.5" font-weight="600" fill="#312930">Тишина</text>
+          </g>
+          <!-- Layer 2: Local business (kiosks, terraces, flow magnets) -->
+          <g class="c1-layer" data-c1-layer="2">
+            <rect x="260" y="96" width="84" height="44" fill="#40313D"/>
+            <text x="302" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">КАФЕ</text>
+            <rect x="442" y="88" width="96" height="38" fill="#40313D"/>
+            <text x="490" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">ПАВИЛЬОН</text>
+            <rect x="112" y="244" width="76" height="34" fill="#D1E34B" stroke="#40313D" stroke-width="1.5"/>
+            <text x="150" y="265" text-anchor="middle" font-size="10.5" font-weight="600" fill="#40313D">ТЕРРАСА</text>
+            <rect x="430" y="166" width="66" height="48" fill="none" stroke="#40313D" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="463" y="194" text-anchor="middle" font-size="10" font-weight="600" fill="#40313D">ЯРМАРКА</text>
+          </g>
+          <!-- Layer 3: Builders (engineering grid, utilities, drainage) -->
+          <g class="c1-layer" data-c1-layer="3" stroke="#6E666D" stroke-width="1">
+            <g opacity=".65">
+              <line x1="120" y1="46" x2="120" y2="342"/><line x1="200" y1="46" x2="200" y2="342"/>
+              <line x1="280" y1="46" x2="280" y2="342"/><line x1="440" y1="46" x2="440" y2="342"/>
+              <line x1="520" y1="46" x2="520" y2="342"/><line x1="600" y1="46" x2="600" y2="342"/>
+              <line x1="44" y1="115" x2="676" y2="115"/><line x1="44" y1="265" x2="676" y2="265"/>
+            </g>
+            <polyline points="68,308 180,290 360,290 520,270 658,285" fill="none" stroke="#40313D" stroke-width="2.5"/>
+            <rect x="506" y="256" width="28" height="28" fill="#fff" stroke="#40313D" stroke-width="2"/>
+            <text x="520" y="274" text-anchor="middle" font-size="9.5" font-weight="700" fill="#40313D">К</text>
+            <rect x="166" y="276" width="28" height="28" fill="#fff" stroke="#40313D" stroke-width="2"/>
+            <text x="180" y="294" text-anchor="middle" font-size="9.5" font-weight="700" fill="#40313D">Щ</text>
+            <text x="56" y="328" font-size="11" font-weight="600" fill="#40313D" stroke="none">ИНЖЕНЕРНЫЕ СЕТИ И УЗЛЫ</text>
+          </g>
+          <!-- Layer 4: Operations (light poles, maintenance loop, winter snow storage) -->
+          <g class="c1-layer" data-c1-layer="4">
+            <g fill="#D1E34B" stroke="#40313D" stroke-width="2">
+              <circle cx="105" cy="190" r="8"/><circle cx="220" cy="190" r="8"/>
+              <circle cx="490" cy="190" r="8"/><circle cx="620" cy="190" r="8"/>
+              <circle cx="360" cy="96" r="8"/><circle cx="360" cy="285" r="8"/>
+            </g>
+            <path d="M58 190 L662 190" fill="none" stroke="#D1E34B" stroke-width="10" opacity=".28"/>
+            <rect x="572" y="64" width="90" height="44" fill="#EEECF6" stroke="#40313D" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="617" y="83" text-anchor="middle" font-size="10" font-weight="600" fill="#40313D">ЗИМНИЙ</text>
+            <text x="617" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#40313D">СКЛАД</text>
+            <text x="60" y="410" font-size="12" font-weight="600" fill="#6E666D">РЕКА · НАБЕРЕЖНАЯ · КРУГЛОГОДИЧНОЕ ОБСЛУЖИВАНИЕ</text>
+          </g>
+        </svg>
+        <div class="c1-note" data-c1-note></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 2 -->
+  <section class="sec panel" id="c2" hidden>
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Концепция 2</span>
+        <h2>Стопка кальки: 3D-веер на столе архитектора</h2>
+      </div>
+      <p>Сохраняем вашу метафору пяти листов кальки, но делаем её крупной, контрастной и читаемой — с выносными подписями по бокам: слева чей запрос, справа что мы добавляем в проект.</p>
+    </div>
+    <div class="c2-toolbar">
+      <button type="button" class="c2-toggle" data-c2-toggle>Собрать в один план</button>
+      <span style="font-size:13.5px;color:var(--stone)">Нажми на любой лист или подпись, чтобы вытянуть слой</span>
+    </div>
+    <div class="c2-stage">
+      <div class="c2-col" data-c2-left></div>
+      <div class="c2-stack" data-c2-stack></div>
+      <div class="c2-col" data-c2-right></div>
+    </div>
+    <div class="c2-result">
+      <b>Общий результат: целостный проект</b>
+      <span>Ни один интерес не вычеркнут — все 5 слоёв сведены по одной координатной сетке.</span>
+    </div>
+  </section>
+
+  <!-- CONCEPT 3 -->
+  <section class="sec panel" id="c3" hidden>
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Концепция 3</span>
+        <h2>Журнальная таблица компромиссов</h2>
+      </div>
+      <p>Никакой декоративной графики — максимум смысла для заказчика и девелопера. Сразу видно: кто участвует, чего хочет, чего боится и какое конкретное решение даёт РЕЙКА.</p>
+    </div>
+    <div class="c3-grid" data-c3-grid></div>
+  </section>
+</main>
+
+<script>
+const DATA = [
+  {
+    n: 'Заказчик', s: 'цели развития',
+    say: 'Слышим стратегию и цели развития территории — сверяем с ними бюджет, сроки и каждое решение.',
+    risk: 'Срыв сроков, выход за смету, проект «для картинки».',
+    solve: 'Привязываем каждую идею к бюджету, этапам и измеримым KPI территории.',
+    tags: ['Стратегия', 'Бюджет', 'Сроки'],
+    tint: 'rgba(64,49,61,.08)'
+  },
+  {
+    n: 'Жители', s: 'живой запрос',
+    say: 'Переводим повседневные маршруты, прогулки, игры и тихий отдых в понятную планировку парка.',
+    risk: 'Неудобные транзиты, конфликт шумных и тихих зон.',
+    solve: 'Фиксируем реальные тропы, проводим соучастие и разводим сценарии по звуку.',
+    tags: ['Маршруты', 'Безопасность', 'Двор'],
+    tint: 'rgba(209,227,75,.28)'
+  },
+  {
+    n: 'Бизнес', s: 'кафе и сервисы',
+    say: 'Вписываем кафе, павильоны, террасы и события так, чтобы они усиливали жизнь места.',
+    risk: 'Пустые точки без трафика и споры с жителями из-за шума.',
+    solve: 'Ставим сервисы на пересечении потоков с готовой подводкой света и воды.',
+    tags: ['Потоки', 'Сервисы', 'События'],
+    tint: 'rgba(238,236,246,.85)'
+  },
+  {
+    n: 'Строители', s: 'понятная рабочка',
+    say: 'Даём точные чертежи, узлы и расчёты, чтобы проект не упрощали и не ломали на стройплощадке.',
+    risk: 'Нестыковки сетей, дорогие или нереализуемые детали.',
+    solve: 'Согласуем инженерию и МАФ заранее, ведём авторский надзор до открытия.',
+    tags: ['Сети', 'Чертежи', 'Надзор'],
+    tint: 'rgba(64,49,61,.12)'
+  },
+  {
+    n: 'Эксплуатация', s: 'жизнь после нас',
+    say: 'Сразу закладываем уборку, зиму, долговечные материалы и доступный сервис на десятилетия вперёд.',
+    risk: 'Дорогая уборка, вымирающие газоны и поломки через год.',
+    solve: 'Выбираем ремонтопригодные покрытия, понятный свет и места для снега.',
+    tags: ['Материалы', 'Свет', 'Зима'],
+    tint: 'rgba(209,227,75,.18)'
+  }
+];
+
+// Top tabs
+const tabs = [...document.querySelectorAll('[data-tab]')];
+const panels = [...document.querySelectorAll('.panel')];
+tabs.forEach(btn => btn.addEventListener('click', () => {
+  tabs.forEach(b => b.classList.toggle('is-active', b === btn));
+  panels.forEach(p => p.hidden = p.id !== btn.dataset.tab);
+}));
+
+// Concept 1: Architectural Board
+const c1List = document.querySelector('[data-c1-list]');
+const c1Title = document.querySelector('[data-c1-board-title]');
+const c1Note = document.querySelector('[data-c1-note]');
+const c1Layers = [...document.querySelectorAll('[data-c1-layer]')];
+let c1Cur = 0, c1All = false;
+
+c1List.innerHTML = DATA.map((d, i) => `
+  <button type="button" class="c1-item${i===0?' is-active':''}" data-c1-pick="${i}">
+    <div class="c1-item-top"><span class="c1-num">0${i+1}</span><strong>${d.n}</strong></div>
+    <p>${d.s}</p>
+    <div class="c1-tags">${d.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+  </button>
+`).join('') + `<button type="button" class="c1-all-btn" data-c1-all>Показать все 5 слоёв вместе</button>`;
+
+const c1Items = [...c1List.querySelectorAll('[data-c1-pick]')];
+const c1AllBtn = c1List.querySelector('[data-c1-all]');
+const syncC1 = () => {
+  c1Items.forEach((b, i) => b.classList.toggle('is-active', !c1All && i === c1Cur));
+  c1Layers.forEach((g, i) => g.style.opacity = c1All ? '1' : (i === c1Cur ? '1' : '0.09'));
+  c1AllBtn.classList.toggle('is-all', c1All);
+  c1AllBtn.textContent = c1All ? 'Вернуться к выбору слоя' : 'Показать все 5 слоёв вместе';
+  if (c1All) {
+    c1Title.textContent = 'Все 5 слоёв вместе · Готовый проект';
+    c1Note.textContent = 'Так РЕЙКА собирает стратегию заказчика, маршруты жителей, точки бизнеса, инженерные сети и эксплуатацию в один живой план.';
+  } else {
+    const d = DATA[c1Cur];
+    c1Title.textContent = `Слой 0${c1Cur+1} · ${d.n}`;
+    c1Note.textContent = d.say;
+  }
+};
+c1Items.forEach((b, i) => b.addEventListener('click', () => { c1All = false; c1Cur = i; syncC1(); }));
+c1AllBtn.addEventListener('click', () => { c1All = !c1All; syncC1(); });
+syncC1();
+
+// Concept 2: 3D Stacked Tracing Paper
+const c2Left = document.querySelector('[data-c2-left]');
+const c2Right = document.querySelector('[data-c2-right]');
+const c2Stack = document.querySelector('[data-c2-stack]');
+const c2Toggle = document.querySelector('[data-c2-toggle]');
+let c2Cur = 0, c2Open = true;
+
+c2Left.innerHTML = DATA.map((d, i) => `
+  <button type="button" class="c2-callout${i===0?' is-active':''}" data-c2-pick="${i}">
+    <small>0${i+1} · Запрос стороны</small>
+    <strong>${d.n}</strong>
+    <span>${d.s}</span>
+  </button>
+`).join('');
+c2Right.innerHTML = DATA.map((d, i) => `
+  <button type="button" class="c2-callout${i===0?' is-active':''}" data-c2-pick="${i}">
+    <small>Что добавляем в проект</small>
+    <strong>${d.tags.join(' · ')}</strong>
+    <span>${d.solve}</span>
+  </button>
+`).join('');
+c2Stack.innerHTML = DATA.map((d, i) => `
+  <div class="c2-sheet${i===0?' is-active':''}" data-c2-sheet="${i}" style="background:${d.tint}">
+    <span class="c2-sheet-lbl">0${i+1} · ${d.n}</span>
+    <span class="c2-sheet-sub">${d.s}</span>
+  </div>
+`).join('');
+
+const c2Sheets = [...c2Stack.querySelectorAll('.c2-sheet')];
+const c2Calls = [...document.querySelectorAll('[data-c2-pick]')];
+const syncC2 = () => {
+  c2Toggle.textContent = c2Open ? 'Собрать в один план' : 'Развернуть веер кальки';
+  c2Calls.forEach(b => b.classList.toggle('is-active', +b.dataset.c2Pick === c2Cur));
+  c2Sheets.forEach((sh, i) => {
+    const active = i === c2Cur;
+    sh.classList.toggle('is-active', c2Open && active);
+    const y = c2Open ? (i - 2) * 52 + (active ? -10 : 0) : (i - 2) * 4;
+    const x = c2Open && active ? 18 : 0;
+    const z = c2Open ? (active ? 60 : 0) : 0;
+    sh.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(52deg) rotateZ(-28deg)`;
+    sh.style.opacity = c2Open ? (active ? '1' : '0.78') : (i === 0 ? '1' : '0.32');
+    sh.style.zIndex = active ? 10 : 5 - i;
+  });
+};
+c2Calls.forEach(b => b.addEventListener('click', () => { c2Open = true; c2Cur = +b.dataset.c2Pick; syncC2(); }));
+c2Sheets.forEach((sh, i) => sh.addEventListener('click', () => { c2Open = true; c2Cur = i; syncC2(); }));
+c2Toggle.addEventListener('click', () => { c2Open = !c2Open; syncC2(); });
+syncC2();
+
+// Concept 3: Editorial Matrix
+document.querySelector('[data-c3-grid]').innerHTML = DATA.map((d, i) => `
+  <article class="c3-col">
+    <div class="c3-top">
+      <span class="c3-num">0${i+1} · Участник</span>
+      <h3>${d.n}</h3>
+      <div class="c3-block"><small>Главный запрос</small><p>${d.say}</p></div>
+      <div class="c3-block c3-risk"><small>Риск / страх</small><p>${d.risk}</p></div>
+    </div>
+    <div class="c3-solve"><small>Решение РЕЙКИ</small><p>${d.solve}</p></div>
+  </article>
+`).join('');
+</script>
+</body>
+</html>
