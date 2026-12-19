@@ -4492,7 +4492,8 @@ body.legacy #content .shgp-q blockquote,
   letter-spacing: -.022em!important;
   color: #fff!important;
 }
-.about-join-card.is-plum .rk-sym--heart{
+.about-join-card.is-plum .rk-sym--heart,
+.about-join-card.is-plum .rk-sym--heart-commas{
   background: var(--li)!important;
 }
 .about-join-card.is-plum .about-join-body p{
