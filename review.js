@@ -544,15 +544,19 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       btn.addEventListener('focus', () => select(btn));
       btn.addEventListener('click', (e) => { e.preventDefault(); select(btn); openAward(btn); });
     });
-    // Parallel page scroll: sticky diploma on the left auto-switches as the user scrolls past rows
-    let hoverLock = false;
+    // Parallel page scroll: sticky diploma on the left auto-switches as the user scrolls past rows (debounced)
+    let hoverLock = false, ioT = null;
     split.addEventListener('pointerenter', () => { hoverLock = true; });
     split.addEventListener('pointerleave', () => { hoverLock = false; });
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => {
         if (hoverLock) return;
         const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (vis.length) select(vis[0].target);
+        if (vis.length) {
+          const target = vis[0].target;
+          clearTimeout(ioT);
+          ioT = setTimeout(() => { if (!hoverLock) select(target); }, 70);
+        }
       }, { rootMargin: '-22% 0px -56% 0px', threshold: 0 });
       rows.forEach(r => io.observe(r));
     }
