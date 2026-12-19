@@ -1656,7 +1656,7 @@ header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-h
   padding:1px 4px 2px;margin-left:-4px;
   background-color:transparent!important;
   background-image:
-    linear-gradient(rgba(209,227,75,.28),rgba(209,227,75,.28)),
+    linear-gradient(var(--li),var(--li)),
     linear-gradient(rgba(238,236,246,.45),rgba(238,236,246,.45))!important;
   background-position:left center,left 98%!important;
   background-size:0% 100%,100% 1px!important;
@@ -1688,8 +1688,8 @@ header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-h
 .hero a.line:is(:hover,:focus-visible) .page-marker-text,
 .hero a.caption:is(:hover,:focus-visible) .page-marker-text,
 .hero a.marker-link:not(.rk-scroll-link):is(:hover,:focus-visible) .page-marker-text{
-  background-image:linear-gradient(rgba(209,227,75,.52),rgba(209,227,75,.52))!important;
-  background-size:100% .48em!important;
+  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-size:100% .46em!important;
 }
 .foot a .rk-pin,.hero a .rk-pin{
   position:relative;display:inline-block;width:0;height:1.12em;vertical-align:-.14em;pointer-events:none;
@@ -1739,7 +1739,7 @@ a.rk-scroll-link .rk-sw::before{
 }
 a.rk-scroll-link .rk-sbg{
   position:absolute;top:1px;bottom:1px;left:0;width:0;z-index:-1;pointer-events:none;
-  background:rgba(209,227,75,.36);
+  background:var(--li);
   border-left:2px solid #96ab16;border-right:2px solid #96ab16;
   opacity:0;
   transition:width 420ms var(--ease-out),opacity 160ms ease;
@@ -1770,7 +1770,7 @@ a.rk-scroll-link:is(:hover,:focus-visible) .rk-sarr{
 .foot a.rk-scroll-link .rk-sw::before{background:rgba(255,255,255,.78);opacity:1}
 .hero a.rk-scroll-link .rk-sbg,
 .foot a.rk-scroll-link .rk-sbg{
-  background:rgba(209,227,75,.32);border-left-color:var(--li);border-right-color:var(--li);
+  background:var(--li);border-left-color:var(--li);border-right-color:var(--li);
 }
 .hero a.rk-scroll-link .rk-sbg::before,
 .hero a.rk-scroll-link .rk-sbg::after,
@@ -1782,10 +1782,10 @@ a.rk-scroll-link:is(:hover,:focus-visible) .rk-sarr{
   position:relative;display:inline;
   padding:0 4px;margin-left:-4px;
   background-color:transparent!important;
-  background-image:linear-gradient(rgba(209,227,75,.48),rgba(209,227,75,.48))!important;
-  background-position:left 90%!important;
+  background-image:linear-gradient(var(--li),var(--li))!important;
+  background-position:0 100%!important;
   background-repeat:no-repeat!important;
-  background-size:0% .46em!important;
+  background-size:100% 0px!important;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
   transition:background-size 380ms var(--ease-out)!important;
 }
@@ -1832,7 +1832,7 @@ a.rk-scroll-link:is(:hover,:focus-visible) .rk-sarr{
 }
 .focus-hcard.is-plum .card-hl,
 .editorial-bento .is-plum-card .card-hl{
-  background-image:linear-gradient(rgba(209,227,75,.34),rgba(209,227,75,.34))!important;
+  background-image:linear-gradient(var(--li),var(--li))!important;
 }
 .focus-hcard.is-plum:is(:hover,:focus-within) h3 .card-hl,
 .editorial-bento .is-plum-card .issue-clean-card:not(:has(.pc-tag:hover)):is(:hover,:focus-within) .card-hl{
@@ -1983,7 +1983,7 @@ button.award-scan-btn{
 .aw-name{
   font:540 16.5px/1.3 var(--inter);color:var(--ri);display:inline;
   background-image:linear-gradient(var(--li),var(--li));
-  background-position:left 90%;background-size:0% .42em;background-repeat:no-repeat;
+  background-position:left 90%;background-size:100% 0px;background-repeat:no-repeat;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
   transition:background-size 320ms var(--ease-out);
 }
@@ -2523,7 +2523,7 @@ a.marquee-logo:is(:hover,:focus-visible) img{
 }
 .f2-card.is-plum .f2-body h3{color:#fff}
 .f2-card:hover .f2-body .card-hl{background-size:100% .44em!important}
-.f2-card.is-plum .f2-body .card-hl{background-image:linear-gradient(rgba(209,227,75,.34),rgba(209,227,75,.34))!important}
+.f2-card.is-plum .f2-body .card-hl{background-image:linear-gradient(var(--li),var(--li))!important}
 .f2-body p{
   margin:0;font:400 14.5px/21px var(--inter)!important;color:#625b61;
 }
@@ -2711,7 +2711,7 @@ a.marquee-logo:is(:hover,:focus-visible) img{
   background-size:100% .44em!important;
 }
 .f3-card.is-plum .f3-body .card-hl{
-  background-image:linear-gradient(rgba(209,227,75,.34),rgba(209,227,75,.34))!important;
+  background-image:linear-gradient(var(--li),var(--li))!important;
 }
 .f3-body p{
   margin:0;font:400 15px/1.52 var(--inter)!important;color:var(--stone);
@@ -4099,7 +4099,9 @@ body.legacy #content .shgp-q blockquote,
 }
 .hero a.line:is(:hover,:focus-visible) .page-marker-text,
 .hero a.caption:is(:hover,:focus-visible) .page-marker-text,
+.hero a.marker-link:not(.rk-scroll-link):is(:hover,:focus-visible) .page-marker-text,
 .hero a.marker-link:is(:hover,:focus-visible) .page-marker-text{
+  background-image: linear-gradient(var(--li), var(--li))!important;
   background-size: 100% .46em!important;
   color: #fff!important;
 }
