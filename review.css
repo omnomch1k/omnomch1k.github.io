@@ -4412,7 +4412,7 @@ body.legacy #content .shgp-q blockquote,
   border-left: 4px solid var(--li);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 16px 32px; align-items: start;
-  min-height: 146px;
+  min-height: 184px;
 }
 .srv-a-shelf.is-fx .srv-a-shelf-head,
 .srv-a-shelf.is-fx .srv-a-shelf-list{
