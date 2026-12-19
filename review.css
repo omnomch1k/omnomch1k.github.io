@@ -4167,6 +4167,51 @@ body.legacy #content .shgp-q blockquote,
 .ja-body section + section{ margin-top: clamp(28px, 3.4vw, 44px); }
 .ja-body .ja-fig-break{ margin: clamp(28px, 3.6vw, 48px) 0; }
 .ja-body .ja-fig-break img{ display: block; width: 100%; height: auto; border-radius: 0!important; }
+/* Sprint 3: Article 2-column collage & photo slider + semantic /blog/ H2 */
+.editorial-shelf-head{ margin-bottom: 16px; }
+.editorial-shelf-head h2{
+  margin: 0; font-family: var(--inter)!important;
+  font-size: var(--t-h2)!important; font-weight: 600!important;
+  line-height: 1.12!important; letter-spacing: -.022em!important; color: var(--ri);
+}
+.ja-collage{
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; margin: clamp(28px, 3.6vw, 44px) 0;
+}
+.ja-collage figure{ margin: 0; }
+.ja-collage img{
+  display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 0!important;
+}
+.ja-collage figcaption{
+  margin-top: 8px; font: 400 var(--t-cap)/1.4 var(--inter); color: var(--stone);
+}
+.ja-slider{
+  margin: clamp(28px, 3.6vw, 44px) 0;
+  background: var(--lav); border-top: 3px solid var(--li);
+}
+.ja-slider-stage{ position: relative; overflow: hidden; }
+.ja-slide{ display: none; }
+.ja-slide.is-active{ display: block; animation: srvShelfFade 280ms cubic-bezier(.22,1,.36,1) both; }
+.ja-slide img{
+  display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 0!important;
+}
+.ja-slide-cap{
+  margin: 0; padding: 12px 18px 0; font: 400 var(--t-cap)/1.4 var(--inter); color: var(--stone);
+}
+.ja-slider-bar{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 18px 16px;
+}
+.ja-sl-btn{
+  appearance: none; border: 1px solid rgba(64,49,61,.18); background: #fff; color: var(--pl);
+  padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  font: 500 13.5px/1.1 var(--inter); transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.ja-sl-btn:hover{ background: var(--li); border-color: var(--li); color: var(--pl); }
+.ja-sl-count{ font: 600 var(--t-cap)/1 var(--inter); color: var(--pl); font-variant-numeric: tabular-nums; }
+@media(max-width: 680px){
+  .ja-collage{ grid-template-columns: 1fr; }
+}
 @media(max-width: 860px){
   .ja-split{ grid-template-columns: 1fr; gap: 28px; }
   .ja-rail{ position: static; }
