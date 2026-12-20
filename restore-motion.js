@@ -19,7 +19,8 @@ for(const el of [...$$('nav a',mast),...$$('.foot a.line')]){
  if(el.classList.contains('line'))el.classList.add('motion-link');
  el.addEventListener('click',ev=>{if(reduce||ev.defaultPrevented||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0||el.origin!==location.origin||el.hash)return;ev.preventDefault();setTimeout(()=>location.assign(el.href),200)});
 }
-const homeContact = footer.classList.contains('big');
+const isCoopPage = /^\/(en\/)?cooperation\/?$/.test(location.pathname);
+const homeContact = footer.classList.contains('big') || isCoopPage;
 const contactTitle = en ? 'In touch with you' : 'На связи с вами';
 const contactIntro = en
  ? 'Discuss a project, propose collaboration, join our team or simply ask a question — we are always open to dialogue.'

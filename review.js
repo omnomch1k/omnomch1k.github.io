@@ -268,8 +268,12 @@ if (editorialShelf) {
   const normalize = text => text.toLocaleLowerCase().replaceAll('ё', 'е').trim();
   const indexed = entries.map(item => normalize(item.textContent + " " + item.dataset.editorialKeywords));
   let topic = '';
+  const grid = editorialShelf.querySelector('.editorial-bento');
   const filter = () => {
-    const words = normalize(search.value).split(/\s+/);
+    const q = normalize(search.value);
+    const words = q ? q.split(/\s+/) : [];
+    const active = topic !== '' || words.length > 0;
+    if (grid) grid.classList.toggle('is-filtered', active);
     entries.forEach((item, i) => {
       item.hidden = (topic !== '' && item.dataset.editorialTopic !== topic)
         || words.some(word => !indexed[i].includes(word));
