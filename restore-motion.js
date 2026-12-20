@@ -207,6 +207,11 @@ if(top){
   const h=dock(top,'h'),f=dock(bottom,'f');motion.scrollCTA({getHeader:()=>h,dockF:f.dock,slotF:f.slot,onClick:(mode,btn)=>openContact(btn)});
  }
  mobile.addEventListener('change',()=>{if(!mobile.matches){if(dialog?.open)dialog.close();clearJourney();contactMode='';screenSignature='';inFooter=false}startDesktop();schedule()});startDesktop();sync();
+ if(new URLSearchParams(location.search).has('contact')){
+  const cleanUrl=location.pathname+location.hash;
+  try{history.replaceState(null,'',cleanUrl)}catch{}
+  setTimeout(()=>{if(mobile.matches)mobileContact();else openContact(top)},120);
+ }
 }
 const d=footer.querySelector('.rk-fdot'),letter=footer.querySelector('.letter-i');
 if(!d||!letter||reduce)return;
