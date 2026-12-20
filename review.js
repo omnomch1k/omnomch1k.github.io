@@ -986,3 +986,27 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
     });
   });
 })();
+
+// Call 20.12.2026: wire up prev/next arrows + progress bar on horizontal project rails
+document.querySelectorAll('[data-hrail]').forEach(rail => {
+  const track = rail.querySelector('[data-hrail-track]');
+  const fill = rail.querySelector('[data-hrail-fill]');
+  const prev = rail.querySelector('[data-hrail-prev]');
+  const next = rail.querySelector('[data-hrail-next]');
+  if (!track) return;
+  const syncFill = () => {
+    if (!fill) return;
+    const max = Math.max(1, track.scrollWidth - track.clientWidth);
+    const pct = Math.min(100, Math.max(12, (track.scrollLeft / max) * 100));
+    fill.style.width = pct + '%';
+  };
+  const step = dir => {
+    const card = track.querySelector('article, .tile, a');
+    const w = card ? card.getBoundingClientRect().width + 24 : 360;
+    track.scrollBy({ left: dir * w, behavior: 'smooth' });
+  };
+  track.addEventListener('scroll', syncFill, { passive: true });
+  if (prev) prev.addEventListener('click', () => step(-1));
+  if (next) next.addEventListener('click', () => step(1));
+  syncFill();
+});

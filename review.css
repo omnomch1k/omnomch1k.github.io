@@ -4672,3 +4672,37 @@ body.legacy #content .shgp-q blockquote,
   .partner-grid-v2:not(.is-alt-grid) .partner-card p{ grid-row: 3!important; }
   .partner-grid-v2:not(.is-alt-grid) .partner-act{ grid-row: 4!important; }
 }
+
+/* ── Call 20.12.2026: ShGP opened badge + Other projects controls & 2-line clamp ── */
+.shgp-open-pill{
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-left: 10px; padding: 5px 12px; border-radius: 999px;
+  background: var(--pl); color: var(--li);
+  font: 600 13px/1.2 var(--inter); vertical-align: middle;
+}
+.hrail-controls{
+  display: flex; align-items: center; gap: 18px; margin-top: 18px;
+}
+.hrail-controls .hrail-bar{ flex: 1 1 auto; margin-top: 0!important; }
+.hrail-arrows{ display: flex; gap: 8px; flex: none; }
+.hrail-btn{
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--pl); background: #fff; color: var(--pl);
+  font: 500 18px/1 var(--inter); display: grid; place-items: center;
+  cursor: pointer; transition: background 180ms ease, color 180ms ease;
+}
+.hrail-btn:hover, .hrail-btn:focus-visible{
+  background: var(--pl); color: var(--li);
+}
+.other-projects-rail .pc-text,
+.other-projects-rail .tile p,
+.other-projects-rail article p{
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.9em;
+}
+.other-projects-rail .pc-tags{
+  display: flex; flex-wrap: nowrap; overflow: hidden; gap: 6px;
+}
