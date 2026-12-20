@@ -400,6 +400,16 @@ if (pageActions) {
     }
   };
   pips.forEach((btn, i) => btn.addEventListener('click', () => { show(i); restart(); }));
+  // Manual prev/next arrows for faster slideshow browsing (Call 20.12.2026)
+  if (!hero.querySelector('.hero-nav-arrows')) {
+    const nav = document.createElement('div');
+    nav.className = 'hero-nav-arrows';
+    nav.innerHTML = '<button type="button" class="hero-nav-btn" data-hero-prev aria-label="Предыдущий кадр" data-no-marker>←</button>'
+                  + '<button type="button" class="hero-nav-btn" data-hero-next aria-label="Следующий кадр" data-no-marker>→</button>';
+    hero.appendChild(nav);
+    nav.querySelector('[data-hero-prev]').addEventListener('click', () => { show(idx - 1); restart(); });
+    nav.querySelector('[data-hero-next]').addEventListener('click', () => { show(idx + 1); restart(); });
+  }
   const heroStar = hero.querySelector('.star');
   if (heroStar) {
     heroStar.addEventListener('click', () => {
