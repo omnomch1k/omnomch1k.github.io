@@ -5026,11 +5026,10 @@ body.legacy #content .shgp-q blockquote,
 /* ==========================================================================
    REVERTIBLE · Detailed architectural SVG layer overlays (.ly-sheet)
    ========================================================================== */
-.ly-fine{fill:none;stroke:var(--pl);stroke-width:.85;opacity:.58;pointer-events:none}
-.ly-hair-dash{fill:none;stroke:var(--stone);stroke-width:.9;stroke-dasharray:3 3;opacity:.68;pointer-events:none}
-.ly-dot-path{fill:none;stroke:var(--pl);stroke-width:1.15;stroke-dasharray:1.5 3.5;stroke-linecap:round;opacity:.72;pointer-events:none}
-.ly-lime-soft{fill:var(--li);fill-opacity:.42;stroke:var(--pl);stroke-width:.9;pointer-events:none}
-.ly-lime-dot{fill:var(--li);stroke:var(--pl);stroke-width:1;pointer-events:none}
-.ly-axis-thin{fill:none;stroke:var(--pl);stroke-width:1.15;opacity:.55;pointer-events:none}
-.rk-ly-ico .ly-fine,.rk-ly-ico .ly-hair-dash{stroke-width:.65}
+.ly-fine{fill:none;stroke:var(--pl);stroke-width:.8;opacity:.52;pointer-events:none}
+.ly-hair-dash{fill:none;stroke:var(--stone);stroke-width:.85;stroke-dasharray:3 3;opacity:.62;pointer-events:none}
+.ly-grid-soft{fill:none;stroke:var(--stone);stroke-width:.75;opacity:.36;pointer-events:none}
+.ly-lime-soft{fill:var(--li);fill-opacity:.34;stroke:var(--pl);stroke-width:1.1;pointer-events:none}
+.ly-lime-dot{fill:var(--li);stroke:var(--pl);stroke-width:1.1;pointer-events:none}
+.rk-ly-ico .ly-fine,.rk-ly-ico .ly-hair-dash,.rk-ly-ico .ly-grid-soft{stroke-width:.6}
 /* END REVERTIBLE · Detailed architectural SVG layer overlays */
