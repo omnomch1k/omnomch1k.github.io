@@ -4775,13 +4775,13 @@ body.legacy #content .shgp-q blockquote,
   background: var(--li); color: var(--pl); border-color: var(--li);
 }
 
-/* Unified partner cards (main with 4:3 photo + alt without photo) with calm borderless architectural tags */
-.partner-grid-v2:not(.is-alt-grid){
+/* Unified partner cards (BOTH main & alt tabs share identical photo + dot-morph layout) */
+.partner-grid-v2{
   grid-template-columns: repeat(2, minmax(0, 1fr))!important;
   gap: 20px!important;
   align-items: stretch!important;
 }
-.partner-grid-v2:not(.is-alt-grid) .partner-card{
+.partner-grid-v2 .partner-card{
   display: grid!important;
   grid-template-columns: minmax(0, 1fr) clamp(188px, 36%, 244px)!important;
   grid-template-rows: auto 1fr!important;
@@ -4791,11 +4791,28 @@ body.legacy #content .shgp-q blockquote,
   padding: 24px!important;
   background: var(--lav)!important;
   height: 100%;
+  min-height: 0!important;
 }
-.partner-grid-v2:not(.is-alt-grid) .partner-card-top{
+.partner-grid-v2 .partner-card.is-alt-career{
+  background: var(--pl)!important;
+  color: #fff!important;
+}
+.partner-grid-v2 .partner-card.is-alt-career h3{ color: #fff!important; }
+.partner-grid-v2 .partner-card.is-alt-career p{ color: rgba(238,236,246,.84)!important; }
+.partner-grid-v2 .partner-card.is-alt-career .partner-act{
+  grid-column: 1!important;
+  grid-row: 2!important;
+  align-self: end!important;
+  margin: 0!important;
+  padding: 0!important;
+}
+.partner-grid-v2 .partner-card.is-alt-career .partner-act a{
+  color: #fff!important;
+}
+.partner-grid-v2 .partner-card-top{
   display: contents!important;
 }
-.partner-grid-v2:not(.is-alt-grid) .partner-card-copy{
+.partner-grid-v2 .partner-card-copy{
   grid-column: 1!important;
   grid-row: 1!important;
   display: flex;
@@ -4803,7 +4820,7 @@ body.legacy #content .shgp-q blockquote,
   gap: 9px;
   min-width: 0;
 }
-.partner-grid-v2:not(.is-alt-grid) .partner-pic{
+.partner-grid-v2 .partner-pic{
   grid-column: 2!important;
   grid-row: 1 / 3!important;
   width: 100%!important;
@@ -4815,50 +4832,34 @@ body.legacy #content .shgp-q blockquote,
   overflow: hidden!important;
   background: #dedbe8;
 }
-.partner-grid-v2:not(.is-alt-grid) .partner-pic img{
+.partner-grid-v2 .partner-pic img{
   width: 100%!important;
   height: 100%!important;
   object-fit: cover!important;
   display: block;
 }
-.partner-grid-v2:not(.is-alt-grid) .partner-card h3{
+.partner-grid-v2 .partner-card h3{
   grid-column: auto!important;
   grid-row: auto!important;
   font-size: clamp(18.5px, 1.4vw, 21.5px)!important;
   line-height: 1.2!important;
   margin: 0!important;
 }
-.partner-grid-v2:not(.is-alt-grid) .partner-card p{
+.partner-grid-v2 .partner-card p{
   grid-column: auto!important;
   grid-row: auto!important;
   font-size: 14px!important;
   line-height: 1.5!important;
   margin: 0!important;
 }
-.partner-grid-v2:not(.is-alt-grid) .partner-tags{
+.partner-grid-v2 .partner-tags{
   grid-column: 1!important;
   grid-row: 2!important;
   align-self: start!important;
   margin: 0!important;
 }
 
-/* Equal-height alt grid without cavities */
-.partner-grid-v2.is-alt-grid{
-  align-items: stretch!important;
-}
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-card{
-  min-height: 224px;
-  justify-content: flex-start;
-  gap: 14px;
-}
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-career{
-  justify-content: space-between;
-}
-
 /* Signature REIKA dot -> rounded line -> 4 dots + sliding advantages reveal */
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-card:not(.is-alt-career) .partner-alt-dot{
-  display: none;
-}
 .partner-tags{
   position: relative;
   list-style: none!important;
@@ -4907,7 +4908,6 @@ body.legacy #content .shgp-q blockquote,
   transform: translateX(-12px);
   transition: opacity 310ms var(--ease-out), transform 390ms var(--ease-out);
 }
-/* Revealed state: 4 dots pop in along the line, then texts glide out with fade */
 .partner-card.is-revealed .partner-tags.is-morph .pt-dot{
   opacity: 1;
   transform: scale(1);
@@ -4926,7 +4926,6 @@ body.legacy #content .shgp-q blockquote,
 .partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-txt{ transition-delay: 200ms; }
 .partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-txt{ transition-delay: 265ms; }
 
-/* On leave: reverse quickly with zero lag */
 .partner-card:not(.is-revealed) .partner-tags.is-morph .pt-dot,
 .partner-card:not(.is-revealed) .partner-tags.is-morph .pt-txt{
   transition-duration: 235ms;
@@ -4940,26 +4939,27 @@ body.legacy #content .shgp-q blockquote,
 }
 
 @media(max-width:1060px){
-  .partner-grid-v2:not(.is-alt-grid){ grid-template-columns: 1fr!important; }
+  .partner-grid-v2{ grid-template-columns: 1fr!important; }
 }
 @media(max-width:560px){
-  .partner-grid-v2:not(.is-alt-grid) .partner-card{
+  .partner-grid-v2 .partner-card{
     grid-template-columns: 1fr!important;
     grid-template-rows: auto auto auto!important;
     padding: 20px!important;
   }
-  .partner-grid-v2:not(.is-alt-grid) .partner-pic{
+  .partner-grid-v2 .partner-pic{
     grid-column: 1!important;
     grid-row: 1!important;
     height: auto!important;
     min-height: 0!important;
     aspect-ratio: 4 / 3!important;
   }
-  .partner-grid-v2:not(.is-alt-grid) .partner-card-copy{
+  .partner-grid-v2 .partner-card-copy{
     grid-column: 1!important;
     grid-row: 2!important;
   }
-  .partner-grid-v2:not(.is-alt-grid) .partner-tags{
+  .partner-grid-v2 .partner-tags,
+  .partner-grid-v2 .partner-card.is-alt-career .partner-act{
     grid-column: 1!important;
     grid-row: 3!important;
   }
