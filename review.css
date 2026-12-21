@@ -4779,8 +4779,8 @@ body.legacy #content .shgp-q blockquote,
 .partner-grid-v2:not(.is-alt-grid) .partner-points{
   grid-column: 1!important;
   grid-row: 3!important;
-  align-self: end!important;
-  margin: 10px 0 0!important;
+  align-self: start!important;
+  margin: 6px 0 0!important;
   padding: 0!important;
   list-style: none!important;
 }
