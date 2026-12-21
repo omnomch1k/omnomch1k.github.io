@@ -4933,3 +4933,19 @@ body.legacy #content .shgp-q blockquote,
   .partner-points--a,
   .partner-points--d{ grid-template-columns: 1fr; }
 }
+
+/* Plain unstyled advantage list (placeholder before choosing final card style) */
+.partner-points--plain{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+  padding-top: 10px!important;
+  border-top: 1px solid rgba(64,49,61,.1);
+}
+.partner-points--plain li{
+  font: 400 13.5px/1.4 var(--inter);
+  color: var(--stone);
+}
+@media(max-width:480px){
+  .partner-points--plain{ grid-template-columns: 1fr; }
+}
