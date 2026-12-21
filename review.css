@@ -4874,3 +4874,56 @@ body.legacy #content .shgp-q blockquote,
 @media(max-width:400px){
   .partner-points--d{ grid-template-columns: 1fr; }
 }
+
+/* Alt partner cards: 4-tile icon strip (Variant F style) */
+.alt-points--f{
+  list-style: none!important;
+  margin: 4px 0 0!important;
+  padding: 0!important;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #fff;
+  border: 1px solid #e3e1ec;
+}
+.alt-points--f li{
+  padding: 13px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 1px solid #e3e1ec;
+  min-width: 0;
+}
+.alt-points--f li:first-child{ border-left: 0; }
+.alt-points--f .ap-ico{
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--li);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.alt-points--f .ap-ico svg{
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.alt-points--f .ap-lbl{
+  font: 500 12px/1.32 var(--inter);
+  color: var(--ri);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+@media(max-width:1280px) and (min-width:781px), (max-width:580px){
+  .alt-points--f{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .alt-points--f li{
+    border-left: 0;
+    border-right: 1px solid #e3e1ec;
+    border-bottom: 1px solid #e3e1ec;
+  }
+  .alt-points--f li:nth-child(2n){ border-right: 0; }
+  .alt-points--f li:nth-child(n+3){ border-bottom: 0; }
+}
