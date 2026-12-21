@@ -4774,3 +4774,23 @@ body.legacy #content .shgp-q blockquote,
 .hero-nav-btn:hover, .hero-nav-btn:focus-visible{
   background: var(--li); color: var(--pl); border-color: var(--li);
 }
+
+/* ── Call 21.12.2026: Services shelf sub-description (zone 1) + clean dense SEO list (zone 2) ── */
+.srv-a-shelf-sub{
+  margin: 10px 0 0;
+  font: 400 14px/1.48 var(--inter);
+  color: rgba(238, 236, 246, .86);
+  max-width: 34ch;
+}
+.srv-a-shelf-list.is-seo-dense{
+  grid-template-columns: repeat(2, minmax(0, 1fr))!important;
+  gap: 8px 28px!important;
+  align-content: start;
+}
+.srv-a-shelf-list.is-seo-dense li{
+  font-size: 14px!important;
+  line-height: 1.4!important;
+}
+@media(max-width:960px){
+  .srv-a-shelf-list.is-seo-dense{ grid-template-columns: 1fr!important; }
+}
