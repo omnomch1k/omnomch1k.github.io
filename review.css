@@ -4927,12 +4927,3 @@ body.legacy #content .shgp-q blockquote,
   .alt-points--f li:nth-child(2n){ border-right: 0; }
   .alt-points--f li:nth-child(n+3){ border-bottom: 0; }
 }
-
-/* Full-width dark-plum closing banner for career card below 2x2 alt cards */
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-career{
-  grid-column: 1 / -1;
-  min-height: 0;
-}
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-career p{
-  max-width: 72ch;
-}
