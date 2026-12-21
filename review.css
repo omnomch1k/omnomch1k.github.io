@@ -4774,3 +4774,114 @@ body.legacy #content .shgp-q blockquote,
 .hero-nav-btn:hover, .hero-nav-btn:focus-visible{
   background: var(--li); color: var(--pl); border-color: var(--li);
 }
+
+/* Partner card advantage list variants (A: lime dots, D: 01-04 grid, F: metric + icon tiles) */
+.partner-grid-v2:not(.is-alt-grid) .partner-points{
+  grid-column: 1!important;
+  grid-row: 3!important;
+  align-self: end!important;
+  margin: 10px 0 0!important;
+  padding: 0!important;
+  list-style: none!important;
+}
+@media(max-width:560px){
+  .partner-grid-v2:not(.is-alt-grid) .partner-points{ grid-row: 4!important; }
+}
+
+/* Variant A — lime dots */
+.partner-points--a{
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.partner-points--a li{
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 500 14.5px/1.38 var(--inter);
+  color: var(--ri);
+}
+.partner-points--a .pp-dot{
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--li);
+  box-shadow: 0 0 0 1px rgba(49,41,48,.14);
+  flex: none;
+}
+
+/* Variant D — numbered 01-04 grid */
+.partner-points--d{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.partner-points--d li{
+  border-top: 2px solid var(--li);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.partner-points--d .pp-num{
+  font: 600 11.5px/1.2 var(--inter);
+  letter-spacing: .04em;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+.partner-points--d .pp-txt{
+  font: 500 14px/1.35 var(--inter);
+  color: var(--ri);
+}
+
+/* Variant F — metric tile + icon tiles (2x2 clean grid inside card column) */
+.partner-points--f{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #fff;
+  border: 1px solid #e3e1ec;
+}
+.partner-points--f li{
+  padding: 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid #e3e1ec;
+  border-bottom: 1px solid #e3e1ec;
+}
+.partner-points--f li:nth-child(2n){ border-right: 0; }
+.partner-points--f li:nth-child(n+3){ border-bottom: 0; }
+.partner-points--f li.is-metric{
+  background: var(--li);
+  color: var(--ri);
+}
+.partner-points--f .pp-val{
+  font: 600 26px/1 var(--inter);
+  letter-spacing: -.02em;
+  color: var(--ri);
+}
+.partner-points--f .pp-ico{
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--li);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.partner-points--f .pp-ico svg{
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.partner-points--f .pp-lbl{
+  font: 500 13px/1.32 var(--inter);
+  color: var(--ri);
+}
+@media(max-width:420px){
+  .partner-points--d,
+  .partner-points--f{ grid-template-columns: 1fr; }
+  .partner-points--f li{ border-right: 0; border-bottom: 1px solid #e3e1ec; }
+  .partner-points--f li:last-child{ border-bottom: 0; }
+}
