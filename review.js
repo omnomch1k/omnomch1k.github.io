@@ -1295,7 +1295,7 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
         { offset: 0.72, left: '2px', top: lineTop + 'px',              width: '5px',  height: lineH + 'px',       opacity: 0.9 },
         { offset: 1,    left: '2px', top: lineTop + 'px',              width: '4px',  height: lineH + 'px',       opacity: 0 }
       ], {
-        duration: 460,
+        duration: 600,
         easing: 'cubic-bezier(.22,1,.36,1)',
         fill: 'forwards'
       });
@@ -1303,7 +1303,7 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
       // Trigger 4 dots + staggered fading text right as the line reaches full span
       revealTimer = setTimeout(() => {
         if (open) card.classList.add('is-revealed');
-      }, 220);
+      }, 285);
     };
 
     const hide = () => {
@@ -1326,7 +1326,7 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
         { offset: 0.45, left: '2px', top: lineTop + 'px', width: '6px',  height: lineH + 'px', opacity: 1 },
         { offset: 1,    left: '0px', top: seedTop + 'px', width: '10px', height: '10px',       opacity: 1 }
       ], {
-        duration: 360,
+        duration: 470,
         easing: 'cubic-bezier(.22,1,.36,1)',
         fill: 'none'
       });

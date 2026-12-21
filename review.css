@@ -4899,13 +4899,13 @@ body.legacy #content .shgp-q blockquote,
   flex: none;
   opacity: 0;
   transform: scale(.35);
-  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-spring);
+  transition: opacity 260ms var(--ease-out), transform 340ms var(--ease-spring);
 }
 .partner-tags.is-morph .pt-txt{
   display: inline-block;
   opacity: 0;
   transform: translateX(-12px);
-  transition: opacity 240ms var(--ease-out), transform 300ms var(--ease-out);
+  transition: opacity 310ms var(--ease-out), transform 390ms var(--ease-out);
 }
 /* Revealed state: 4 dots pop in along the line, then texts glide out with fade */
 .partner-card.is-revealed .partner-tags.is-morph .pt-dot{
@@ -4917,19 +4917,19 @@ body.legacy #content .shgp-q blockquote,
   transform: translateX(0);
 }
 .partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-dot{ transition-delay: 0ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-dot{ transition-delay: 32ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-dot{ transition-delay: 64ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-dot{ transition-delay: 96ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-dot{ transition-delay: 42ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-dot{ transition-delay: 84ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-dot{ transition-delay: 126ms; }
 
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-txt{ transition-delay: 55ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-txt{ transition-delay: 105ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-txt{ transition-delay: 155ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-txt{ transition-delay: 205ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-txt{ transition-delay: 72ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-txt{ transition-delay: 136ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-txt{ transition-delay: 200ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-txt{ transition-delay: 265ms; }
 
 /* On leave: reverse quickly with zero lag */
 .partner-card:not(.is-revealed) .partner-tags.is-morph .pt-dot,
 .partner-card:not(.is-revealed) .partner-tags.is-morph .pt-txt{
-  transition-duration: 180ms;
+  transition-duration: 235ms;
   transition-delay: 0ms;
 }
 
