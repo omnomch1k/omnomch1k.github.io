@@ -1211,3 +1211,145 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
   });
 })();
 /* END REVERTIBLE · Elastic slingshot segmented switcher */
+
+/* ==========================================================================
+   Partner card lime dot -> vertical rounded line -> 4 dots + sliding text
+   ========================================================================== */
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const cards = [...document.querySelectorAll('.partner-grid-v2 .partner-card')].filter(c => c.querySelector('.partner-tags'));
+  if (!cards.length) return;
+
+  cards.forEach(card => {
+    const list = card.querySelector('.partner-tags');
+    const items = [...list.querySelectorAll('li')];
+    if (!items.length) return;
+
+    // Wrap each item in dot + text span, preserving exact copy
+    items.forEach(li => {
+      const text = li.textContent.trim();
+      li.textContent = '';
+      const dot = document.createElement('span');
+      dot.className = 'pt-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      const txt = document.createElement('span');
+      txt.className = 'pt-txt';
+      txt.textContent = text;
+      li.append(dot, txt);
+    });
+
+    const seed = document.createElement('span');
+    seed.className = 'pt-seed';
+    seed.setAttribute('aria-hidden', 'true');
+    list.appendChild(seed);
+    list.classList.add('is-morph');
+
+    const dots = items.map(li => li.querySelector('.pt-dot'));
+    let anim = null;
+    let revealTimer = null;
+    let open = false;
+
+    const measure = () => {
+      const lr = list.getBoundingClientRect();
+      const first = dots[0].getBoundingClientRect();
+      const last = dots[dots.length - 1].getBoundingClientRect();
+      const totalH = Math.max(lr.height, 40);
+      // Resting seed sits at bottom-left holding the card's vertical rhythm
+      const seedTop = totalH - 10;
+      const lineTop = Math.max(0, first.top - lr.top);
+      const lineBottom = Math.min(totalH, last.bottom - lr.top);
+      const lineH = Math.max(16, lineBottom - lineTop);
+      return { seedTop, lineTop, lineH };
+    };
+
+    const resetSeedIdle = () => {
+      seed.style.top = 'auto';
+      seed.style.bottom = '0px';
+      seed.style.left = '0px';
+      seed.style.width = '10px';
+      seed.style.height = '10px';
+      seed.style.opacity = '1';
+    };
+
+    const show = () => {
+      if (open) return;
+      open = true;
+      clearTimeout(revealTimer);
+      if (anim) { anim.cancel(); anim = null; }
+
+      if (reduced.matches || !seed.animate) {
+        seed.style.opacity = '0';
+        card.classList.add('is-revealed');
+        return;
+      }
+
+      const { seedTop, lineTop, lineH } = measure();
+      seed.style.bottom = 'auto';
+      seed.style.top = seedTop + 'px';
+
+      // Phase 1: Dot stretches upward into a rounded lime line (pulling bottom edge up slightly to align with item 4)
+      // Phase 2: Line dissolves cleanly right as the 4 individual dots appear along it
+      anim = seed.animate([
+        { offset: 0,    left: '0px', top: seedTop + 'px',              width: '10px', height: '10px',             opacity: 1 },
+        { offset: 0.48, left: '2px', top: lineTop + 'px',              width: '6px',  height: lineH + 'px',       opacity: 1 },
+        { offset: 0.72, left: '2px', top: lineTop + 'px',              width: '5px',  height: lineH + 'px',       opacity: 0.9 },
+        { offset: 1,    left: '2px', top: lineTop + 'px',              width: '4px',  height: lineH + 'px',       opacity: 0 }
+      ], {
+        duration: 460,
+        easing: 'cubic-bezier(.22,1,.36,1)',
+        fill: 'forwards'
+      });
+
+      // Trigger 4 dots + staggered fading text right as the line reaches full span
+      revealTimer = setTimeout(() => {
+        if (open) card.classList.add('is-revealed');
+      }, 220);
+    };
+
+    const hide = () => {
+      if (!open) return;
+      open = false;
+      clearTimeout(revealTimer);
+      card.classList.remove('is-revealed');
+
+      if (anim) { anim.cancel(); anim = null; }
+
+      if (reduced.matches || !seed.animate) {
+        resetSeedIdle();
+        return;
+      }
+
+      const { seedTop, lineTop, lineH } = measure();
+      seed.style.bottom = 'auto';
+      anim = seed.animate([
+        { offset: 0,    left: '2px', top: lineTop + 'px', width: '5px',  height: lineH + 'px', opacity: 0.85 },
+        { offset: 0.45, left: '2px', top: lineTop + 'px', width: '6px',  height: lineH + 'px', opacity: 1 },
+        { offset: 1,    left: '0px', top: seedTop + 'px', width: '10px', height: '10px',       opacity: 1 }
+      ], {
+        duration: 360,
+        easing: 'cubic-bezier(.22,1,.36,1)',
+        fill: 'none'
+      });
+      anim.onfinish = () => { anim = null; resetSeedIdle(); };
+      anim.oncancel = () => { anim = null; };
+    };
+
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'touch') show();
+    });
+    card.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') hide();
+    });
+    card.addEventListener('focusin', show);
+    card.addEventListener('focusout', (e) => {
+      if (!card.contains(e.relatedTarget)) hide();
+    });
+    // Tap toggle for touch devices
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      if (window.matchMedia('(hover: none)').matches) {
+        open ? hide() : show();
+      }
+    });
+  });
+})();

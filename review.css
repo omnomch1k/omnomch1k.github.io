@@ -4855,27 +4855,88 @@ body.legacy #content .shgp-q blockquote,
   justify-content: space-between;
 }
 
-/* Calm borderless white architectural tags shared by both tabs */
+/* Signature REIKA dot -> rounded line -> 4 dots + sliding advantages reveal */
+.partner-grid-v2.is-alt-grid .partner-card.is-alt-card:not(.is-alt-career) .partner-alt-dot{
+  display: none;
+}
 .partner-tags{
+  position: relative;
   list-style: none!important;
-  margin: 4px 0 0!important;
-  padding: 0!important;
+  margin: 6px 0 0!important;
+  padding: 0 0 10px 0!important;
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+  flex-direction: column;
+  gap: 8px;
 }
 .partner-tags li{
-  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: transparent;
   border: 0;
-  padding: 6px 11px;
-  font: 500 12.5px/1.25 var(--inter);
+  padding: 0;
+  font: 500 13.5px/1.35 var(--inter);
   color: var(--pl);
-  cursor: default;
-  transition: background 180ms var(--ease-out), color 180ms var(--ease-out);
 }
-.partner-tags li:hover{
+.partner-tags.is-morph .pt-seed{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
   background: var(--li);
-  color: var(--ri);
+  pointer-events: none;
+  z-index: 2;
+  will-change: top, height, width, left, opacity;
+}
+.partner-tags.is-morph .pt-dot{
+  width: 8px;
+  height: 8px;
+  margin-left: 1px;
+  border-radius: 50%;
+  background: var(--li);
+  flex: none;
+  opacity: 0;
+  transform: scale(.35);
+  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-spring);
+}
+.partner-tags.is-morph .pt-txt{
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 240ms var(--ease-out), transform 300ms var(--ease-out);
+}
+/* Revealed state: 4 dots pop in along the line, then texts glide out with fade */
+.partner-card.is-revealed .partner-tags.is-morph .pt-dot{
+  opacity: 1;
+  transform: scale(1);
+}
+.partner-card.is-revealed .partner-tags.is-morph .pt-txt{
+  opacity: 1;
+  transform: translateX(0);
+}
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-dot{ transition-delay: 0ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-dot{ transition-delay: 32ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-dot{ transition-delay: 64ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-dot{ transition-delay: 96ms; }
+
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-txt{ transition-delay: 55ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-txt{ transition-delay: 105ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-txt{ transition-delay: 155ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-txt{ transition-delay: 205ms; }
+
+/* On leave: reverse quickly with zero lag */
+.partner-card:not(.is-revealed) .partner-tags.is-morph .pt-dot,
+.partner-card:not(.is-revealed) .partner-tags.is-morph .pt-txt{
+  transition-duration: 180ms;
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .partner-tags.is-morph .pt-seed{ display: none!important; }
+  .partner-tags.is-morph .pt-dot{ opacity: 1!important; transform: none!important; }
+  .partner-tags.is-morph .pt-txt{ opacity: 1!important; transform: none!important; }
 }
 
 @media(max-width:1060px){
