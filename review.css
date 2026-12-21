@@ -4903,3 +4903,43 @@ body.legacy #content .shgp-q blockquote,
     grid-row: 3!important;
   }
 }
+
+/* ==========================================================================
+   REVERTIBLE · Elastic slingshot segmented switcher (.partner-seg.is-elastic)
+   ========================================================================== */
+.partner-seg.is-elastic{
+  position: relative!important;
+  isolation: isolate;
+  overflow: visible!important;
+}
+.partner-seg.is-elastic .partner-seg-pill{
+  position: absolute;
+  z-index: 1;
+  border-radius: 999px;
+  background: var(--li);
+  pointer-events: none;
+  will-change: left, width, transform;
+}
+.partner-seg.is-elastic button,
+.partner-seg.is-elastic .partner-alt-trigger{
+  position: relative!important;
+  z-index: 2!important;
+  background: transparent!important;
+  border: 0!important;
+  color: var(--pl)!important;
+  font-weight: 500!important;
+  transform: none!important;
+}
+.partner-seg.is-elastic button:hover,
+.partner-seg.is-elastic .partner-alt-trigger:hover,
+.partner-seg.is-elastic .partner-alt-trigger.is-active,
+.partner-seg.is-elastic button.is-active{
+  background: transparent!important;
+  border: 0!important;
+  color: var(--pl)!important;
+  transform: none!important;
+}
+.partner-seg.is-elastic .partner-alt-star{
+  display: none!important;
+}
+/* END REVERTIBLE · Elastic slingshot segmented switcher */

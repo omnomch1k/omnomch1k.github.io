@@ -1020,3 +1020,195 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
   if (next) next.addEventListener('click', () => step(1));
   syncFill();
 });
+
+/* ==========================================================================
+   REVERTIBLE · Elastic slingshot segmented switcher (.partner-seg)
+   ========================================================================== */
+(() => {
+  document.querySelectorAll('[data-partner-switcher] .partner-seg').forEach(seg => {
+    const tabs = [...seg.querySelectorAll('[data-partner-mode]')];
+    if (tabs.length < 2) return;
+
+    seg.classList.add('is-elastic');
+    const pill = document.createElement('span');
+    pill.className = 'partner-seg-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    seg.prepend(pill);
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeTab = tabs.find(t => t.classList.contains('is-active')) || tabs[0];
+    let anim = null;
+    let state = { left: 0, top: 0, width: 0, height: 0, scaleY: 1 };
+
+    const rectOf = (btn) => ({
+      left: btn.offsetLeft,
+      top: btn.offsetTop,
+      width: btn.offsetWidth,
+      height: btn.offsetHeight
+    });
+
+    const applyState = (s, transitionCss = 'none') => {
+      pill.style.transition = transitionCss;
+      pill.style.left = s.left + 'px';
+      pill.style.top = s.top + 'px';
+      pill.style.width = s.width + 'px';
+      pill.style.height = s.height + 'px';
+      pill.style.transform = `scaleX(1) scaleY(${s.scaleY})`;
+      state = { ...s };
+    };
+
+    const syncImmediate = () => {
+      if (anim) { anim.cancel(); anim = null; }
+      const cur = tabs.find(t => t.classList.contains('is-active')) || activeTab;
+      activeTab = cur;
+      const r = rectOf(cur);
+      pill.style.transformOrigin = '50% 50%';
+      applyState({ ...r, scaleY: 1 }, 'none');
+    };
+
+    // Hovering the inactive tab: pill stretches toward hovered side & pinches vertically
+    const pullToward = (hoverBtn) => {
+      if (reduced.matches || hoverBtn === activeTab) return;
+      if (anim) { anim.cancel(); anim = null; }
+      const a = rectOf(activeTab);
+      const b = rectOf(hoverBtn);
+      // Only horizontal slingshot when tabs share the same row
+      if (Math.abs(a.top - b.top) > 8) return;
+      const goingRight = b.left > a.left;
+      const pull = Math.min(34, Math.max(18, Math.round(b.width * 0.14)));
+      const next = {
+        left: goingRight ? a.left : a.left - pull,
+        top: a.top,
+        width: a.width + pull,
+        height: a.height,
+        scaleY: 0.74
+      };
+      pill.style.transformOrigin = goingRight ? '0% 50%' : '100% 50%';
+      applyState(next, 'left 240ms cubic-bezier(.22,1,.36,1), width 240ms cubic-bezier(.22,1,.36,1), transform 240ms cubic-bezier(.22,1,.36,1)');
+    };
+
+    const relax = () => {
+      if (anim) return;
+      const a = rectOf(activeTab);
+      pill.style.transformOrigin = '50% 50%';
+      applyState({ ...a, scaleY: 1 }, 'left 260ms cubic-bezier(.22,1,.36,1), width 260ms cubic-bezier(.22,1,.36,1), transform 260ms cubic-bezier(.22,1,.36,1)');
+    };
+
+    // Clicking the inactive tab: shoots across, squashes horizontally & bulges vertically on impact, then settles
+    const shootTo = (targetBtn) => {
+      const prevTab = activeTab;
+      activeTab = targetBtn;
+      const target = rectOf(targetBtn);
+
+      if (reduced.matches || prevTab === targetBtn || !pill.animate) {
+        syncImmediate();
+        return;
+      }
+
+      // Snapshot current visual geometry (including any active hover stretch)
+      const cs = getComputedStyle(pill);
+      const curLeft = parseFloat(cs.left) || state.left;
+      const curTop = parseFloat(cs.top) || state.top;
+      const curWidth = parseFloat(cs.width) || state.width;
+      const curHeight = parseFloat(cs.height) || state.height;
+      const curScaleY = state.scaleY;
+
+      if (anim) { anim.cancel(); anim = null; }
+      pill.style.transition = 'none';
+
+      const sameRow = Math.abs(curTop - target.top) <= 8;
+      const goingRight = target.left > curLeft;
+      // Anchor squash against the leading impact edge so it flattens into the target end
+      pill.style.transformOrigin = sameRow ? (goingRight ? '100% 50%' : '0% 50%') : '50% 50%';
+
+      const midLeft = goingRight
+        ? curLeft + (target.left - curLeft) * 0.45
+        : target.left + (curLeft - target.left) * 0.25;
+      const midWidth = Math.max(curWidth, target.width) + (sameRow ? 18 : 0);
+
+      anim = pill.animate([
+        {
+          offset: 0,
+          left: curLeft + 'px',
+          top: curTop + 'px',
+          width: curWidth + 'px',
+          height: curHeight + 'px',
+          transform: `scaleX(1) scaleY(${curScaleY})`
+        },
+        {
+          offset: 0.30,
+          left: midLeft + 'px',
+          top: (curTop + (target.top - curTop) * 0.5) + 'px',
+          width: midWidth + 'px',
+          height: target.height + 'px',
+          transform: 'scaleX(1.06) scaleY(0.72)'
+        },
+        {
+          offset: 0.60,
+          left: target.left + 'px',
+          top: target.top + 'px',
+          width: target.width + 'px',
+          height: target.height + 'px',
+          transform: 'scaleX(0.89) scaleY(1.22)'
+        },
+        {
+          offset: 0.82,
+          left: target.left + 'px',
+          top: target.top + 'px',
+          width: target.width + 'px',
+          height: target.height + 'px',
+          transform: 'scaleX(1.03) scaleY(0.95)'
+        },
+        {
+          offset: 1,
+          left: target.left + 'px',
+          top: target.top + 'px',
+          width: target.width + 'px',
+          height: target.height + 'px',
+          transform: 'scaleX(1) scaleY(1)'
+        }
+      ], {
+        duration: 460,
+        easing: 'cubic-bezier(.22,1,.36,1)',
+        fill: 'none'
+      });
+
+      const finish = () => {
+        anim = null;
+        pill.style.transformOrigin = '50% 50%';
+        applyState({ ...target, scaleY: 1 }, 'none');
+      };
+      anim.onfinish = finish;
+      anim.oncancel = () => { anim = null; };
+    };
+
+    tabs.forEach(btn => {
+      btn.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') pullToward(btn);
+      });
+      btn.addEventListener('focus', () => pullToward(btn));
+      btn.addEventListener('pointerleave', () => relax());
+      btn.addEventListener('blur', () => relax());
+      btn.addEventListener('click', () => shootTo(btn));
+    });
+
+    seg.addEventListener('pointerleave', () => relax());
+    window.addEventListener('hashchange', () => {
+      requestAnimationFrame(() => {
+        const next = tabs.find(t => t.classList.contains('is-active'));
+        if (next && next !== activeTab) shootTo(next);
+      });
+    });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => syncImmediate()).observe(seg);
+    } else {
+      window.addEventListener('resize', syncImmediate);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncImmediate);
+    }
+    requestAnimationFrame(syncImmediate);
+  });
+})();
+/* END REVERTIBLE · Elastic slingshot segmented switcher */
