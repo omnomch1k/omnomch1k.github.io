@@ -4870,6 +4870,12 @@ body.legacy #content .shgp-q blockquote,
   padding: 6px 11px;
   font: 500 12.5px/1.25 var(--inter);
   color: var(--pl);
+  cursor: default;
+  transition: background 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+.partner-tags li:hover{
+  background: var(--li);
+  color: var(--ri);
 }
 
 @media(max-width:1060px){
