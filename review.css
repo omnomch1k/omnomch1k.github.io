@@ -4775,177 +4775,102 @@ body.legacy #content .shgp-q blockquote,
   background: var(--li); color: var(--pl); border-color: var(--li);
 }
 
-/* Partner card advantage list variants + true 4:3 landscape photo layout */
+/* Partner cards: unified Variant D (01-04) in left column + full-height balanced photo right */
 .partner-grid-v2:not(.is-alt-grid) .partner-card{
-  grid-template-columns: minmax(0, 1fr) clamp(184px, 38%, 236px)!important;
-  grid-template-rows: auto auto auto!important;
-  column-gap: 20px!important;
-  row-gap: 8px!important;
-  padding: 20px 22px!important;
+  grid-template-columns: minmax(0, 1.38fr) minmax(190px, 1fr)!important;
+  grid-template-rows: auto auto 1fr!important;
+  column-gap: clamp(18px, 1.8vw, 26px)!important;
+  row-gap: 10px!important;
+  padding: 24px!important;
+  align-items: start!important;
 }
 .partner-grid-v2:not(.is-alt-grid) .partner-pic{
   grid-column: 2!important;
-  grid-row: 1 / 3!important;
+  grid-row: 1 / -1!important;
   width: 100%!important;
-  height: auto!important;
-  min-height: 0!important;
-  aspect-ratio: 4 / 3!important;
-  align-self: start!important;
+  height: 100%!important;
+  min-height: 240px!important;
+  aspect-ratio: auto!important;
+  align-self: stretch!important;
+}
+.partner-grid-v2:not(.is-alt-grid) .partner-pic img{
+  width: 100%!important;
+  height: 100%!important;
+  object-fit: cover!important;
+  object-position: center!important;
 }
 .partner-grid-v2:not(.is-alt-grid) .partner-card h3{
-  font-size: clamp(18px, 1.38vw, 21px)!important;
+  grid-column: 1!important;
+  grid-row: 1!important;
+  font-size: clamp(18.5px, 1.42vw, 22px)!important;
   line-height: 1.2!important;
+  margin: 0!important;
 }
 .partner-grid-v2:not(.is-alt-grid) .partner-card p{
+  grid-column: 1!important;
+  grid-row: 2!important;
   font-size: 14px!important;
-  line-height: 1.46!important;
+  line-height: 1.48!important;
+  margin: 0!important;
 }
 .partner-grid-v2:not(.is-alt-grid) .partner-points{
-  grid-column: 1 / -1!important;
+  grid-column: 1!important;
   grid-row: 3!important;
-  align-self: start!important;
-  margin: 10px 0 0!important;
+  align-self: end!important;
+  margin: 18px 0 0!important;
   padding: 0!important;
   list-style: none!important;
 }
-@media(max-width:560px){
+.partner-points--d{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.partner-points--d li{
+  border-top: 2px solid var(--li);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.partner-points--d .pp-num{
+  font: 500 11.5px/1.2 var(--inter);
+  letter-spacing: .04em;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+.partner-points--d .pp-txt{
+  font: 500 13.5px/1.32 var(--inter);
+  color: var(--ri);
+}
+@media(max-width:1100px){
+  .partner-grid-v2:not(.is-alt-grid){ grid-template-columns: 1fr!important; }
+  .partner-grid-v2:not(.is-alt-grid) .partner-card{
+    grid-template-columns: minmax(0, 1.35fr) minmax(200px, 1fr)!important;
+  }
+}
+@media(max-width:600px){
   .partner-grid-v2:not(.is-alt-grid) .partner-card{
     grid-template-columns: 1fr!important;
     grid-template-rows: auto auto auto auto!important;
+    padding: 20px!important;
   }
   .partner-grid-v2:not(.is-alt-grid) .partner-pic{
     grid-column: 1!important;
     grid-row: 1!important;
     width: 100%!important;
     height: auto!important;
+    min-height: 0!important;
     aspect-ratio: 4 / 3!important;
   }
+  .partner-grid-v2:not(.is-alt-grid) .partner-card h3{ grid-row: 2!important; }
+  .partner-grid-v2:not(.is-alt-grid) .partner-card p{ grid-row: 3!important; }
   .partner-grid-v2:not(.is-alt-grid) .partner-points{
     grid-column: 1!important;
     grid-row: 4!important;
+    margin-top: 12px!important;
   }
 }
-
-/* Variant A — lime dots (compact 2x2 across card width) */
-.partner-points--a{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 20px;
-  padding-top: 12px!important;
-  border-top: 1px solid rgba(64,49,61,.12);
-}
-.partner-points--a li{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 500 14px/1.35 var(--inter);
-  color: var(--ri);
-}
-.partner-points--a .pp-dot{
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--li);
-  box-shadow: 0 0 0 1px rgba(49,41,48,.14);
-  flex: none;
-}
-
-/* Variant D — numbered 01-04 grid (2x2 across card width) */
-.partner-points--d{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 20px;
-}
-.partner-points--d li{
-  border-top: 2px solid var(--li);
-  padding-top: 7px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.partner-points--d .pp-num{
-  font: 600 11.5px/1.2 var(--inter);
-  letter-spacing: .04em;
-  color: var(--stone);
-  font-variant-numeric: tabular-nums;
-}
-.partner-points--d .pp-txt{
-  font: 500 14px/1.32 var(--inter);
-  color: var(--ri);
-}
-
-/* Variant F — metric tile + 3 icon tiles (4-in-a-row across card width, drops to 2x2 when narrow) */
-.partner-points--f{
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #fff;
-  border: 1px solid #e3e1ec;
-}
-.partner-points--f li{
-  padding: 11px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-left: 1px solid #e3e1ec;
-}
-.partner-points--f li:first-child{ border-left: 0; }
-.partner-points--f li.is-metric{
-  background: var(--li);
-  color: var(--ri);
-}
-.partner-points--f .pp-val{
-  font: 600 25px/1 var(--inter);
-  letter-spacing: -.02em;
-  color: var(--ri);
-}
-.partner-points--f .pp-ico{
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--li);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.partner-points--f .pp-ico svg{
-  width: 15px;
-  height: 15px;
-  display: block;
-}
-.partner-points--f .pp-lbl{
-  font: 500 12.5px/1.3 var(--inter);
-  color: var(--ri);
-}
-@media(max-width:1220px) and (min-width:961px), (max-width:600px){
-  .partner-points--f{
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .partner-points--f li{
-    border-left: 0;
-    border-right: 1px solid #e3e1ec;
-    border-bottom: 1px solid #e3e1ec;
-  }
-  .partner-points--f li:nth-child(2n){ border-right: 0; }
-  .partner-points--f li:nth-child(n+3){ border-bottom: 0; }
-}
-@media(max-width:480px){
-  .partner-points--a,
+@media(max-width:400px){
   .partner-points--d{ grid-template-columns: 1fr; }
-}
-
-/* Plain unstyled advantage list (placeholder before choosing final card style) */
-.partner-points--plain{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 20px;
-  padding-top: 10px!important;
-  border-top: 1px solid rgba(64,49,61,.1);
-}
-.partner-points--plain li{
-  font: 400 13.5px/1.4 var(--inter);
-  color: var(--stone);
-}
-@media(max-width:480px){
-  .partner-points--plain{ grid-template-columns: 1fr; }
 }
