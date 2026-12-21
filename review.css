@@ -4775,30 +4775,70 @@ body.legacy #content .shgp-q blockquote,
   background: var(--li); color: var(--pl); border-color: var(--li);
 }
 
-/* Partner card advantage list variants (A: lime dots, D: 01-04 grid, F: metric + icon tiles) */
+/* Partner card advantage list variants + true 4:3 landscape photo layout */
+.partner-grid-v2:not(.is-alt-grid) .partner-card{
+  grid-template-columns: minmax(0, 1fr) clamp(184px, 38%, 236px)!important;
+  grid-template-rows: auto auto auto!important;
+  column-gap: 20px!important;
+  row-gap: 8px!important;
+  padding: 20px 22px!important;
+}
+.partner-grid-v2:not(.is-alt-grid) .partner-pic{
+  grid-column: 2!important;
+  grid-row: 1 / 3!important;
+  width: 100%!important;
+  height: auto!important;
+  min-height: 0!important;
+  aspect-ratio: 4 / 3!important;
+  align-self: start!important;
+}
+.partner-grid-v2:not(.is-alt-grid) .partner-card h3{
+  font-size: clamp(18px, 1.38vw, 21px)!important;
+  line-height: 1.2!important;
+}
+.partner-grid-v2:not(.is-alt-grid) .partner-card p{
+  font-size: 14px!important;
+  line-height: 1.46!important;
+}
 .partner-grid-v2:not(.is-alt-grid) .partner-points{
-  grid-column: 1!important;
+  grid-column: 1 / -1!important;
   grid-row: 3!important;
   align-self: start!important;
-  margin: 6px 0 0!important;
+  margin: 10px 0 0!important;
   padding: 0!important;
   list-style: none!important;
 }
 @media(max-width:560px){
-  .partner-grid-v2:not(.is-alt-grid) .partner-points{ grid-row: 4!important; }
+  .partner-grid-v2:not(.is-alt-grid) .partner-card{
+    grid-template-columns: 1fr!important;
+    grid-template-rows: auto auto auto auto!important;
+  }
+  .partner-grid-v2:not(.is-alt-grid) .partner-pic{
+    grid-column: 1!important;
+    grid-row: 1!important;
+    width: 100%!important;
+    height: auto!important;
+    aspect-ratio: 4 / 3!important;
+  }
+  .partner-grid-v2:not(.is-alt-grid) .partner-points{
+    grid-column: 1!important;
+    grid-row: 4!important;
+  }
 }
 
-/* Variant A — lime dots */
+/* Variant A — lime dots (compact 2x2 across card width) */
 .partner-points--a{
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  padding-top: 12px!important;
+  border-top: 1px solid rgba(64,49,61,.12);
 }
 .partner-points--a li{
   display: flex;
   align-items: center;
-  gap: 11px;
-  font: 500 14.5px/1.38 var(--inter);
+  gap: 10px;
+  font: 500 14px/1.35 var(--inter);
   color: var(--ri);
 }
 .partner-points--a .pp-dot{
@@ -4810,18 +4850,18 @@ body.legacy #content .shgp-q blockquote,
   flex: none;
 }
 
-/* Variant D — numbered 01-04 grid */
+/* Variant D — numbered 01-04 grid (2x2 across card width) */
 .partner-points--d{
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 18px;
+  gap: 12px 20px;
 }
 .partner-points--d li{
   border-top: 2px solid var(--li);
-  padding-top: 8px;
+  padding-top: 7px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 .partner-points--d .pp-num{
   font: 600 11.5px/1.2 var(--inter);
@@ -4830,33 +4870,31 @@ body.legacy #content .shgp-q blockquote,
   font-variant-numeric: tabular-nums;
 }
 .partner-points--d .pp-txt{
-  font: 500 14px/1.35 var(--inter);
+  font: 500 14px/1.32 var(--inter);
   color: var(--ri);
 }
 
-/* Variant F — metric tile + icon tiles (2x2 clean grid inside card column) */
+/* Variant F — metric tile + 3 icon tiles (4-in-a-row across card width, drops to 2x2 when narrow) */
 .partner-points--f{
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   background: #fff;
   border: 1px solid #e3e1ec;
 }
 .partner-points--f li{
-  padding: 12px 12px;
+  padding: 11px 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  border-right: 1px solid #e3e1ec;
-  border-bottom: 1px solid #e3e1ec;
+  border-left: 1px solid #e3e1ec;
 }
-.partner-points--f li:nth-child(2n){ border-right: 0; }
-.partner-points--f li:nth-child(n+3){ border-bottom: 0; }
+.partner-points--f li:first-child{ border-left: 0; }
 .partner-points--f li.is-metric{
   background: var(--li);
   color: var(--ri);
 }
 .partner-points--f .pp-val{
-  font: 600 26px/1 var(--inter);
+  font: 600 25px/1 var(--inter);
   letter-spacing: -.02em;
   color: var(--ri);
 }
@@ -4876,12 +4914,22 @@ body.legacy #content .shgp-q blockquote,
   display: block;
 }
 .partner-points--f .pp-lbl{
-  font: 500 13px/1.32 var(--inter);
+  font: 500 12.5px/1.3 var(--inter);
   color: var(--ri);
 }
-@media(max-width:420px){
-  .partner-points--d,
-  .partner-points--f{ grid-template-columns: 1fr; }
-  .partner-points--f li{ border-right: 0; border-bottom: 1px solid #e3e1ec; }
-  .partner-points--f li:last-child{ border-bottom: 0; }
+@media(max-width:1220px) and (min-width:961px), (max-width:600px){
+  .partner-points--f{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .partner-points--f li{
+    border-left: 0;
+    border-right: 1px solid #e3e1ec;
+    border-bottom: 1px solid #e3e1ec;
+  }
+  .partner-points--f li:nth-child(2n){ border-right: 0; }
+  .partner-points--f li:nth-child(n+3){ border-bottom: 0; }
+}
+@media(max-width:480px){
+  .partner-points--a,
+  .partner-points--d{ grid-template-columns: 1fr; }
 }
