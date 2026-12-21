@@ -4907,10 +4907,17 @@ body.legacy #content .shgp-q blockquote,
 /* ==========================================================================
    REVERTIBLE · Elastic slingshot segmented switcher (.partner-seg.is-elastic)
    ========================================================================== */
+[data-partner-switcher] .partner-top{
+  flex-direction: column!important;
+  align-items: flex-start!important;
+  gap: 20px!important;
+}
 .partner-seg.is-elastic{
   position: relative!important;
   isolation: isolate;
   overflow: visible!important;
+  padding: 6px!important;
+  gap: 20px!important;
 }
 .partner-seg.is-elastic .partner-seg-pill{
   position: absolute;
@@ -4924,6 +4931,9 @@ body.legacy #content .shgp-q blockquote,
 .partner-seg.is-elastic .partner-alt-trigger{
   position: relative!important;
   z-index: 2!important;
+  padding: 14px 26px!important;
+  font-size: 16px!important;
+  line-height: 1.2!important;
   background: transparent!important;
   border: 0!important;
   color: var(--pl)!important;
@@ -4941,5 +4951,13 @@ body.legacy #content .shgp-q blockquote,
 }
 .partner-seg.is-elastic .partner-alt-star{
   display: none!important;
+}
+@media(max-width:600px){
+  .partner-seg.is-elastic{ gap: 8px!important; }
+  .partner-seg.is-elastic button,
+  .partner-seg.is-elastic .partner-alt-trigger{
+    padding: 11px 16px!important;
+    font-size: 14px!important;
+  }
 }
 /* END REVERTIBLE · Elastic slingshot segmented switcher */

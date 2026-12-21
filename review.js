@@ -1066,16 +1066,17 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
       applyState({ ...r, scaleY: 1 }, 'none');
     };
 
-    // Hovering the inactive tab: pill stretches toward hovered side & pinches vertically
+    // Hovering inactive tab: pill stretches into the inter-tab gap (never overlapping the other tab) & pinches vertically
     const pullToward = (hoverBtn) => {
       if (reduced.matches || hoverBtn === activeTab) return;
       if (anim) { anim.cancel(); anim = null; }
       const a = rectOf(activeTab);
       const b = rectOf(hoverBtn);
-      // Only horizontal slingshot when tabs share the same row
       if (Math.abs(a.top - b.top) > 8) return;
       const goingRight = b.left > a.left;
-      const pull = Math.min(34, Math.max(18, Math.round(b.width * 0.14)));
+      const gap = goingRight ? (b.left - (a.left + a.width)) : (a.left - (b.left + b.width));
+      // Strictly stay clear of the other tab's bounds (leave at least 4px air)
+      const pull = Math.max(0, Math.min(18, Math.floor(gap - 4)));
       const next = {
         left: goingRight ? a.left : a.left - pull,
         top: a.top,
@@ -1084,17 +1085,17 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
         scaleY: 0.74
       };
       pill.style.transformOrigin = goingRight ? '0% 50%' : '100% 50%';
-      applyState(next, 'left 240ms cubic-bezier(.22,1,.36,1), width 240ms cubic-bezier(.22,1,.36,1), transform 240ms cubic-bezier(.22,1,.36,1)');
+      applyState(next, 'left 360ms cubic-bezier(.22,1,.36,1), width 360ms cubic-bezier(.22,1,.36,1), transform 360ms cubic-bezier(.22,1,.36,1)');
     };
 
     const relax = () => {
       if (anim) return;
       const a = rectOf(activeTab);
       pill.style.transformOrigin = '50% 50%';
-      applyState({ ...a, scaleY: 1 }, 'left 260ms cubic-bezier(.22,1,.36,1), width 260ms cubic-bezier(.22,1,.36,1), transform 260ms cubic-bezier(.22,1,.36,1)');
+      applyState({ ...a, scaleY: 1 }, 'left 390ms cubic-bezier(.22,1,.36,1), width 390ms cubic-bezier(.22,1,.36,1), transform 390ms cubic-bezier(.22,1,.36,1)');
     };
 
-    // Clicking the inactive tab: shoots across, squashes horizontally & bulges vertically on impact, then settles
+    // Clicking inactive tab: shoots across (50% slower = 690ms), squashes horizontally & bulges vertically at destination, then settles
     const shootTo = (targetBtn) => {
       const prevTab = activeTab;
       activeTab = targetBtn;
@@ -1105,7 +1106,6 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
         return;
       }
 
-      // Snapshot current visual geometry (including any active hover stretch)
       const cs = getComputedStyle(pill);
       const curLeft = parseFloat(cs.left) || state.left;
       const curTop = parseFloat(cs.top) || state.top;
@@ -1118,13 +1118,12 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
 
       const sameRow = Math.abs(curTop - target.top) <= 8;
       const goingRight = target.left > curLeft;
-      // Anchor squash against the leading impact edge so it flattens into the target end
       pill.style.transformOrigin = sameRow ? (goingRight ? '100% 50%' : '0% 50%') : '50% 50%';
 
       const midLeft = goingRight
-        ? curLeft + (target.left - curLeft) * 0.45
-        : target.left + (curLeft - target.left) * 0.25;
-      const midWidth = Math.max(curWidth, target.width) + (sameRow ? 18 : 0);
+        ? curLeft + (target.left - curLeft) * 0.48
+        : target.left + (curLeft - target.left) * 0.28;
+      const midWidth = Math.max(curWidth, target.width) + (sameRow ? 14 : 0);
 
       anim = pill.animate([
         {
@@ -1136,15 +1135,15 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
           transform: `scaleX(1) scaleY(${curScaleY})`
         },
         {
-          offset: 0.30,
+          offset: 0.32,
           left: midLeft + 'px',
           top: (curTop + (target.top - curTop) * 0.5) + 'px',
           width: midWidth + 'px',
           height: target.height + 'px',
-          transform: 'scaleX(1.06) scaleY(0.72)'
+          transform: 'scaleX(1.06) scaleY(0.74)'
         },
         {
-          offset: 0.60,
+          offset: 0.62,
           left: target.left + 'px',
           top: target.top + 'px',
           width: target.width + 'px',
@@ -1152,7 +1151,7 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
           transform: 'scaleX(0.89) scaleY(1.22)'
         },
         {
-          offset: 0.82,
+          offset: 0.83,
           left: target.left + 'px',
           top: target.top + 'px',
           width: target.width + 'px',
@@ -1168,7 +1167,7 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
           transform: 'scaleX(1) scaleY(1)'
         }
       ], {
-        duration: 460,
+        duration: 690,
         easing: 'cubic-bezier(.22,1,.36,1)',
         fill: 'none'
       });
