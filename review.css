@@ -5059,7 +5059,7 @@ dialog button[aria-label*="Close"],
 .rk-sym--bang{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/bang.png?v=3') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/bang-salute.png?v=1') center/contain no-repeat!important;
 }
 
 /* ── ShGP Hero Визуализация/Реализация switcher + reusable Video block + Cultural Code note (22.12.2026) ── */
@@ -5695,4 +5695,97 @@ p, li, blockquote, dd, figcaption{
 }
 .fd-head p{
   max-width: 64ch!important;
+}
+/* ══ Unified Icon Clearance + Strict Type Scale + Section Rhythm (22.12.2026) ══ */
+/* 1. Graphic accents beside headings: ZERO negative overlap onto letters, clean proportional scale */
+.rk-sym-head{
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: clamp(10px, 1.2vw, 18px)!important;
+  padding-right: 0!important;
+  max-width: 100%!important;
+}
+.rk-sym-head > .rk-sym{
+  position: static!important;
+  top: auto!important;
+  right: auto!important;
+  flex: none!important;
+  width: clamp(48px, 4.8vw, 72px)!important;
+  height: clamp(48px, 4.8vw, 72px)!important;
+  margin-top: -0.14em!important;
+}
+.rk-sym-head > .rk-sym--bang{
+  width: clamp(58px, 5.6vw, 84px)!important;
+  height: clamp(58px, 5.6vw, 84px)!important;
+  transform: rotate(6deg);
+}
+.sectiontop .rk-sym-head > .rk-sym--star{
+  position: static!important;
+  top: auto!important;
+  right: auto!important;
+}
+.rk-sym-award{
+  top: calc(var(--sym-size) * -0.42)!important;
+  right: 8px!important;
+  width: clamp(48px, 4.6vw, 68px)!important;
+  height: clamp(48px, 4.6vw, 68px)!important;
+}
+
+/* 2. Strict single modular type scale across ALL sections (no per-block drift) */
+.edition main h1:not(.hero h1),
+.coop-hero h1,
+.rk-ly-head h1,
+.pagehead h1{
+  font-family: var(--inter)!important;
+  font-size: var(--t-h1)!important;
+  line-height: 1.06!important;
+  letter-spacing: -.028em!important;
+  font-weight: 500!important;
+}
+.edition main h2:not(.journal-copy h2):not(.ja-body h2),
+.sectiontop h2,
+.partner-top h2,
+.srv-a-head h2,
+.fd-head h2,
+.a2-head h2,
+.rk-ly-head h2,
+.rk-video-head h2,
+#awards h2,
+#recognition h2{
+  font-family: var(--inter)!important;
+  font-size: var(--t-h2)!important;
+  line-height: 1.12!important;
+  letter-spacing: -.022em!important;
+  font-weight: 500!important;
+}
+.partner-grid-v2 .partner-card h3,
+.about-join-card h3,
+.srv-a-card h3,
+.a2-card-body h3,
+.rk-ly-card h3,
+.pc h3{
+  font-family: var(--inter)!important;
+  font-size: var(--t-h3)!important;
+  line-height: 1.24!important;
+  letter-spacing: -.016em!important;
+  font-weight: 500!important;
+}
+.partner-grid-v2 .partner-card p{
+  font-family: var(--inter)!important;
+  font-size: 15px!important;
+  line-height: 1.5!important;
+}
+
+/* 3. Unified vertical rhythm between sections */
+:root{
+  --sec-pad: clamp(44px, 5vw, 72px);
+  --sec-pad-tint: clamp(50px, 5.6vw, 82px);
+}
+.edition main > .section,
+.edition main > section.section,
+.rk-video-sec{
+  padding-block: var(--sec-pad)!important;
+}
+.edition main > section.tint .section{
+  padding-block: var(--sec-pad-tint)!important;
 }
