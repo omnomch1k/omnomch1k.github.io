@@ -971,10 +971,7 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
   nodes.forEach((b, i) => {
     b.addEventListener('click', () => select(i));
     b.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') renderCard(i);
-    });
-    b.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') renderCard(cur);
+      if (e.pointerType === 'mouse') select(i);
     });
   });
   if (prevBtn) prevBtn.addEventListener('click', () => select(cur - 1));
