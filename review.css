@@ -3233,7 +3233,7 @@ body.legacy #content .shgp-q blockquote,
   display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 32px;
 }
 .a2-head h2{margin:0!important;max-width:18ch}
-.a2-sub{margin:10px 0 0!important;color:var(--stone);font:400 15.5px/1.45 var(--inter)}
+.a2-sub{margin:10px 0 0!important;max-width:60ch;color:var(--stone);font:400 15.5px/1.45 var(--inter)}
 .a2-legend{
   display:flex;flex-direction:column;gap:7px;
   font:400 13px/1.2 var(--inter);color:var(--stone);
@@ -3256,29 +3256,29 @@ body.legacy #content .shgp-q blockquote,
 .a2-role:hover{background:#e2dff0}
 .a2-role.is-active{background:var(--li);color:var(--pl);font-weight:600}
 .a2-scroll{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.a2-board{min-width:980px;display:flex;flex-direction:column;gap:22px}
+.a2-board{min-width:1060px;display:flex;flex-direction:column;gap:22px}
 .a2-phases{
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 12px;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 8px;
 }
 .a2-phase{
   border-top:2px solid var(--pl);padding-top:8px;
-  display:flex;align-items:baseline;gap:6px;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0;
 }
 .a2-phase span{font:500 11.5px/1 var(--inter);color:var(--stone)}
-.a2-phase strong{font:600 13px/1.2 var(--inter);color:var(--ri)}
+.a2-phase strong{font:600 12.5px/1.2 var(--inter);color:var(--ri);overflow-wrap:break-word}
 .a2-line{
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch;
 }
 .a2-node{
   appearance:none;border:0;background:transparent;padding:0;cursor:pointer;
-  display:grid;grid-template-rows:46px 40px 46px;align-items:center;justify-items:center;
+  display:grid;grid-template-rows:52px 40px 52px;align-items:center;justify-items:center;
   text-align:center;color:var(--ri);
   transition:opacity 200ms ease;
 }
 .a2-node.is-dimmed{opacity:.28}
 .a2-lbl{
   font:400 12.5px/1.25 var(--inter);color:var(--stone);
-  padding:0 4px;max-width:118px;
+  padding:0 4px;max-width:128px;
   display:flex;align-items:center;justify-content:center;
 }
 .a2-lbl-top{align-self:end;padding-bottom:8px}
