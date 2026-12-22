@@ -5678,3 +5678,21 @@ body.legacy{
   background: var(--li);
   border-color: var(--li);
 }
+/* ══ Site-wide anti-orphan typography (Call 22.12.2026 rec14.m4a) ══ */
+h1, h2, h3, h4,
+.fd-head p,
+.about-lead,
+.coop-hero p,
+.sectiontop p,
+.srv-a-head p,
+.a2-sub,
+.foot-info p,
+.pagehead > p{
+  text-wrap: balance;
+}
+p, li, blockquote, dd, figcaption{
+  text-wrap: pretty;
+}
+.fd-head p{
+  max-width: 64ch!important;
+}
