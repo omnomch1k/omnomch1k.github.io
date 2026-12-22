@@ -5041,8 +5041,13 @@ body.legacy #content .shgp-q blockquote,
 
 /* ── Unified Variant 2 on /cooperation/#partners (both main & alt tabs) ── */
 .partner-grid-v2[data-partner-panel]{
-  grid-auto-rows: auto!important;
+  grid-auto-rows: 1fr!important;
   align-content: start!important;
+}
+@media(max-width:1060px){
+  .partner-grid-v2[data-partner-panel]{
+    grid-auto-rows: auto!important;
+  }
 }
 .partner-grid-v2[data-partner-panel] .partner-card{
   grid-template-columns: minmax(0, 1fr) clamp(188px, 36%, 244px)!important;
