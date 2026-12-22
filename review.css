@@ -5038,3 +5038,44 @@ body.legacy #content .shgp-q blockquote,
 .ly-lime-dot{fill:var(--li);stroke:var(--pl);stroke-width:1.1;pointer-events:none}
 .rk-ly-ico .ly-fine,.rk-ly-ico .ly-hair-dash,.rk-ly-ico .ly-grid-soft{stroke-width:.6}
 /* END REVERTIBLE · Detailed architectural SVG layer overlays */
+
+/* ── A/B test on /cooperation/#partners: Main = larger advantages list, Alt = more compact photo mask ── */
+/* Variant 1 (Основные направления): larger, airier list filling the bottom cleanly */
+.partner-grid-v2[data-partner-panel="main"] .partner-card{
+  row-gap: 18px!important;
+}
+.partner-grid-v2[data-partner-panel="main"] .partner-tags{
+  align-self: end!important;
+  gap: 12px!important;
+  padding: 2px 0 4px 0!important;
+}
+.partner-grid-v2[data-partner-panel="main"] .partner-tags li{
+  font-size: 15.5px!important;
+  line-height: 1.38!important;
+  gap: 12px!important;
+}
+.partner-grid-v2[data-partner-panel="main"] .partner-tags.is-morph .pt-dot{
+  width: 9px!important;
+  height: 9px!important;
+}
+
+/* Variant 2 (Нестандартные форматы и стажировки): tighter cards + shorter cropped photo mask */
+.partner-grid-v2[data-partner-panel="alt"]{
+  grid-auto-rows: auto!important;
+  align-content: start!important;
+}
+.partner-grid-v2[data-partner-panel="alt"] .partner-card{
+  padding: 20px 22px!important;
+  row-gap: 12px!important;
+}
+.partner-grid-v2[data-partner-panel="alt"] .partner-pic{
+  align-self: start!important;
+  height: auto!important;
+  min-height: 0!important;
+  aspect-ratio: 4 / 4.5!important;
+}
+@media(max-width:560px){
+  .partner-grid-v2[data-partner-panel="alt"] .partner-pic{
+    aspect-ratio: 4 / 3!important;
+  }
+}
