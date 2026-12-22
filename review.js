@@ -590,22 +590,8 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       btn.addEventListener('focus', () => select(btn));
       btn.addEventListener('click', (e) => { e.preventDefault(); select(btn); openAward(btn); });
     });
-    // Parallel page scroll: sticky diploma on the left auto-switches as the user scrolls past rows (debounced)
-    let hoverLock = false, ioT = null;
-    split.addEventListener('pointerenter', () => { hoverLock = true; });
-    split.addEventListener('pointerleave', () => { hoverLock = false; });
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        if (hoverLock) return;
-        const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (vis.length) {
-          const target = vis[0].target;
-          clearTimeout(ioT);
-          ioT = setTimeout(() => { if (!hoverLock) select(target); }, 70);
-        }
-      }, { rootMargin: '-22% 0px -56% 0px', threshold: 0 });
-      rows.forEach(r => io.observe(r));
-    }
+    // Scroll-triggered auto-switching disabled per Lia (Call 22.12.2026 rec14.m4a):
+    // diploma switches only on hover/focus/click so it never jumps while scrolling.
   });
 
   // v24.1 · Cooperation 6+6 segmented partner mode switcher (core <-> unexpected collaborations & internships)
@@ -957,433 +943,910 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
 
 
 /* v24.19 · A2 Interactive 12-stage timeline + role filter (/cooperation/#stages) */
+
 (() => {
+
   const sec = document.querySelector('[data-a2-stages]');
+
   if (!sec) return;
+
   const nodes = [...sec.querySelectorAll('[data-a2-idx]')];
+
   const roles = [...sec.querySelectorAll('[data-a2-role]')];
+
   const cNum = sec.querySelector('[data-a2-c-num]');
+
   const cBadge = sec.querySelector('[data-a2-c-badge]');
+
   const cMeta = sec.querySelector('[data-a2-c-meta]');
+
   const cTitle = sec.querySelector('[data-a2-c-title]');
+
   const cDesc = sec.querySelector('[data-a2-c-desc]');
+
+  const card = sec.querySelector('.a2-card');
+
   const prevBtn = sec.querySelector('[data-a2-prev]');
+
   const nextBtn = sec.querySelector('[data-a2-next]');
+
   const isEn = document.documentElement.lang === 'en';
+
   let cur = 2;
 
+
+
   const renderCard = (idx) => {
+
     const n = nodes[idx];
+
     if (!n) return;
+
     if (cNum) cNum.textContent = n.dataset.a2Num || '';
+
     if (cBadge) {
+
       cBadge.textContent = n.dataset.a2Badge || '';
+
       cBadge.className = 'a2-badge mode-' + (n.dataset.a2Mode || 'reika');
+
     }
+
     if (cMeta) {
+
       const ph = n.dataset.a2Phase || '';
+
       cMeta.textContent = isEn
+
         ? `Phase “${ph}” · stage ${idx + 1} of ${nodes.length}`
+
         : `Фаза «${ph}» · этап ${idx + 1} из ${nodes.length}`;
+
     }
+
     if (cTitle) cTitle.textContent = n.dataset.a2Title || '';
+
     if (cDesc) cDesc.textContent = n.dataset.a2Desc || '';
+
   };
+
+
 
   const select = (idx) => {
+
     cur = ((idx % nodes.length) + nodes.length) % nodes.length;
+
     nodes.forEach((b, i) => {
+
       const on = i === cur;
+
       b.classList.toggle('is-active', on);
+
       b.setAttribute('aria-pressed', String(on));
+
     });
+
     renderCard(cur);
+
   };
+
+
 
   nodes.forEach((b, i) => {
+
     b.addEventListener('click', () => select(i));
+
     b.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') renderCard(i);
+
+      if (e.pointerType === 'mouse') select(i);
+
     });
-    b.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') renderCard(cur);
-    });
+
   });
+
+  const lockCard = () => {
+
+    if (!card || !nodes.length) return;
+
+    card.style.minHeight = '';
+
+    let maxH = 0;
+
+    for (let i = 0; i < nodes.length; i++) {
+
+      renderCard(i);
+
+      const h = card.offsetHeight;
+
+      if (h > maxH) maxH = h;
+
+    }
+
+    renderCard(cur);
+
+    if (maxH > 0) card.style.minHeight = maxH + 'px';
+
+  };
+
+  lockCard();
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockCard);
+
+  let a2T = null;
+
+  window.addEventListener('resize', () => { clearTimeout(a2T); a2T = setTimeout(lockCard, 120); });
+
   if (prevBtn) prevBtn.addEventListener('click', () => select(cur - 1));
+
   if (nextBtn) nextBtn.addEventListener('click', () => select(cur + 1));
 
+
+
   roles.forEach((btn) => {
+
     btn.addEventListener('click', () => {
+
       roles.forEach((r) => {
+
         const on = r === btn;
+
         r.classList.toggle('is-active', on);
+
         r.setAttribute('aria-pressed', String(on));
+
       });
+
       const allowed = new Set((btn.dataset.a2Steps || '').split(',').map(Number));
+
       nodes.forEach((n, i) => n.classList.toggle('is-dimmed', !allowed.has(i + 1)));
+
       if (!allowed.has(cur + 1)) {
+
         const firstIdx = nodes.findIndex((_, i) => allowed.has(i + 1));
+
         if (firstIdx !== -1) select(firstIdx);
+
       }
+
     });
+
   });
+
 })();
 
+
+
 // Call 20.12.2026: wire up prev/next arrows + progress bar on horizontal project rails
+
 document.querySelectorAll('[data-hrail]').forEach(rail => {
+
   const track = rail.querySelector('[data-hrail-track]');
+
   const fill = rail.querySelector('[data-hrail-fill]');
+
   const prev = rail.querySelector('[data-hrail-prev]');
+
   const next = rail.querySelector('[data-hrail-next]');
+
   if (!track) return;
+
   const syncFill = () => {
+
     if (!fill) return;
+
     const max = Math.max(1, track.scrollWidth - track.clientWidth);
+
     const pct = Math.min(100, Math.max(12, (track.scrollLeft / max) * 100));
+
     fill.style.width = pct + '%';
+
   };
+
   const step = dir => {
+
     const card = track.querySelector('article, .tile, a');
+
     const w = card ? card.getBoundingClientRect().width + 24 : 360;
+
     track.scrollBy({ left: dir * w, behavior: 'smooth' });
+
   };
+
   track.addEventListener('scroll', syncFill, { passive: true });
+
   if (prev) prev.addEventListener('click', () => step(-1));
+
   if (next) next.addEventListener('click', () => step(1));
+
   syncFill();
+
 });
 
-// === MERGED DANYA ELASTIC SWITCHER + DOT MORPH ===
-/* ==========================================================================
-   REVERTIBLE · Elastic slingshot segmented switcher (.partner-seg)
-   ========================================================================== */
-(() => {
-  document.querySelectorAll('[data-partner-switcher] .partner-seg').forEach(seg => {
-    const tabs = [...seg.querySelectorAll('[data-partner-mode]')];
-    if (tabs.length < 2) return;
-
-    seg.classList.add('is-elastic');
-    const pill = document.createElement('span');
-    pill.className = 'partner-seg-pill';
-    pill.setAttribute('aria-hidden', 'true');
-    seg.prepend(pill);
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let activeTab = tabs.find(t => t.classList.contains('is-active')) || tabs[0];
-    let anim = null;
-    let state = { left: 0, top: 0, width: 0, height: 0, scaleY: 1 };
-
-    const rectOf = (btn) => ({
-      left: btn.offsetLeft,
-      top: btn.offsetTop,
-      width: btn.offsetWidth,
-      height: btn.offsetHeight
-    });
-
-    const applyState = (s, transitionCss = 'none') => {
-      pill.style.transition = transitionCss;
-      pill.style.left = s.left + 'px';
-      pill.style.top = s.top + 'px';
-      pill.style.width = s.width + 'px';
-      pill.style.height = s.height + 'px';
-      pill.style.transform = `scaleX(1) scaleY(${s.scaleY})`;
-      state = { ...s };
-    };
-
-    const syncImmediate = () => {
-      if (anim) { anim.cancel(); anim = null; }
-      const cur = tabs.find(t => t.classList.contains('is-active')) || activeTab;
-      activeTab = cur;
-      const r = rectOf(cur);
-      pill.style.transformOrigin = '50% 50%';
-      applyState({ ...r, scaleY: 1 }, 'none');
-    };
-
-    // Hovering inactive tab: pill stretches into the inter-tab gap (never overlapping the other tab) & pinches vertically
-    const pullToward = (hoverBtn) => {
-      if (reduced.matches || hoverBtn === activeTab) return;
-      if (anim) { anim.cancel(); anim = null; }
-      const a = rectOf(activeTab);
-      const b = rectOf(hoverBtn);
-      if (Math.abs(a.top - b.top) > 8) return;
-      const goingRight = b.left > a.left;
-      const gap = goingRight ? (b.left - (a.left + a.width)) : (a.left - (b.left + b.width));
-      // Strictly stay clear of the other tab's bounds (leave at least 4px air)
-      const pull = Math.max(0, Math.min(18, Math.floor(gap - 4)));
-      const next = {
-        left: goingRight ? a.left : a.left - pull,
-        top: a.top,
-        width: a.width + pull,
-        height: a.height,
-        scaleY: 0.74
-      };
-      pill.style.transformOrigin = goingRight ? '0% 50%' : '100% 50%';
-      applyState(next, 'left 360ms cubic-bezier(.22,1,.36,1), width 360ms cubic-bezier(.22,1,.36,1), transform 360ms cubic-bezier(.22,1,.36,1)');
-    };
-
-    const relax = () => {
-      if (anim) return;
-      const a = rectOf(activeTab);
-      pill.style.transformOrigin = '50% 50%';
-      applyState({ ...a, scaleY: 1 }, 'left 390ms cubic-bezier(.22,1,.36,1), width 390ms cubic-bezier(.22,1,.36,1), transform 390ms cubic-bezier(.22,1,.36,1)');
-    };
-
-    // Clicking inactive tab: shoots across (50% slower = 690ms), squashes horizontally & bulges vertically at destination, then settles
-    const shootTo = (targetBtn) => {
-      const prevTab = activeTab;
-      activeTab = targetBtn;
-      const target = rectOf(targetBtn);
-
-      if (reduced.matches || prevTab === targetBtn || !pill.animate) {
-        syncImmediate();
-        return;
-      }
-
-      const cs = getComputedStyle(pill);
-      const curLeft = parseFloat(cs.left) || state.left;
-      const curTop = parseFloat(cs.top) || state.top;
-      const curWidth = parseFloat(cs.width) || state.width;
-      const curHeight = parseFloat(cs.height) || state.height;
-      const curScaleY = state.scaleY;
-
-      if (anim) { anim.cancel(); anim = null; }
-      pill.style.transition = 'none';
-
-      const sameRow = Math.abs(curTop - target.top) <= 8;
-      const goingRight = target.left > curLeft;
-      pill.style.transformOrigin = sameRow ? (goingRight ? '100% 50%' : '0% 50%') : '50% 50%';
-
-      const midLeft = goingRight
-        ? curLeft + (target.left - curLeft) * 0.48
-        : target.left + (curLeft - target.left) * 0.28;
-      const midWidth = Math.max(curWidth, target.width) + (sameRow ? 14 : 0);
-
-      anim = pill.animate([
-        {
-          offset: 0,
-          left: curLeft + 'px',
-          top: curTop + 'px',
-          width: curWidth + 'px',
-          height: curHeight + 'px',
-          transform: `scaleX(1) scaleY(${curScaleY})`
-        },
-        {
-          offset: 0.32,
-          left: midLeft + 'px',
-          top: (curTop + (target.top - curTop) * 0.5) + 'px',
-          width: midWidth + 'px',
-          height: target.height + 'px',
-          transform: 'scaleX(1.06) scaleY(0.74)'
-        },
-        {
-          offset: 0.62,
-          left: target.left + 'px',
-          top: target.top + 'px',
-          width: target.width + 'px',
-          height: target.height + 'px',
-          transform: 'scaleX(0.89) scaleY(1.22)'
-        },
-        {
-          offset: 0.83,
-          left: target.left + 'px',
-          top: target.top + 'px',
-          width: target.width + 'px',
-          height: target.height + 'px',
-          transform: 'scaleX(1.03) scaleY(0.95)'
-        },
-        {
-          offset: 1,
-          left: target.left + 'px',
-          top: target.top + 'px',
-          width: target.width + 'px',
-          height: target.height + 'px',
-          transform: 'scaleX(1) scaleY(1)'
-        }
-      ], {
-        duration: 690,
-        easing: 'cubic-bezier(.22,1,.36,1)',
-        fill: 'none'
-      });
-
-      const finish = () => {
-        anim = null;
-        pill.style.transformOrigin = '50% 50%';
-        applyState({ ...target, scaleY: 1 }, 'none');
-      };
-      anim.onfinish = finish;
-      anim.oncancel = () => { anim = null; };
-    };
-
-    tabs.forEach(btn => {
-      btn.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'touch') pullToward(btn);
-      });
-      btn.addEventListener('focus', () => pullToward(btn));
-      btn.addEventListener('pointerleave', () => relax());
-      btn.addEventListener('blur', () => relax());
-      btn.addEventListener('click', () => shootTo(btn));
-    });
-
-    seg.addEventListener('pointerleave', () => relax());
-    window.addEventListener('hashchange', () => {
-      requestAnimationFrame(() => {
-        const next = tabs.find(t => t.classList.contains('is-active'));
-        if (next && next !== activeTab) shootTo(next);
-      });
-    });
-
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(() => syncImmediate()).observe(seg);
-    } else {
-      window.addEventListener('resize', syncImmediate);
-    }
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncImmediate);
-    }
-    requestAnimationFrame(syncImmediate);
-  });
-})();
-/* END REVERTIBLE · Elastic slingshot segmented switcher */
-
-/* ==========================================================================
-   Partner card lime dot -> vertical rounded line -> 4 dots + sliding text
-   ========================================================================== */
-(() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const cards = [...document.querySelectorAll('.partner-grid-v2 .partner-card')].filter(c => c.querySelector('.partner-tags'));
-  if (!cards.length) return;
-
-  cards.forEach(card => {
-    const list = card.querySelector('.partner-tags');
-    const items = [...list.querySelectorAll('li')];
-    if (!items.length) return;
-
-    // Wrap each item in dot + text span, preserving exact copy
-    items.forEach(li => {
-      const text = li.textContent.trim();
-      li.textContent = '';
-      const dot = document.createElement('span');
-      dot.className = 'pt-dot';
-      dot.setAttribute('aria-hidden', 'true');
-      const txt = document.createElement('span');
-      txt.className = 'pt-txt';
-      txt.textContent = text;
-      li.append(dot, txt);
-    });
-
-    const seed = document.createElement('span');
-    seed.className = 'pt-seed';
-    seed.setAttribute('aria-hidden', 'true');
-    list.appendChild(seed);
-    list.classList.add('is-morph');
-
-    const dots = items.map(li => li.querySelector('.pt-dot'));
-    let anim = null;
-    let revealTimer = null;
-    let open = false;
-
-    const measure = () => {
-      const lr = list.getBoundingClientRect();
-      const first = dots[0].getBoundingClientRect();
-      const last = dots[dots.length - 1].getBoundingClientRect();
-      const totalH = Math.max(lr.height, 40);
-      // Resting seed sits at bottom-left holding the card's vertical rhythm
-      const seedTop = totalH - 10;
-      const lineTop = Math.max(0, first.top - lr.top);
-      const lineBottom = Math.min(totalH, last.bottom - lr.top);
-      const lineH = Math.max(16, lineBottom - lineTop);
-      return { seedTop, lineTop, lineH };
-    };
-
-    const resetSeedIdle = () => {
-      seed.style.top = 'auto';
-      seed.style.bottom = '0px';
-      seed.style.left = '0px';
-      seed.style.width = '10px';
-      seed.style.height = '10px';
-      seed.style.opacity = '1';
-    };
-
-    const show = () => {
-      if (open) return;
-      open = true;
-      clearTimeout(revealTimer);
-      if (anim) { anim.cancel(); anim = null; }
-
-      if (reduced.matches || !seed.animate) {
-        seed.style.opacity = '0';
-        card.classList.add('is-revealed');
-        return;
-      }
-
-      const { seedTop, lineTop, lineH } = measure();
-      seed.style.bottom = 'auto';
-      seed.style.top = seedTop + 'px';
-
-      // Phase 1: Dot stretches upward into a rounded lime line (pulling bottom edge up slightly to align with item 4)
-      // Phase 2: Line dissolves cleanly right as the 4 individual dots appear along it
-      anim = seed.animate([
-        { offset: 0,    left: '0px', top: seedTop + 'px',              width: '10px', height: '10px',             opacity: 1 },
-        { offset: 0.48, left: '2px', top: lineTop + 'px',              width: '6px',  height: lineH + 'px',       opacity: 1 },
-        { offset: 0.72, left: '2px', top: lineTop + 'px',              width: '5px',  height: lineH + 'px',       opacity: 0.9 },
-        { offset: 1,    left: '2px', top: lineTop + 'px',              width: '4px',  height: lineH + 'px',       opacity: 0 }
-      ], {
-        duration: 600,
-        easing: 'cubic-bezier(.22,1,.36,1)',
-        fill: 'forwards'
-      });
-
-      // Trigger 4 dots + staggered fading text right as the line reaches full span
-      revealTimer = setTimeout(() => {
-        if (open) card.classList.add('is-revealed');
-      }, 285);
-    };
-
-    const hide = () => {
-      if (!open) return;
-      open = false;
-      clearTimeout(revealTimer);
-      card.classList.remove('is-revealed');
-
-      if (anim) { anim.cancel(); anim = null; }
-
-      if (reduced.matches || !seed.animate) {
-        resetSeedIdle();
-        return;
-      }
-
-      const { seedTop, lineTop, lineH } = measure();
-      seed.style.bottom = 'auto';
-      anim = seed.animate([
-        { offset: 0,    left: '2px', top: lineTop + 'px', width: '5px',  height: lineH + 'px', opacity: 0.85 },
-        { offset: 0.45, left: '2px', top: lineTop + 'px', width: '6px',  height: lineH + 'px', opacity: 1 },
-        { offset: 1,    left: '0px', top: seedTop + 'px', width: '10px', height: '10px',       opacity: 1 }
-      ], {
-        duration: 470,
-        easing: 'cubic-bezier(.22,1,.36,1)',
-        fill: 'none'
-      });
-      anim.onfinish = () => { anim = null; resetSeedIdle(); };
-      anim.oncancel = () => { anim = null; };
-    };
-
-    card.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'touch') show();
-    });
-    card.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'touch') hide();
-    });
-    card.addEventListener('focusin', show);
-    card.addEventListener('focusout', (e) => {
-      if (!card.contains(e.relatedTarget)) hide();
-    });
-    // Tap toggle for touch devices
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) return;
-      if (window.matchMedia('(hover: none)').matches) {
-        open ? hide() : show();
-      }
-    });
-  });
-})();
 
+
+/* ==========================================================================
+
+   REVERTIBLE · Elastic slingshot segmented switcher (.partner-seg)
+
+   ========================================================================== */
+
+(() => {
+
+  document.querySelectorAll('[data-partner-switcher] .partner-seg').forEach(seg => {
+
+    const tabs = [...seg.querySelectorAll('[data-partner-mode]')];
+
+    if (tabs.length < 2) return;
+
+
+
+    seg.classList.add('is-elastic');
+
+    const pill = document.createElement('span');
+
+    pill.className = 'partner-seg-pill';
+
+    pill.setAttribute('aria-hidden', 'true');
+
+    seg.prepend(pill);
+
+
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let activeTab = tabs.find(t => t.classList.contains('is-active')) || tabs[0];
+
+    let anim = null;
+
+    let state = { left: 0, top: 0, width: 0, height: 0, scaleY: 1 };
+
+
+
+    const rectOf = (btn) => ({
+
+      left: btn.offsetLeft,
+
+      top: btn.offsetTop,
+
+      width: btn.offsetWidth,
+
+      height: btn.offsetHeight
+
+    });
+
+
+
+    const applyState = (s, transitionCss = 'none') => {
+
+      pill.style.transition = transitionCss;
+
+      pill.style.left = s.left + 'px';
+
+      pill.style.top = s.top + 'px';
+
+      pill.style.width = s.width + 'px';
+
+      pill.style.height = s.height + 'px';
+
+      pill.style.transform = `scaleX(1) scaleY(${s.scaleY})`;
+
+      state = { ...s };
+
+    };
+
+
+
+    const syncImmediate = () => {
+
+      if (anim) { anim.cancel(); anim = null; }
+
+      const cur = tabs.find(t => t.classList.contains('is-active')) || activeTab;
+
+      activeTab = cur;
+
+      const r = rectOf(cur);
+
+      pill.style.transformOrigin = '50% 50%';
+
+      applyState({ ...r, scaleY: 1 }, 'none');
+
+    };
+
+
+
+    // Hovering inactive tab: pill stretches into the inter-tab gap (never overlapping the other tab) & pinches vertically
+
+    const pullToward = (hoverBtn) => {
+
+      if (reduced.matches || hoverBtn === activeTab) return;
+
+      if (anim) { anim.cancel(); anim = null; }
+
+      const a = rectOf(activeTab);
+
+      const b = rectOf(hoverBtn);
+
+      if (Math.abs(a.top - b.top) > 8) return;
+
+      const goingRight = b.left > a.left;
+
+      const gap = goingRight ? (b.left - (a.left + a.width)) : (a.left - (b.left + b.width));
+
+      // Strictly stay clear of the other tab's bounds (leave at least 4px air)
+
+      const pull = Math.max(0, Math.min(18, Math.floor(gap - 4)));
+
+      const next = {
+
+        left: goingRight ? a.left : a.left - pull,
+
+        top: a.top,
+
+        width: a.width + pull,
+
+        height: a.height,
+
+        scaleY: 0.74
+
+      };
+
+      pill.style.transformOrigin = goingRight ? '0% 50%' : '100% 50%';
+
+      applyState(next, 'left 360ms cubic-bezier(.22,1,.36,1), width 360ms cubic-bezier(.22,1,.36,1), transform 360ms cubic-bezier(.22,1,.36,1)');
+
+    };
+
+
+
+    const relax = () => {
+
+      if (anim) return;
+
+      const a = rectOf(activeTab);
+
+      pill.style.transformOrigin = '50% 50%';
+
+      applyState({ ...a, scaleY: 1 }, 'left 390ms cubic-bezier(.22,1,.36,1), width 390ms cubic-bezier(.22,1,.36,1), transform 390ms cubic-bezier(.22,1,.36,1)');
+
+    };
+
+
+
+    // Clicking inactive tab: shoots across (50% slower = 690ms), squashes horizontally & bulges vertically at destination, then settles
+
+    const shootTo = (targetBtn) => {
+
+      const prevTab = activeTab;
+
+      activeTab = targetBtn;
+
+      const target = rectOf(targetBtn);
+
+
+
+      if (reduced.matches || prevTab === targetBtn || !pill.animate) {
+
+        syncImmediate();
+
+        return;
+
+      }
+
+
+
+      const cs = getComputedStyle(pill);
+
+      const curLeft = parseFloat(cs.left) || state.left;
+
+      const curTop = parseFloat(cs.top) || state.top;
+
+      const curWidth = parseFloat(cs.width) || state.width;
+
+      const curHeight = parseFloat(cs.height) || state.height;
+
+      const curScaleY = state.scaleY;
+
+
+
+      if (anim) { anim.cancel(); anim = null; }
+
+      pill.style.transition = 'none';
+
+
+
+      const sameRow = Math.abs(curTop - target.top) <= 8;
+
+      const goingRight = target.left > curLeft;
+
+      pill.style.transformOrigin = sameRow ? (goingRight ? '100% 50%' : '0% 50%') : '50% 50%';
+
+
+
+      const midLeft = goingRight
+
+        ? curLeft + (target.left - curLeft) * 0.48
+
+        : target.left + (curLeft - target.left) * 0.28;
+
+      const midWidth = Math.max(curWidth, target.width) + (sameRow ? 14 : 0);
+
+
+
+      anim = pill.animate([
+
+        {
+
+          offset: 0,
+
+          left: curLeft + 'px',
+
+          top: curTop + 'px',
+
+          width: curWidth + 'px',
+
+          height: curHeight + 'px',
+
+          transform: `scaleX(1) scaleY(${curScaleY})`
+
+        },
+
+        {
+
+          offset: 0.32,
+
+          left: midLeft + 'px',
+
+          top: (curTop + (target.top - curTop) * 0.5) + 'px',
+
+          width: midWidth + 'px',
+
+          height: target.height + 'px',
+
+          transform: 'scaleX(1.06) scaleY(0.74)'
+
+        },
+
+        {
+
+          offset: 0.62,
+
+          left: target.left + 'px',
+
+          top: target.top + 'px',
+
+          width: target.width + 'px',
+
+          height: target.height + 'px',
+
+          transform: 'scaleX(0.89) scaleY(1.22)'
+
+        },
+
+        {
+
+          offset: 0.83,
+
+          left: target.left + 'px',
+
+          top: target.top + 'px',
+
+          width: target.width + 'px',
+
+          height: target.height + 'px',
+
+          transform: 'scaleX(1.03) scaleY(0.95)'
+
+        },
+
+        {
+
+          offset: 1,
+
+          left: target.left + 'px',
+
+          top: target.top + 'px',
+
+          width: target.width + 'px',
+
+          height: target.height + 'px',
+
+          transform: 'scaleX(1) scaleY(1)'
+
+        }
+
+      ], {
+
+        duration: 690,
+
+        easing: 'cubic-bezier(.22,1,.36,1)',
+
+        fill: 'none'
+
+      });
+
+
+
+      const finish = () => {
+
+        anim = null;
+
+        pill.style.transformOrigin = '50% 50%';
+
+        applyState({ ...target, scaleY: 1 }, 'none');
+
+      };
+
+      anim.onfinish = finish;
+
+      anim.oncancel = () => { anim = null; };
+
+    };
+
+
+
+    tabs.forEach(btn => {
+
+      btn.addEventListener('pointerenter', (e) => {
+
+        if (e.pointerType !== 'touch') pullToward(btn);
+
+      });
+
+      btn.addEventListener('focus', () => pullToward(btn));
+
+      btn.addEventListener('pointerleave', () => relax());
+
+      btn.addEventListener('blur', () => relax());
+
+      btn.addEventListener('click', () => shootTo(btn));
+
+    });
+
+
+
+    seg.addEventListener('pointerleave', () => relax());
+
+    window.addEventListener('hashchange', () => {
+
+      requestAnimationFrame(() => {
+
+        const next = tabs.find(t => t.classList.contains('is-active'));
+
+        if (next && next !== activeTab) shootTo(next);
+
+      });
+
+    });
+
+
+
+    if ('ResizeObserver' in window) {
+
+      new ResizeObserver(() => syncImmediate()).observe(seg);
+
+    } else {
+
+      window.addEventListener('resize', syncImmediate);
+
+    }
+
+    if (document.fonts && document.fonts.ready) {
+
+      document.fonts.ready.then(syncImmediate);
+
+    }
+
+    requestAnimationFrame(syncImmediate);
+
+  });
+
+})();
+
+/* END REVERTIBLE · Elastic slingshot segmented switcher */
+
+
+
+/* ==========================================================================
+
+   Partner card lime dot -> vertical rounded line -> 4 dots + sliding text
+
+   ========================================================================== */
+
+(() => {
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const cards = [...document.querySelectorAll('.partner-grid-v2 .partner-card')].filter(c => c.querySelector('.partner-tags'));
+
+  if (!cards.length) return;
+
+
+
+  cards.forEach(card => {
+
+    const list = card.querySelector('.partner-tags');
+
+    const items = [...list.querySelectorAll('li')];
+
+    if (!items.length) return;
+
+
+
+    // Wrap each item in dot + text span, preserving exact copy
+
+    items.forEach(li => {
+
+      const text = li.textContent.trim();
+
+      li.textContent = '';
+
+      const dot = document.createElement('span');
+
+      dot.className = 'pt-dot';
+
+      dot.setAttribute('aria-hidden', 'true');
+
+      const txt = document.createElement('span');
+
+      txt.className = 'pt-txt';
+
+      txt.textContent = text;
+
+      li.append(dot, txt);
+
+    });
+
+
+
+    const seed = document.createElement('span');
+
+    seed.className = 'pt-seed';
+
+    seed.setAttribute('aria-hidden', 'true');
+
+    list.appendChild(seed);
+
+    list.classList.add('is-morph');
+
+
+
+    const dots = items.map(li => li.querySelector('.pt-dot'));
+
+    let anim = null;
+
+    let revealTimer = null;
+
+    let open = false;
+
+
+
+    const measure = () => {
+
+      const lr = list.getBoundingClientRect();
+
+      const first = dots[0].getBoundingClientRect();
+
+      const last = dots[dots.length - 1].getBoundingClientRect();
+
+      const totalH = Math.max(lr.height, 40);
+
+      // Resting seed sits at bottom-left holding the card's vertical rhythm
+
+      const seedTop = totalH - 10;
+
+      const lineTop = Math.max(0, first.top - lr.top);
+
+      const lineBottom = Math.min(totalH, last.bottom - lr.top);
+
+      const lineH = Math.max(16, lineBottom - lineTop);
+
+      return { seedTop, lineTop, lineH };
+
+    };
+
+
+
+    const resetSeedIdle = () => {
+
+      seed.style.top = 'auto';
+
+      seed.style.bottom = '0px';
+
+      seed.style.left = '0px';
+
+      seed.style.width = '10px';
+
+      seed.style.height = '10px';
+
+      seed.style.opacity = '1';
+
+    };
+
+
+
+    const show = () => {
+
+      if (open) return;
+
+      open = true;
+
+      clearTimeout(revealTimer);
+
+      if (anim) { anim.cancel(); anim = null; }
+
+
+
+      if (reduced.matches || !seed.animate) {
+
+        seed.style.opacity = '0';
+
+        card.classList.add('is-revealed');
+
+        return;
+
+      }
+
+
+
+      const { seedTop, lineTop, lineH } = measure();
+
+      seed.style.bottom = 'auto';
+
+      seed.style.top = seedTop + 'px';
+
+
+
+      // Phase 1: Dot stretches upward into a rounded lime line (pulling bottom edge up slightly to align with item 4)
+
+      // Phase 2: Line dissolves cleanly right as the 4 individual dots appear along it
+
+      anim = seed.animate([
+
+        { offset: 0,    left: '0px', top: seedTop + 'px',              width: '10px', height: '10px',             opacity: 1 },
+
+        { offset: 0.48, left: '2px', top: lineTop + 'px',              width: '6px',  height: lineH + 'px',       opacity: 1 },
+
+        { offset: 0.72, left: '2px', top: lineTop + 'px',              width: '5px',  height: lineH + 'px',       opacity: 0.9 },
+
+        { offset: 1,    left: '2px', top: lineTop + 'px',              width: '4px',  height: lineH + 'px',       opacity: 0 }
+
+      ], {
+
+        duration: 600,
+
+        easing: 'cubic-bezier(.22,1,.36,1)',
+
+        fill: 'forwards'
+
+      });
+
+
+
+      // Trigger 4 dots + staggered fading text right as the line reaches full span
+
+      revealTimer = setTimeout(() => {
+
+        if (open) card.classList.add('is-revealed');
+
+      }, 285);
+
+    };
+
+
+
+    const hide = () => {
+
+      if (!open) return;
+
+      open = false;
+
+      clearTimeout(revealTimer);
+
+      card.classList.remove('is-revealed');
+
+
+
+      if (anim) { anim.cancel(); anim = null; }
+
+
+
+      if (reduced.matches || !seed.animate) {
+
+        resetSeedIdle();
+
+        return;
+
+      }
+
+
+
+      const { seedTop, lineTop, lineH } = measure();
+
+      seed.style.bottom = 'auto';
+
+      anim = seed.animate([
+
+        { offset: 0,    left: '2px', top: lineTop + 'px', width: '5px',  height: lineH + 'px', opacity: 0.85 },
+
+        { offset: 0.45, left: '2px', top: lineTop + 'px', width: '6px',  height: lineH + 'px', opacity: 1 },
+
+        { offset: 1,    left: '0px', top: seedTop + 'px', width: '10px', height: '10px',       opacity: 1 }
+
+      ], {
+
+        duration: 470,
+
+        easing: 'cubic-bezier(.22,1,.36,1)',
+
+        fill: 'none'
+
+      });
+
+      anim.onfinish = () => { anim = null; resetSeedIdle(); };
+
+      anim.oncancel = () => { anim = null; };
+
+    };
+
+
+
+    card.addEventListener('pointerenter', (e) => {
+
+      if (e.pointerType !== 'touch') show();
+
+    });
+
+    card.addEventListener('pointerleave', (e) => {
+
+      if (e.pointerType !== 'touch') hide();
+
+    });
+
+    card.addEventListener('focusin', show);
+
+    card.addEventListener('focusout', (e) => {
+
+      if (!card.contains(e.relatedTarget)) hide();
+
+    });
+
+    // Tap toggle for touch devices
+
+    card.addEventListener('click', (e) => {
+
+      if (e.target.closest('a, button')) return;
+
+      if (window.matchMedia('(hover: none)').matches) {
+
+        open ? hide() : show();
+
+      }
+
+    });
+
+  });
+
+})();
+// Call 22.12.2026 (rec14.m4a): collapsible dense SEO service list
+(() => {
+  const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  document.querySelectorAll('.srv-a-shelf-list.is-seo-dense').forEach(list => {
+    const items = list.querySelectorAll('li');
+    if (items.length <= 6 || list.dataset.srvToggleInit) return;
+    list.dataset.srvToggleInit = '1';
+    list.classList.add('is-collapsed');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'srv-a-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    const lblShow = isEn ? `Show all ${items.length} items` : `Показать весь состав (${items.length})`;
+    const lblHide = isEn ? 'Collapse list' : 'Свернуть';
+    btn.textContent = lblShow;
+    btn.addEventListener('click', () => {
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.textContent = collapsed ? lblShow : lblHide;
+    });
+    list.after(btn);
+  });
+})();
