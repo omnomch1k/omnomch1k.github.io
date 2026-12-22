@@ -4889,18 +4889,31 @@ dialog button[aria-label*="Close"],
   font: 500 13px/1.25 var(--inter);
 }
 
-/* ── Vika textured hand-drawn brand icons v3 (site-wide test, 21.12.2026) ── */
+/* ── Vika dry-brush ("малярные") icons v4 (replacing v3 where available, 22.12.2026) ── */
 .rk-sym--star{
-  -webkit-mask: url('/assets/accents/v3/star.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/star.png') center/contain no-repeat!important;
+  -webkit-mask: url('/assets/accents/v4/star.png') center/contain no-repeat!important;
+  mask: url('/assets/accents/v4/star.png') center/contain no-repeat!important;
 }
-.rk-sym--spark{
-  -webkit-mask: url('/assets/accents/v3/spark.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/spark.png') center/contain no-repeat!important;
+.rk-sym--spark,
+.star .star-drawn{
+  -webkit-mask: url('/assets/accents/v4/spark.png') center/contain no-repeat!important;
+  mask: url('/assets/accents/v4/spark.png') center/contain no-repeat!important;
 }
 .rk-sym--spiral{
-  -webkit-mask: url('/assets/accents/v3/spiral.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/spiral.png') center/contain no-repeat!important;
+  -webkit-mask: url('/assets/accents/v4/spiral.png') center/contain no-repeat!important;
+  mask: url('/assets/accents/v4/spiral.png') center/contain no-repeat!important;
+}
+.rk-sym--plus{
+  -webkit-mask: url('/assets/accents/v4/plus.png') center/contain no-repeat!important;
+  mask: url('/assets/accents/v4/plus.png') center/contain no-repeat!important;
+}
+.rk-sym--wave{
+  -webkit-mask: url('/assets/accents/v4/wave.png') center/contain no-repeat!important;
+  mask: url('/assets/accents/v4/wave.png') center/contain no-repeat!important;
+}
+.rk-sym--bubble{
+  -webkit-mask: url('/assets/accents/v4/circle.png') center/contain no-repeat!important;
+  mask: url('/assets/accents/v4/circle.png') center/contain no-repeat!important;
 }
 .rk-sym--quotes{
   -webkit-mask: url('/assets/accents/v3/quotes.png') center/contain no-repeat!important;
@@ -4915,17 +4928,9 @@ dialog button[aria-label*="Close"],
   -webkit-mask: url('/assets/accents/v3/heart.png') center/contain no-repeat!important;
   mask: url('/assets/accents/v3/heart.png') center/contain no-repeat!important;
 }
-.rk-sym--plus{
-  -webkit-mask: url('/assets/accents/v3/plus.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/plus.png') center/contain no-repeat!important;
-}
 .rk-sym--bang{
   -webkit-mask: url('/assets/accents/v3/bang.png') center/contain no-repeat!important;
   mask: url('/assets/accents/v3/bang.png') center/contain no-repeat!important;
-}
-.rk-sym--bubble{
-  -webkit-mask: url('/assets/accents/v3/circle.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/circle.png') center/contain no-repeat!important;
 }
 
 /* ── ShGP Hero Визуализация/Реализация switcher + reusable Video block + Cultural Code note (22.12.2026) ── */
