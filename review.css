@@ -1476,11 +1476,11 @@ body:has(.hero) .mast .locale .locale-current{background:var(--li)!important;col
 header a.rk-hl::before,.mast nav a[aria-current="page"]::before,.mast nav a.rk-hl::before,
 .mast nav a[aria-current="page"]::after,.mast nav a.rk-hl::after{display:none!important;content:none!important}
 .mast nav a[aria-current="page"] [data-navlink-text],.mast nav a.rk-hl [data-navlink-text]{
- display:inline;font-weight:600!important;color:var(--pl)!important;padding:2px 6px!important;
+ display:inline;font-weight:600!important;color:var(--pl)!important;padding:0 2px!important;
  background-image:linear-gradient(var(--li),var(--li))!important;
  background-repeat:no-repeat!important;
- background-position:0 50%!important;
- background-size:100% 100%!important;
+ background-position:0 92%!important;
+ background-size:100% 42%!important;
  border-radius:0!important;
 }
 .mast nav a[aria-current="page"] .rk-ni-frame,
