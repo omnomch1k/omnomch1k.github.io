@@ -3523,11 +3523,11 @@ body.legacy #content .shgp-q blockquote,
 /* v25.4 · Full-Width Horizontal "Слои кальки" on /cooperation/#project (spread horizontally + lockable + large scale) */
 .rk-ly-block{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
 .rk-ly-head{
-  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
-  gap:clamp(20px,4vw,56px);align-items:start;
+  display:grid;grid-template-columns:minmax(310px,.56fr) minmax(0,1.44fr);
+  gap:clamp(20px,3vw,44px);align-items:start;
 }
 .rk-ly-head h2{margin:0}
-.rk-ly-head-copy{display:flex;flex-direction:column;gap:12px}
+.rk-ly-head-copy{display:flex;flex-direction:column;gap:14px}
 .rk-ly-head-copy p{margin:0;font:400 var(--t-body)/1.58 var(--inter);color:var(--stone)}
 .rk-ly-head-copy a{color:var(--ri);font-weight:500}
 .rk-ly-stage{
@@ -4619,6 +4619,7 @@ body.legacy #content .shgp-q blockquote,
   line-height: 1.04!important;
   letter-spacing: -.042em!important;
   color: var(--pl)!important;
+  text-wrap: balance;
 }
 
 /* ── Call 20.12.2026: Horizontal rectangular Partner cards (photo right, no giant squares) ── */
