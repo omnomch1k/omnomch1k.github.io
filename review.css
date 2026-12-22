@@ -4706,13 +4706,17 @@ body.legacy #content .shgp-q blockquote,
 .hrail-controls .hrail-bar{ flex: 1 1 auto; margin-top: 0!important; }
 .hrail-arrows{ display: flex; gap: 8px; flex: none; }
 .hrail-btn{
-  width: 38px; height: 38px; border-radius: 50%;
-  border: 1px solid var(--pl); background: #fff; color: var(--pl);
-  font: 500 18px/1 var(--inter); display: grid; place-items: center;
-  cursor: pointer; transition: background 180ms ease, color 180ms ease;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 0; padding: 0;
+  background: var(--lav); color: var(--pl);
+  display: inline-flex; align-items: center; justify-content: center;
+  line-height: 0;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 200ms cubic-bezier(.22,1,.36,1);
 }
+.hrail-btn svg{ display: block; width: 18px; height: 18px; }
 .hrail-btn:hover, .hrail-btn:focus-visible{
-  background: var(--pl); color: var(--li);
+  background: var(--li); color: var(--pl); transform: scale(1.06);
 }
 .other-projects-rail .pc-text,
 .other-projects-rail .tile p,
@@ -4771,29 +4775,36 @@ body.legacy #content .shgp-q blockquote,
   display: none!important;
 }
 
-/* Manual prev/next arrows on hero slideshows (Call 20.12.2026) */
+/* Manual prev/next arrows on project hero slideshows — crisp centered SVG, REIKA solid white -> lime */
 .hero-nav-arrows{
   position: absolute;
-  right: clamp(16px, 3vw, 36px);
-  bottom: clamp(16px, 3vw, 28px);
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 26px);
   z-index: 6;
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 .hero-nav-btn{
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.55);
-  background: rgba(64,49,61,.58);
-  color: #fff;
-  backdrop-filter: blur(6px);
-  font: 500 18px/1 var(--inter);
-  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--pl);
+  box-shadow: 0 2px 12px rgba(25,18,24,.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background 180ms ease, color 180ms ease, transform 200ms cubic-bezier(.22,1,.36,1);
 }
+.hero-nav-btn svg{ display: block; width: 18px; height: 18px; flex: none; }
 .hero-nav-btn:hover, .hero-nav-btn:focus-visible{
-  background: var(--li); color: var(--pl); border-color: var(--li);
+  background: var(--li);
+  color: var(--pl);
+  transform: scale(1.06);
 }
+.hero-nav-btn:active{ transform: scale(.96); }
 
 /* ── Call 21.12.2026: Services shelf sub-description (zone 1) + clean dense SEO list (zone 2) ── */
 .srv-a-shelf-sub{

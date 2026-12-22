@@ -405,8 +405,10 @@ if (pageActions) {
   if (isProjectHero && !hero.querySelector('.hero-nav-arrows')) {
     const nav = document.createElement('div');
     nav.className = 'hero-nav-arrows';
-    nav.innerHTML = '<button type="button" class="hero-nav-btn" data-hero-prev aria-label="Предыдущий кадр" data-no-marker>←</button>'
-                  + '<button type="button" class="hero-nav-btn" data-hero-next aria-label="Следующий кадр" data-no-marker>→</button>';
+    const svgL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
+    const svgR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+    nav.innerHTML = `<button type="button" class="hero-nav-btn" data-hero-prev aria-label="Предыдущий кадр" data-no-marker>${svgL}</button>`
+                  + `<button type="button" class="hero-nav-btn" data-hero-next aria-label="Следующий кадр" data-no-marker>${svgR}</button>`;
     hero.appendChild(nav);
     nav.querySelector('[data-hero-prev]').addEventListener('click', () => { show(idx - 1); restart(); });
     nav.querySelector('[data-hero-next]').addEventListener('click', () => { show(idx + 1); restart(); });
