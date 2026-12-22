@@ -592,6 +592,18 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
         tb.setAttribute('aria-selected', String(on));
       });
     };
+    const lockPanels = () => {
+      const mWas = mainGrid.hidden, aWas = altGrid.hidden;
+      mainGrid.style.minHeight = ''; altGrid.style.minHeight = '';
+      mainGrid.hidden = false; altGrid.hidden = false;
+      const maxH = Math.max(mainGrid.offsetHeight, altGrid.offsetHeight);
+      mainGrid.hidden = mWas; altGrid.hidden = aWas;
+      if (maxH > 0) { mainGrid.style.minHeight = maxH + 'px'; altGrid.style.minHeight = maxH + 'px'; }
+    };
+    lockPanels();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockPanels);
+    let pT = null;
+    window.addEventListener('resize', () => { clearTimeout(pT); pT = setTimeout(lockPanels, 140); });
     tabs.forEach(tb => tb.addEventListener('click', () => setMode(tb.dataset.partnerMode)));
     if (location.hash === '#career') setMode('alt');
     window.addEventListener('hashchange', () => { if (location.hash === '#career') setMode('alt'); });
@@ -935,6 +947,7 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
   const cMeta = sec.querySelector('[data-a2-c-meta]');
   const cTitle = sec.querySelector('[data-a2-c-title]');
   const cDesc = sec.querySelector('[data-a2-c-desc]');
+  const card = sec.querySelector('.a2-card');
   const prevBtn = sec.querySelector('[data-a2-prev]');
   const nextBtn = sec.querySelector('[data-a2-next]');
   const isEn = document.documentElement.lang === 'en';
@@ -974,6 +987,22 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
       if (e.pointerType === 'mouse') select(i);
     });
   });
+  const lockCard = () => {
+    if (!card || !nodes.length) return;
+    card.style.minHeight = '';
+    let maxH = 0;
+    for (let i = 0; i < nodes.length; i++) {
+      renderCard(i);
+      const h = card.offsetHeight;
+      if (h > maxH) maxH = h;
+    }
+    renderCard(cur);
+    if (maxH > 0) card.style.minHeight = maxH + 'px';
+  };
+  lockCard();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockCard);
+  let a2T = null;
+  window.addEventListener('resize', () => { clearTimeout(a2T); a2T = setTimeout(lockCard, 120); });
   if (prevBtn) prevBtn.addEventListener('click', () => select(cur - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => select(cur + 1));
 
