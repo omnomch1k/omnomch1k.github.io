@@ -4889,31 +4889,37 @@ dialog button[aria-label*="Close"],
   font: 500 13px/1.25 var(--inter);
 }
 
-/* ── Vika dry-brush ("малярные") icons v4 (replacing v3 where available, 22.12.2026) ── */
+/* ── Vika dry-brush ("малярные") icons v4 — real RGBA PNGs preserving overlapping translucent brush strokes (22.12.2026) ── */
 .rk-sym--star{
-  -webkit-mask: url('/assets/accents/v4/star.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v4/star.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v4/star.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--spark,
 .star .star-drawn{
-  -webkit-mask: url('/assets/accents/v4/spark.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v4/spark.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v4/spark.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--spiral{
-  -webkit-mask: url('/assets/accents/v4/spiral.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v4/spiral.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v4/spiral.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--plus{
-  -webkit-mask: url('/assets/accents/v4/plus.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v4/plus.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v4/plus.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--wave{
-  -webkit-mask: url('/assets/accents/v4/wave.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v4/wave.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v4/wave.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--bubble{
-  -webkit-mask: url('/assets/accents/v4/circle.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v4/circle.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v4/circle.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--quotes{
   -webkit-mask: url('/assets/accents/v3/quotes.png') center/contain no-repeat!important;
@@ -5053,14 +5059,6 @@ html:has(body.legacy #root[data-page="schelkovo"]){
 }
 body.legacy{
   background: #fff!important;
-}
-.rk-sym--wave{
-  -webkit-mask: url('/assets/accents/v3/dash.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/dash.png') center/contain no-repeat!important;
-}
-.star .star-drawn{
-  -webkit-mask: url('/assets/accents/v3/spark.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/spark.png') center/contain no-repeat!important;
 }
 .motion-page .motion-box .demo-heart{
   background: var(--li)!important;
