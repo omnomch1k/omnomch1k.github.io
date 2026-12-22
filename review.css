@@ -5038,6 +5038,17 @@ dialog button[aria-label*="Close"],
   color: var(--stone);
   max-width: 68ch;
 }
+
+/* ── ShGP pattern: remove inline strip above footer, use real pattern strictly as overscroll backdrop ("подъюбник") ── */
+.pattern{
+  display: none!important;
+}
+html:has(body.legacy #root[data-page="schelkovo"]){
+  background: #e9e9dd url('/assets/park/pattern-summer.png') center top / 680px auto repeat!important;
+}
+body.legacy{
+  background: #fff!important;
+}
 .rk-sym--wave{
   -webkit-mask: url('/assets/accents/v3/dash.png') center/contain no-repeat!important;
   mask: url('/assets/accents/v3/dash.png') center/contain no-repeat!important;
