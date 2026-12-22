@@ -411,6 +411,35 @@ if (pageActions) {
     nav.querySelector('[data-hero-prev]').addEventListener('click', () => { show(idx - 1); restart(); });
     nav.querySelector('[data-hero-next]').addEventListener('click', () => { show(idx + 1); restart(); });
   }
+  // ShGP Hero Визуализация / Реализация mode switcher (22.12.2026)
+  const modeBtns = [...document.querySelectorAll('[data-hero-mode]')];
+  if (modeBtns.length) {
+    const allModeImgs = [...hero.querySelectorAll('[data-mode]')];
+    const switchMode = mode => {
+      modeBtns.forEach(b => {
+        const active = b.dataset.heroMode === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      const visible = [];
+      allModeImgs.forEach(im => {
+        const match = im.dataset.mode === mode;
+        im.hidden = !match;
+        im.classList.toggle('is-active', false);
+        if (match) visible.push(im);
+      });
+      if (visible[0]) visible[0].classList.add('is-active');
+      imgs.length = 0;
+      imgs.push(...visible);
+      idx = 0;
+      pips.forEach((p, i) => {
+        p.hidden = i >= visible.length;
+        p.setAttribute('aria-selected', String(i === 0));
+      });
+      restart();
+    };
+    modeBtns.forEach(b => b.addEventListener('click', () => switchMode(b.dataset.heroMode)));
+  }
   const heroStar = hero.querySelector('.star');
   if (heroStar) {
     heroStar.addEventListener('click', () => {
