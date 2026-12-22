@@ -5070,452 +5070,111 @@ body.legacy{
   background: url('/assets/accents/v4/heart.png?v=3') center/contain no-repeat!important;
 }
 
-/* ══ MERGED DANYA PARTNER CARDS + ELASTIC SWITCHER + DOT MORPH (22.12.2026) ══ */
-/* Danya ced9e61 */
-
-/* Partner card advantage list variants (A: lime dots, D: 01-04 grid, F: metric + icon tiles) */
-.partner-grid-v2:not(.is-alt-grid) .partner-points{
-  grid-column: 1!important;
-  grid-row: 3!important;
-  align-self: end!important;
-  margin: 10px 0 0!important;
-  padding: 0!important;
-  list-style: none!important;
-}
-@media(max-width:560px){
-  .partner-grid-v2:not(.is-alt-grid) .partner-points{ grid-row: 4!important; }
-}
-
-/* Variant A — lime dots */
-.partner-points--a{
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-.partner-points--a li{
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font: 500 14.5px/1.38 var(--inter);
-  color: var(--ri);
-}
-.partner-points--a .pp-dot{
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--li);
-  box-shadow: 0 0 0 1px rgba(49,41,48,.14);
-  flex: none;
-}
-
-/* Variant D — numbered 01-04 grid */
-.partner-points--d{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 18px;
-}
-.partner-points--d li{
-  border-top: 2px solid var(--li);
-  padding-top: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.partner-points--d .pp-num{
-  font: 600 11.5px/1.2 var(--inter);
-  letter-spacing: .04em;
-  color: var(--stone);
-  font-variant-numeric: tabular-nums;
-}
-.partner-points--d .pp-txt{
-  font: 500 14px/1.35 var(--inter);
-  color: var(--ri);
-}
-
-/* Variant F — metric tile + icon tiles (2x2 clean grid inside card column) */
-.partner-points--f{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: #fff;
-  border: 1px solid #e3e1ec;
-}
-.partner-points--f li{
-  padding: 12px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-right: 1px solid #e3e1ec;
-  border-bottom: 1px solid #e3e1ec;
-}
-.partner-points--f li:nth-child(2n){ border-right: 0; }
-.partner-points--f li:nth-child(n+3){ border-bottom: 0; }
-.partner-points--f li.is-metric{
-  background: var(--li);
-  color: var(--ri);
-}
-.partner-points--f .pp-val{
-  font: 600 26px/1 var(--inter);
-  letter-spacing: -.02em;
-  color: var(--ri);
-}
-.partner-points--f .pp-ico{
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--li);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.partner-points--f .pp-ico svg{
-  width: 15px;
-  height: 15px;
-  display: block;
-}
-.partner-points--f .pp-lbl{
-  font: 500 13px/1.32 var(--inter);
-  color: var(--ri);
-}
-@media(max-width:420px){
-  .partner-points--d,
-  .partner-points--f{ grid-template-columns: 1fr; }
-  .partner-points--f li{ border-right: 0; border-bottom: 1px solid #e3e1ec; }
-  .partner-points--f li:last-child{ border-bottom: 0; }
-}
-
-/* Danya 5d3fe2c */
-/* Partner cards: unified Variant D (01-04) in left column + full-height balanced photo right */
-  grid-template-columns: minmax(0, 1.38fr) minmax(190px, 1fr)!important;
-  grid-template-rows: auto auto 1fr!important;
-  column-gap: clamp(18px, 1.8vw, 26px)!important;
-  row-gap: 10px!important;
-  padding: 24px!important;
-  align-items: start!important;
-  grid-row: 1 / -1!important;
-  height: 100%!important;
-  min-height: 240px!important;
-  aspect-ratio: auto!important;
-  align-self: stretch!important;
-}
-.partner-grid-v2:not(.is-alt-grid) .partner-pic img{
-  width: 100%!important;
-  height: 100%!important;
-  object-fit: cover!important;
-  object-position: center!important;
-  grid-column: 1!important;
-  grid-row: 1!important;
-  font-size: clamp(18.5px, 1.42vw, 22px)!important;
-  margin: 0!important;
-  grid-column: 1!important;
-  grid-row: 2!important;
-  line-height: 1.48!important;
-  margin: 0!important;
-  grid-column: 1!important;
-  align-self: end!important;
-  margin: 18px 0 0!important;
-  gap: 14px 18px;
-  padding-top: 8px;
-  gap: 3px;
-  font: 500 11.5px/1.2 var(--inter);
-  font: 500 13.5px/1.32 var(--inter);
-@media(max-width:1100px){
-  .partner-grid-v2:not(.is-alt-grid){ grid-template-columns: 1fr!important; }
-  .partner-grid-v2:not(.is-alt-grid) .partner-card{
-    grid-template-columns: minmax(0, 1.35fr) minmax(200px, 1fr)!important;
-  }
-@media(max-width:600px){
-  .partner-grid-v2:not(.is-alt-grid) .partner-card{
-    grid-template-columns: 1fr!important;
-    grid-template-rows: auto auto auto auto!important;
-    padding: 20px!important;
-  }
-  .partner-grid-v2:not(.is-alt-grid) .partner-pic{
-    grid-column: 1!important;
-    grid-row: 1!important;
-    width: 100%!important;
-    height: auto!important;
-    min-height: 0!important;
-    aspect-ratio: 4 / 3!important;
-  .partner-grid-v2:not(.is-alt-grid) .partner-card h3{ grid-row: 2!important; }
-  .partner-grid-v2:not(.is-alt-grid) .partner-card p{ grid-row: 3!important; }
-  .partner-grid-v2:not(.is-alt-grid) .partner-points{
-    grid-column: 1!important;
-    grid-row: 4!important;
-    margin-top: 12px!important;
-@media(max-width:400px){
-
-/* Danya 085f563 */
-
-/* Alt partner cards: 4-tile icon strip (Variant F style) */
-.alt-points--f{
-  list-style: none!important;
-  margin: 4px 0 0!important;
-  padding: 0!important;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #fff;
-  border: 1px solid #e3e1ec;
-}
-.alt-points--f li{
-  padding: 13px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border-left: 1px solid #e3e1ec;
-  min-width: 0;
-}
-.alt-points--f li:first-child{ border-left: 0; }
-.alt-points--f .ap-ico{
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--li);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.alt-points--f .ap-ico svg{
-  width: 15px;
-  height: 15px;
-  display: block;
-}
-.alt-points--f .ap-lbl{
-  font: 500 12px/1.32 var(--inter);
-  color: var(--ri);
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-@media(max-width:1280px) and (min-width:781px), (max-width:580px){
-  .alt-points--f{
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .alt-points--f li{
-    border-left: 0;
-    border-right: 1px solid #e3e1ec;
-    border-bottom: 1px solid #e3e1ec;
-  }
-  .alt-points--f li:nth-child(2n){ border-right: 0; }
-  .alt-points--f li:nth-child(n+3){ border-bottom: 0; }
-}
-
-/* Danya 5cabb18 */
-
-/* Full-width dark-plum closing banner for career card below 2x2 alt cards */
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-career{
-  grid-column: 1 / -1;
-  min-height: 0;
-}
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-career p{
-  max-width: 72ch;
-}
-
-/* Danya c0e045b */
-/* Unified partner cards (main with 4:3 photo + alt without photo) with calm borderless architectural tags */
-.partner-grid-v2:not(.is-alt-grid){
+/* ══ DANYA PARTNER CARDS + ELASTIC SWITCHER + DOT MORPH (clean intact 2b6b63c) ══ */
+/* Unified partner cards (BOTH main & alt tabs share identical photo + dot-morph layout) */
+.partner-grid-v2{
   grid-template-columns: repeat(2, minmax(0, 1fr))!important;
   gap: 20px!important;
   align-items: stretch!important;
 }
-  display: flex!important;
-  flex-direction: column!important;
-  gap: 16px!important;
-  background: var(--lav)!important;
-  height: 100%;
-}
-.partner-card-top{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(176px, 38%, 232px);
-  gap: 20px;
-  align-items: start;
-}
-.partner-card-copy{
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  min-width: 0;
-  grid-column: auto!important;
-  grid-row: auto!important;
-  height: auto!important;
-  min-height: 0!important;
-  aspect-ratio: 4 / 3!important;
-  margin: 0!important;
-  overflow: hidden!important;
-  background: #dedbe8;
-  display: block;
-  grid-column: auto!important;
-  grid-row: auto!important;
-  font-size: clamp(18.5px, 1.4vw, 21.5px)!important;
-  grid-column: auto!important;
-  grid-row: auto!important;
-  line-height: 1.5!important;
-
-/* Equal-height alt grid */
-.partner-grid-v2.is-alt-grid{
-  align-items: stretch!important;
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-card{
-  min-height: 248px;
-  gap: 14px;
-/* Calm borderless white architectural tags shared by both tabs */
-.partner-tags{
-  margin: auto 0 0!important;
-  padding: 2px 0 0!important;
-  flex-wrap: wrap;
-  gap: 7px;
-.partner-tags li{
-  background: #fff;
-  border: 0;
-  padding: 6px 11px;
-  font: 500 12.5px/1.25 var(--inter);
-  color: var(--pl);
-
-@media(max-width:1060px){
-  .partner-grid-v2:not(.is-alt-grid){ grid-template-columns: 1fr!important; }
-@media(max-width:560px){
-  .partner-grid-v2:not(.is-alt-grid) .partner-card{ padding: 20px!important; }
-  .partner-card-top{ grid-template-columns: 1fr; gap: 14px; }
-  .partner-grid-v2:not(.is-alt-grid) .partner-pic{ order: -1; }
-
-/* Danya 0002942 */
+.partner-grid-v2 .partner-card{
   display: grid!important;
   grid-template-columns: minmax(0, 1fr) clamp(188px, 36%, 244px)!important;
   grid-template-rows: auto 1fr!important;
   column-gap: 22px!important;
   row-gap: 14px!important;
   align-items: start!important;
-.partner-grid-v2:not(.is-alt-grid) .partner-card-top{
+  padding: 24px!important;
+  background: var(--lav)!important;
+  height: 100%;
+  min-height: 0!important;
+}
+.partner-grid-v2 .partner-card.is-alt-career{
+  background: var(--pl)!important;
+  color: #fff!important;
+}
+.partner-grid-v2 .partner-card.is-alt-career h3{ color: #fff!important; }
+.partner-grid-v2 .partner-card.is-alt-career p{ color: rgba(238,236,246,.84)!important; }
+.partner-grid-v2 .partner-card.is-alt-career .partner-act{
+  grid-column: 1!important;
+  grid-row: 2!important;
+  align-self: end!important;
+  margin: 0!important;
+  padding: 0!important;
+}
+.partner-grid-v2 .partner-card.is-alt-career .partner-act a{
+  color: #fff!important;
+}
+.partner-grid-v2 .partner-card-top{
   display: contents!important;
-.partner-grid-v2:not(.is-alt-grid) .partner-card-copy{
+}
+.partner-grid-v2 .partner-card-copy{
   grid-column: 1!important;
   grid-row: 1!important;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.partner-grid-v2 .partner-pic{
   grid-column: 2!important;
   grid-row: 1 / 3!important;
+  width: 100%!important;
   height: 100%!important;
   min-height: 184px!important;
   aspect-ratio: auto!important;
   align-self: stretch!important;
-.partner-grid-v2:not(.is-alt-grid) .partner-tags{
+  margin: 0!important;
+  overflow: hidden!important;
+  background: #dedbe8;
+}
+.partner-grid-v2 .partner-pic img{
+  width: 100%!important;
+  height: 100%!important;
+  object-fit: cover!important;
+  display: block;
+}
+.partner-grid-v2 .partner-card h3{
+  grid-column: auto!important;
+  grid-row: auto!important;
+  font-size: clamp(18.5px, 1.4vw, 21.5px)!important;
+  line-height: 1.2!important;
+  margin: 0!important;
+}
+.partner-grid-v2 .partner-card p{
+  grid-column: auto!important;
+  grid-row: auto!important;
+  font-size: 14px!important;
+  line-height: 1.5!important;
+  margin: 0!important;
+}
+.partner-grid-v2 .partner-tags{
   grid-column: 1!important;
   grid-row: 2!important;
   align-self: start!important;
   margin: 0!important;
 }
-/* Equal-height alt grid without cavities */
-  min-height: 224px;
-  justify-content: flex-start;
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-career{
-  justify-content: space-between;
-}
-  margin: 4px 0 0!important;
-  padding: 0!important;
-  .partner-grid-v2:not(.is-alt-grid) .partner-card{
-    grid-template-columns: 1fr!important;
-    grid-template-rows: auto auto auto!important;
-    padding: 20px!important;
-  }
-  .partner-grid-v2:not(.is-alt-grid) .partner-pic{
-    grid-column: 1!important;
-    grid-row: 1!important;
-    height: auto!important;
-    min-height: 0!important;
-    aspect-ratio: 4 / 3!important;
-  }
-  .partner-grid-v2:not(.is-alt-grid) .partner-card-copy{
-    grid-column: 1!important;
-    grid-row: 2!important;
-  }
-  .partner-grid-v2:not(.is-alt-grid) .partner-tags{
-    grid-column: 1!important;
-    grid-row: 3!important;
-  }
 
-/* Danya 723599d */
-  cursor: default;
-  transition: background 180ms var(--ease-out), color 180ms var(--ease-out);
-}
-.partner-tags li:hover{
-  background: var(--li);
-  color: var(--ri);
-
-/* Danya ad15978 */
-
-/* ==========================================================================
-   REVERTIBLE · Elastic slingshot segmented switcher (.partner-seg.is-elastic)
-   ========================================================================== */
-.partner-seg.is-elastic{
-  position: relative!important;
-  isolation: isolate;
-  overflow: visible!important;
-}
-.partner-seg.is-elastic .partner-seg-pill{
-  position: absolute;
-  z-index: 1;
-  border-radius: 999px;
-  background: var(--li);
-  pointer-events: none;
-  will-change: left, width, transform;
-}
-.partner-seg.is-elastic button,
-.partner-seg.is-elastic .partner-alt-trigger{
-  position: relative!important;
-  z-index: 2!important;
-  background: transparent!important;
-  border: 0!important;
-  color: var(--pl)!important;
-  font-weight: 500!important;
-  transform: none!important;
-}
-.partner-seg.is-elastic button:hover,
-.partner-seg.is-elastic .partner-alt-trigger:hover,
-.partner-seg.is-elastic .partner-alt-trigger.is-active,
-.partner-seg.is-elastic button.is-active{
-  background: transparent!important;
-  border: 0!important;
-  color: var(--pl)!important;
-  transform: none!important;
-}
-.partner-seg.is-elastic .partner-alt-star{
-  display: none!important;
-}
-/* END REVERTIBLE · Elastic slingshot segmented switcher */
-
-/* Danya afe9194 */
-[data-partner-switcher] .partner-top{
-  flex-direction: column!important;
-  align-items: flex-start!important;
-  gap: 20px!important;
-}
-  padding: 6px!important;
-  gap: 20px!important;
-  padding: 14px 26px!important;
-  font-size: 16px!important;
-  line-height: 1.2!important;
-@media(max-width:600px){
-  .partner-seg.is-elastic{ gap: 8px!important; }
-  .partner-seg.is-elastic button,
-  .partner-seg.is-elastic .partner-alt-trigger{
-    padding: 11px 16px!important;
-    font-size: 14px!important;
-  }
-}
-
-/* Danya 3aabf6b */
 /* Signature REIKA dot -> rounded line -> 4 dots + sliding advantages reveal */
-.partner-grid-v2.is-alt-grid .partner-card.is-alt-card:not(.is-alt-career) .partner-alt-dot{
-  display: none;
-}
+.partner-tags{
   position: relative;
+  list-style: none!important;
   margin: 6px 0 0!important;
   padding: 0 0 10px 0!important;
+  display: flex;
   flex-direction: column;
   gap: 8px;
+}
+.partner-tags li{
   display: flex;
   align-items: center;
   gap: 11px;
   background: transparent;
+  border: 0;
   padding: 0;
   font: 500 13.5px/1.35 var(--inter);
+  color: var(--pl);
+}
 .partner-tags.is-morph .pt-seed{
   position: absolute;
   left: 0;
@@ -5523,6 +5182,7 @@ body.legacy{
   width: 10px;
   height: 10px;
   border-radius: 999px;
+  background: var(--li);
   pointer-events: none;
   z-index: 2;
   will-change: top, height, width, left, opacity;
@@ -5536,15 +5196,14 @@ body.legacy{
   flex: none;
   opacity: 0;
   transform: scale(.35);
-  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-spring);
+  transition: opacity 260ms var(--ease-out), transform 340ms var(--ease-spring);
 }
 .partner-tags.is-morph .pt-txt{
   display: inline-block;
   opacity: 0;
   transform: translateX(-12px);
-  transition: opacity 240ms var(--ease-out), transform 300ms var(--ease-out);
+  transition: opacity 310ms var(--ease-out), transform 390ms var(--ease-out);
 }
-/* Revealed state: 4 dots pop in along the line, then texts glide out with fade */
 .partner-card.is-revealed .partner-tags.is-morph .pt-dot{
   opacity: 1;
   transform: scale(1);
@@ -5554,19 +5213,18 @@ body.legacy{
   transform: translateX(0);
 }
 .partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-dot{ transition-delay: 0ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-dot{ transition-delay: 32ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-dot{ transition-delay: 64ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-dot{ transition-delay: 96ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-dot{ transition-delay: 42ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-dot{ transition-delay: 84ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-dot{ transition-delay: 126ms; }
 
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-txt{ transition-delay: 55ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-txt{ transition-delay: 105ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-txt{ transition-delay: 155ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-txt{ transition-delay: 205ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-txt{ transition-delay: 72ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-txt{ transition-delay: 136ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-txt{ transition-delay: 200ms; }
+.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-txt{ transition-delay: 265ms; }
 
-/* On leave: reverse quickly with zero lag */
 .partner-card:not(.is-revealed) .partner-tags.is-morph .pt-dot,
 .partner-card:not(.is-revealed) .partner-tags.is-morph .pt-txt{
-  transition-duration: 180ms;
+  transition-duration: 235ms;
   transition-delay: 0ms;
 }
 
@@ -5574,15 +5232,100 @@ body.legacy{
   .partner-tags.is-morph .pt-seed{ display: none!important; }
   .partner-tags.is-morph .pt-dot{ opacity: 1!important; transform: none!important; }
   .partner-tags.is-morph .pt-txt{ opacity: 1!important; transform: none!important; }
+}
 
-/* Danya 57d49f7 */
-  transition: opacity 260ms var(--ease-out), transform 340ms var(--ease-spring);
-  transition: opacity 310ms var(--ease-out), transform 390ms var(--ease-out);
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-dot{ transition-delay: 42ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-dot{ transition-delay: 84ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-dot{ transition-delay: 126ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(1) .pt-txt{ transition-delay: 72ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(2) .pt-txt{ transition-delay: 136ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(3) .pt-txt{ transition-delay: 200ms; }
-.partner-card.is-revealed .partner-tags.is-morph li:nth-child(4) .pt-txt{ transition-delay: 265ms; }
-  transition-duration: 235ms;
+@media(max-width:1060px){
+  .partner-grid-v2{ grid-template-columns: 1fr!important; }
+}
+@media(max-width:560px){
+  .partner-grid-v2 .partner-card{
+    grid-template-columns: 1fr!important;
+    grid-template-rows: auto auto auto!important;
+    padding: 20px!important;
+  }
+  .partner-grid-v2 .partner-pic{
+    grid-column: 1!important;
+    grid-row: 1!important;
+    height: auto!important;
+    min-height: 0!important;
+    aspect-ratio: 4 / 3!important;
+  }
+  .partner-grid-v2 .partner-card-copy{
+    grid-column: 1!important;
+    grid-row: 2!important;
+  }
+  .partner-grid-v2 .partner-tags,
+  .partner-grid-v2 .partner-card.is-alt-career .partner-act{
+    grid-column: 1!important;
+    grid-row: 3!important;
+  }
+}
+
+/* ==========================================================================
+   REVERTIBLE · Elastic slingshot segmented switcher (.partner-seg.is-elastic)
+   ========================================================================== */
+[data-partner-switcher] .partner-top{
+  flex-direction: column!important;
+  align-items: flex-start!important;
+  gap: 20px!important;
+}
+.partner-seg.is-elastic{
+  position: relative!important;
+  isolation: isolate;
+  overflow: visible!important;
+  padding: 6px!important;
+  gap: 20px!important;
+}
+.partner-seg.is-elastic .partner-seg-pill{
+  position: absolute;
+  z-index: 1;
+  border-radius: 999px;
+  background: var(--li);
+  pointer-events: none;
+  will-change: left, width, transform;
+}
+.partner-seg.is-elastic button,
+.partner-seg.is-elastic .partner-alt-trigger{
+  position: relative!important;
+  z-index: 2!important;
+  padding: 14px 26px!important;
+  font-size: 16px!important;
+  line-height: 1.2!important;
+  background: transparent!important;
+  border: 0!important;
+  color: var(--pl)!important;
+  font-weight: 500!important;
+  transform: none!important;
+}
+.partner-seg.is-elastic button:hover,
+.partner-seg.is-elastic .partner-alt-trigger:hover,
+.partner-seg.is-elastic .partner-alt-trigger.is-active,
+.partner-seg.is-elastic button.is-active{
+  background: transparent!important;
+  border: 0!important;
+  color: var(--pl)!important;
+  transform: none!important;
+}
+.partner-seg.is-elastic .partner-alt-star{
+  display: none!important;
+}
+@media(max-width:600px){
+  .partner-seg.is-elastic{ gap: 8px!important; }
+  .partner-seg.is-elastic button,
+  .partner-seg.is-elastic .partner-alt-trigger{
+    padding: 11px 16px!important;
+    font-size: 14px!important;
+  }
+}
+/* END REVERTIBLE · Elastic slingshot segmented switcher */
+
+/* ==========================================================================
+   REVERTIBLE · Detailed architectural SVG layer overlays (.ly-sheet)
+   ========================================================================== */
+.ly-fine{fill:none;stroke:var(--pl);stroke-width:.8;opacity:.52;pointer-events:none}
+.ly-hair-dash{fill:none;stroke:var(--stone);stroke-width:.85;stroke-dasharray:3 3;opacity:.62;pointer-events:none}
+.ly-grid-soft{fill:none;stroke:var(--stone);stroke-width:.75;opacity:.36;pointer-events:none}
+.ly-lime-soft{fill:var(--li);fill-opacity:.34;stroke:var(--pl);stroke-width:1.1;pointer-events:none}
+.ly-lime-dot{fill:var(--li);stroke:var(--pl);stroke-width:1.1;pointer-events:none}
+.rk-ly-ico .ly-fine,.rk-ly-ico .ly-hair-dash,.rk-ly-ico .ly-grid-soft{stroke-width:.6}
+/* END REVERTIBLE · Detailed architectural SVG layer overlays */
