@@ -4922,21 +4922,25 @@ dialog button[aria-label*="Close"],
   background: url('/assets/accents/v4/circle.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--quotes{
-  -webkit-mask: url('/assets/accents/v3/quotes.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/quotes.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v3/quotes.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--heart-commas{
-  -webkit-mask: url('/assets/accents/v3/heart-commas.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/heart-commas.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v3/heart-commas.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--heart,
 .footer-heart{
-  -webkit-mask: url('/assets/accents/v3/heart.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/heart.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v3/heart.png?v=2') center/contain no-repeat!important;
 }
 .rk-sym--bang{
-  -webkit-mask: url('/assets/accents/v3/bang.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/bang.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v3/bang.png?v=2') center/contain no-repeat!important;
 }
 
 /* ── ShGP Hero Визуализация/Реализация switcher + reusable Video block + Cultural Code note (22.12.2026) ── */
@@ -5061,9 +5065,9 @@ body.legacy{
   background: #fff!important;
 }
 .motion-page .motion-box .demo-heart{
-  background: var(--li)!important;
-  -webkit-mask: url('/assets/accents/v3/heart.png') center/contain no-repeat!important;
-  mask: url('/assets/accents/v3/heart.png') center/contain no-repeat!important;
+  -webkit-mask: none!important;
+  mask: none!important;
+  background: url('/assets/accents/v3/heart.png?v=2') center/contain no-repeat!important;
 }
 
 /* ══ MERGED DANYA PARTNER CARDS + ELASTIC SWITCHER + DOT MORPH (22.12.2026) ══ */
