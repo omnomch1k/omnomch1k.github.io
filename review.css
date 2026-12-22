@@ -5098,54 +5098,25 @@ body.legacy #content .shgp-q blockquote,
   }
 }
 
-/* ── Redesigned /cooperation/#project: balanced header, interactive lead sentence, twin bottom cards ── */
+/* ── Redesigned /cooperation/#project: 3-line H1 left, 2 body paragraphs right, twin bottom cards ── */
 .coop-hub-clean .rk-ly-block{
   gap: clamp(20px, 2.4vw, 28px);
 }
 .coop-hub-clean .rk-ly-head{
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr)!important;
-  gap: clamp(20px, 3.6vw, 48px)!important;
+  grid-template-columns: minmax(320px, .68fr) minmax(0, 1.32fr)!important;
+  gap: clamp(20px, 3.4vw, 48px)!important;
   align-items: start!important;
 }
 .coop-hub-clean .rk-ly-head h1{
   text-wrap: normal;
 }
+.coop-hub-clean .rk-ly-head-copy{
+  gap: 12px!important;
+}
 .coop-hub-clean .rk-ly-head-copy p{
   font-size: 15px!important;
   line-height: 1.56!important;
-  max-width: 52ch;
-}
-.rk-ly-lead{
-  margin: 4px 0 0!important;
-  font: 400 clamp(19px, 1.8vw, 23.5px)/1.48 var(--inter)!important;
-  letter-spacing: -.018em;
-  color: var(--ri);
-  max-width: 62ch;
-}
-.rk-ly-word{
-  appearance: none;
-  border: 0;
-  border-bottom: 1.5px solid var(--hair);
-  background: transparent;
-  padding: 0 3px 1px;
-  margin: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  color: var(--ri);
-  cursor: pointer;
-  display: inline;
-  border-radius: 2px 2px 0 0;
-  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
-}
-.rk-ly-word:hover{
-  background: rgba(209, 227, 75, .20);
-  border-bottom-color: var(--li);
-  color: var(--pl);
-}
-.rk-ly-word.is-active{
-  background: rgba(209, 227, 75, .36);
-  border-bottom-color: var(--li);
-  color: var(--pl);
+  max-width: none;
 }
 .coop-hub-clean .rk-ly-stage{
   aspect-ratio: 1160 / 292;
