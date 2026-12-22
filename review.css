@@ -4893,13 +4893,13 @@ dialog button[aria-label*="Close"],
 .rk-sym--star{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/star.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/star.png?v=3') center/contain no-repeat!important;
 }
 .rk-sym--spark,
 .star .star-drawn{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/spark.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/spark.png?v=3') center/contain no-repeat!important;
 }
 .rk-sym--spiral{
   -webkit-mask: none!important;
@@ -4935,12 +4935,12 @@ dialog button[aria-label*="Close"],
 .footer-heart{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v3/heart.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/heart.png?v=3') center/contain no-repeat!important;
 }
 .rk-sym--bang{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v3/bang.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/bang.png?v=3') center/contain no-repeat!important;
 }
 
 /* ── ShGP Hero Визуализация/Реализация switcher + reusable Video block + Cultural Code note (22.12.2026) ── */
@@ -5067,7 +5067,7 @@ body.legacy{
 .motion-page .motion-box .demo-heart{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v3/heart.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/heart.png?v=3') center/contain no-repeat!important;
 }
 
 /* ══ MERGED DANYA PARTNER CARDS + ELASTIC SWITCHER + DOT MORPH (22.12.2026) ══ */
