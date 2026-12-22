@@ -5060,7 +5060,7 @@ dialog button[aria-label*="Close"],
 .rk-sym--bang{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/bang-salute.png?v=1') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/bang-salute.png?v=2') center/contain no-repeat!important;
 }
 
 /* ── ShGP Hero Визуализация/Реализация switcher + reusable Video block + Cultural Code note (22.12.2026) ── */
@@ -5716,8 +5716,9 @@ p, li, blockquote, dd, figcaption{
   margin-top: -0.14em!important;
 }
 .rk-sym-head > .rk-sym--bang{
-  width: clamp(58px, 5.6vw, 84px)!important;
-  height: clamp(58px, 5.6vw, 84px)!important;
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  background: url('/assets/accents/v4/bang-salute.png?v=2') center/contain no-repeat!important;
   transform: rotate(6deg);
 }
 .sectiontop .rk-sym-head > .rk-sym--star{
