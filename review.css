@@ -445,7 +445,8 @@ html[lang=en] .atlas-source[open] summary span+span:after{content:'Close'}
 .touch-contact-sheet .netstrip button{position:static;margin:0;padding:5px 11px;min-width:0;min-height:34px;border:1px solid #a69aa7;border-radius:999px;font:500 14px/1.3 var(--inter)}
 
 /* Sprint 1: Relax tight heading tracking so letters never collide */
-.hero h1,.pagehead h1,.editorial-header h1,.journal-article h1,.labhead h1,.draftpage h1{letter-spacing:-.028em}
+.hero h1{letter-spacing:-.018em!important;font-kerning:normal}
+.pagehead h1,.editorial-header h1,.journal-article h1,.labhead h1,.draftpage h1{letter-spacing:-.028em}
 .edition h2,.foot.big h2,.origin h2,.issue h2,.labtitle h2,.labclient h2{letter-spacing:-.025em}
 .edition h3,.caseproof h3,.editorial-entry:first-child h3,.process-grid h3{letter-spacing:-.02em}
 
@@ -4757,7 +4758,7 @@ body.legacy #content .shgp-q blockquote,
   font-size: var(--t-h1)!important;
   font-weight: 600!important;
   line-height: 1.04!important;
-  letter-spacing: -.042em!important;
+  letter-spacing: -.028em!important;
   color: var(--pl)!important;
 }
 
