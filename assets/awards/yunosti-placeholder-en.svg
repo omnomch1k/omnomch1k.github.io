@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 980" role="img" aria-label="XI All-Russian Competition of Best Urban Environment Projects — Yunosti Embankment, Shchyolkovo">
+  <rect width="700" height="980" fill="#f5f4f8"/>
+  <rect x="28" y="28" width="644" height="924" fill="#ffffff" stroke="#cdcacf" stroke-width="1.5"/>
+  <rect x="28" y="28" width="644" height="8" fill="#d1e34b"/>
+  <circle cx="350" cy="210" r="34" fill="#eeecf6"/>
+  <circle cx="350" cy="210" r="10" fill="#d1e34b"/>
+  <text x="350" y="305" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="2" fill="#625b61">2026 · WINNER</text>
+  <text x="350" y="385" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#312930">XI All-Russian Competition</text>
+  <text x="350" y="428" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#312930">of Best Urban Environment</text>
+  <text x="350" y="471" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#312930">Projects</text>
+  <line x1="230" y1="530" x2="470" y2="530" stroke="#40313d" stroke-width="2"/>
+  <text x="350" y="595" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="500" fill="#40313d">Yunosti Embankment</text>
+  <text x="350" y="635" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#625b61">Shchyolkovo</text>
+  <rect x="160" y="760" width="380" height="58" rx="29" fill="#eeecf6"/>
+  <text x="350" y="796" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#40313d">Diploma scan coming soon</text>
+</svg>

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#40313d">
+  <title>Сотрудничество · Варианты системы карточек — РЕЙКА</title>
+  <link rel="icon" href="/assets/favicon.svg?v=2">
+  <link rel="stylesheet" href="/tokens/fonts.css">
+  <link rel="stylesheet" href="/review.css?v=357">
+  <style>
+    body{background:#fff;color:var(--ri);font-family:var(--inter);margin:0}
+    .plab-bar{
+      position:sticky;top:0;z-index:60;
+      background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--hair);
+    }
+    .plab-bar-in{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;
+      padding-block:14px;
+    }
+    .plab-title{display:flex;align-items:center;gap:12px}
+    .plab-title a{font:500 13.5px/1 var(--inter);color:var(--stone);border-bottom:1px solid var(--hair);padding-bottom:2px}
+    .plab-title strong{font:600 15px/1.2 var(--inter);color:var(--pl)}
+    .plab-tabs{display:flex;flex-wrap:wrap;gap:6px}
+    .plab-btn{
+      border:1px solid var(--hair);background:#fff;color:var(--pl);
+      padding:8px 13px;font:500 13px/1.2 var(--inter);cursor:pointer;
+      transition:background 180ms ease,border-color 180ms ease,color 180ms ease;
+    }
+    .plab-btn:hover{background:var(--lav);border-color:var(--pl)}
+    .plab-btn.is-active{background:var(--pl);color:#fff;border-color:var(--pl)}
+    .plab-btn.is-active b{color:var(--li)}
+    .plab-btn b{font-weight:600;margin-right:4px;opacity:.75}
+    .plab-view{display:flex;gap:4px;background:var(--faint);padding:3px;border:1px solid #e3e1ec}
+    .plab-view button{
+      border:0;background:transparent;color:var(--stone);padding:6px 11px;
+      font:500 12.5px/1.2 var(--inter);cursor:pointer;
+    }
+    .plab-view button.is-active{background:#fff;color:var(--pl);box-shadow:0 1px 2px rgba(49,41,48,.08)}
+
+    .plab-note{
+      background:var(--faint);border-bottom:1px solid #e7e5ee;
+      padding-block:14px;
+    }
+    .plab-note-in{
+      display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;
+    }
+    .plab-note h1{margin:0;font:500 clamp(20px,2vw,26px)/1.2 var(--inter);letter-spacing:-.02em;color:var(--pl)}
+    .plab-note p{margin:4px 0 0;font:400 14.5px/1.5 var(--inter);color:var(--stone);max-width:78ch}
+    .plab-badge{
+      display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+      background:#fff;border:1px solid #e3e1ec;font:500 12px/1.2 var(--inter);color:var(--pl);
+    }
+    .plab-badge i{width:7px;height:7px;border-radius:50%;background:var(--li);display:inline-block}
+
+    .plab-sec{padding-block:38px 56px}
+    .plab-sec + .plab-sec{border-top:1px solid var(--hair)}
+    .plab-sec-head{
+      display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;
+    }
+    .plab-sec-head h2{margin:0;font:500 clamp(22px,2.2vw,30px)/1.15 var(--inter);letter-spacing:-.025em;color:var(--ri)}
+    .plab-sec-head span{font:500 13px/1.2 var(--inter);color:var(--stone)}
+
+    /* ======================================================================
+       BASE CARD SHELL (resetting review.css overrides inside #lab-stage)
+       ====================================================================== */
+    #lab-stage .pgrid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:20px;
+    }
+    @media(max-width:1060px){
+      #lab-stage .pgrid{grid-template-columns:1fr}
+    }
+    #lab-stage .pcard{
+      background:var(--lav);
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      transition:background 220ms ease;
+    }
+    #lab-stage .pcard.is-career{
+      background:var(--pl);
+      color:#fff;
+      justify-content:space-between;
+    }
+    #lab-stage .pcard.is-career h3{color:#fff}
+    #lab-stage .pcard.is-career p{color:rgba(238,236,246,.84)}
+    #lab-stage .pcard.is-career .pcard-idx{color:rgba(238,236,246,.6)}
+    #lab-stage .pcard.is-career .pcard-cta{
+      align-self:flex-start;margin-top:auto;
+      color:#fff;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:3px;
+      font:500 14.5px/1.3 var(--inter);display:inline-flex;align-items:center;gap:6px;
+    }
+    #lab-stage .pcard.is-career .pcard-cta:hover{border-color:var(--li);color:var(--li)}
+
+    /* Top row for cards WITH photo */
+    #lab-stage .pcard-top{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) clamp(176px,38%,232px);
+      gap:20px;
+      align-items:start;
+    }
+    @media(max-width:560px){
+      #lab-stage .pcard-top{grid-template-columns:1fr}
+      #lab-stage .pcard-pic{order:-1}
+    }
+    #lab-stage .pcard-copy{display:flex;flex-direction:column;gap:9px;min-width:0}
+    #lab-stage .pcard-pic{
+      width:100%;aspect-ratio:4/3;overflow:hidden;background:#dedbe8;
+    }
+    #lab-stage .pcard-pic img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Top header for cards WITHOUT photo (alt) */
+    #lab-stage .pcard-meta{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:-4px;
+    }
+    #lab-stage .pcard-idx{font:500 12.5px/1 var(--inter);letter-spacing:.08em;color:var(--stone);font-variant-numeric:tabular-nums}
+    #lab-stage .pcard-dot{width:7px;height:7px;border-radius:50%;background:var(--li)}
+
+    #lab-stage .pcard h3{
+      margin:0;font:500 clamp(18.5px,1.4vw,21.5px)/1.2 var(--inter);letter-spacing:-.018em;color:var(--ri);
+    }
+    #lab-stage .pcard p{
+      margin:0;font:400 14px/1.5 var(--inter);color:var(--stone);
+    }
+    #lab-stage .pts{list-style:none;margin:auto 0 0;padding:0}
+
+    /* ======================================================================
+       SYSTEM 1 — «Архитектурный паспорт» (Hairline Swiss spec)
+       Quiet 1px rule, clean 2x2 spec items with tiny plum/lime ticks on hover
+       ====================================================================== */
+    .sys-1 .pts{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px;
+      padding-top:14px;border-top:1px solid rgba(64,49,61,.14);
+    }
+    .sys-1 .pts li{
+      display:flex;align-items:baseline;gap:9px;
+      font:400 13.5px/1.38 var(--inter);color:var(--pl);
+    }
+    .sys-1 .pts li::before{
+      content:'';width:10px;height:1.5px;flex:none;
+      background:rgba(64,49,61,.32);transform:translateY(-3px);
+      transition:background 220ms ease,width 220ms ease;
+    }
+    .sys-1 .pcard:hover .pts li::before{background:#8fa118;width:14px}
+    @media(max-width:480px){.sys-1 .pts{grid-template-columns:1fr}}
+
+    /* ======================================================================
+       SYSTEM 2 — «Строка-формула» (Inline editorial metadata with · dots)
+       Zero boxes, zero list rows: ultra-calm inline strip separated by dots
+       ====================================================================== */
+    .sys-2 .pcard{gap:14px}
+    .sys-2 .pts{
+      display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;
+      padding-top:13px;border-top:1px solid rgba(64,49,61,.13);
+      font:500 13px/1.45 var(--inter);color:var(--pl);
+    }
+    .sys-2 .pts li{display:inline-flex;align-items:center}
+    .sys-2 .pts li:not(:last-child)::after{
+      content:'';width:5px;height:5px;border-radius:50%;
+      background:rgba(64,49,61,.26);margin:0 11px;display:inline-block;
+      transition:background 220ms ease,transform 220ms ease;
+    }
+    .sys-2 .pcard:hover .pts li:not(:last-child)::after{background:var(--li);transform:scale(1.25)}
+
+    /* ======================================================================
+       SYSTEM 3 — «Архитектурные бирки» (Flat crisp 0px tags, REIKA catalogue DNA)
+       ====================================================================== */
+    .sys-3 .pts{
+      display:flex;flex-wrap:wrap;gap:7px;
+      padding-top:4px;
+    }
+    .sys-3 .pts li{
+      background:#fff;
+      border:1px solid rgba(64,49,61,.10);
+      padding:6px 11px;
+      font:500 12.5px/1.25 var(--inter);
+      color:var(--pl);
+      transition:border-color 200ms ease,background 200ms ease;
+    }
+    .sys-3 .pcard:hover .pts li{border-color:rgba(64,49,61,.24)}
+
+    /* ======================================================================
+       SYSTEM 4 — «Белая полка» (Editorial Shelf: 1 lime accent per card, no icon clutter)
+       ====================================================================== */
+    .sys-4 .pcard{padding:0;gap:0;overflow:hidden}
+    .sys-4 .pcard.is-career{padding:24px;gap:16px}
+    .sys-4 .pcard-upper{padding:22px 24px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+    .sys-4 .pts{
+      margin:0;
+      background:#fff;
+      border-top:1px solid #e3e1ec;
+      border-left:3px solid var(--li);
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+    .sys-4 .pts li{
+      padding:12px 12px;
+      font:500 12.5px/1.32 var(--inter);
+      color:var(--ri);
+      border-left:1px solid #eeecf6;
+      display:flex;align-items:center;
+    }
+    .sys-4 .pts li:first-child{border-left:0}
+    @media(max-width:1280px) and (min-width:1061px), (max-width:560px){
+      .sys-4 .pts{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sys-4 .pts li{border-left:0;border-right:1px solid #eeecf6;border-bottom:1px solid #eeecf6}
+      .sys-4 .pts li:nth-child(2n){border-right:0}
+      .sys-4 .pts li:nth-child(n+3){border-bottom:0}
+    }
+
+    /* ======================================================================
+       SYSTEM 5 — «Линейка РЕЙКИ» (Signature ruler scale on left, full-height photo)
+       ====================================================================== */
+    .sys-5 .pcard.has-pic{
+      display:grid;
+      grid-template-columns:minmax(0,1.42fr) minmax(190px,1fr);
+      grid-template-rows:auto 1fr;
+      gap:16px 22px;
+    }
+    .sys-5 .pcard.has-pic .pcard-top{display:contents}
+    .sys-5 .pcard.has-pic .pcard-copy{grid-column:1;grid-row:1}
+    .sys-5 .pcard.has-pic .pcard-pic{
+      grid-column:2;grid-row:1 / 3;aspect-ratio:auto;height:100%;min-height:240px;
+    }
+    .sys-5 .pcard.has-pic .pts{grid-column:1;grid-row:2;align-self:end}
+    .sys-5 .pts{
+      display:flex;flex-direction:column;gap:7px;
+      padding-left:14px;
+      border-left:1.5px solid rgba(64,49,61,.2);
+      transition:border-color 220ms ease;
+    }
+    .sys-5 .pcard:hover .pts{border-left-color:var(--li)}
+    .sys-5 .pcard.is-alt .pts{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;
+      border-left:0;padding-left:0;padding-top:6px;
+    }
+    .sys-5 .pcard.is-alt .pts li{
+      padding-left:12px;border-left:1.5px solid rgba(64,49,61,.2);
+      transition:border-color 220ms ease;
+    }
+    .sys-5 .pcard.is-alt:hover .pts li{border-left-color:var(--li)}
+    .sys-5 .pts li{
+      position:relative;
+      font:500 13.5px/1.32 var(--inter);
+      color:var(--pl);
+    }
+    @media(max-width:600px){
+      .sys-5 .pcard.has-pic{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+      .sys-5 .pcard.has-pic .pcard-pic{grid-column:1;grid-row:1;aspect-ratio:4/3;height:auto;min-height:0}
+      .sys-5 .pcard.has-pic .pcard-copy{grid-row:2}
+      .sys-5 .pcard.has-pic .pts{grid-row:3}
+      .sys-5 .pcard.is-alt .pts{grid-template-columns:1fr}
+    }
+  </style>
+<link rel="alternate" hreflang="ru" href="/partners-lab/"><link rel="alternate" hreflang="en" href="/en/partners-lab/"></head>
+<body>
+  <header class="plab-bar">
+    <div class="wrap plab-bar-in">
+      <div class="plab-title">
+        <a href="/cooperation/#partners">← Вернуться на «Сотрудничество»</a>
+        <strong>Система преимуществ · 5 вариантов</strong>
+      </div>
+      <div class="plab-tabs" role="tablist" aria-label="Выбор системы">
+        <button type="button" class="plab-btn is-active" data-sys="1"><b>01</b>Архитектурный паспорт</button>
+        <button type="button" class="plab-btn" data-sys="2"><b>02</b>Строка-формула</button>
+        <button type="button" class="plab-btn" data-sys="3"><b>03</b>Архитектурные бирки</button>
+        <button type="button" class="plab-btn" data-sys="4"><b>04</b>Белая полка</button>
+        <button type="button" class="plab-btn" data-sys="5"><b>05</b>Линейка РЕЙКИ</button>
+      </div>
+      <div class="plab-view" role="group" aria-label="Показать вкладки">
+        <button type="button" class="is-active" data-view="both">Обе сразу</button>
+        <button type="button" data-view="main">Основные</button>
+        <button type="button" data-view="alt">Нестандартные</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="plab-note">
+    <div class="wrap plab-note-in">
+      <div>
+        <h1 id="sys-title">01 · Архитектурный паспорт</h1>
+        <p id="sys-desc">Максимальная тишина и воздух: тонкий разделитель и спокойная спецификация 2×2 с короткой риской. Лайм не шумит в покое, а мягко подсвечивает карточку при наведении. Одинаково чисто работает и с фото 4:3, и без фото.</p>
+      </div>
+      <span class="plab-badge"><i></i><span id="sys-tag">Рекомендую для спокойной сетки</span></span>
+    </div>
+  </div>
+
+  <main id="lab-stage" class="sys-1">
+    <section class="wrap plab-sec" data-sec="main">
+      <div class="plab-sec-head">
+        <h2>Основные направления</h2>
+        <span>6 карточек с фото 4:3</span>
+      </div>
+      <div class="pgrid" id="grid-main"></div>
+    </section>
+
+    <section class="wrap plab-sec" data-sec="alt">
+      <div class="plab-sec-head">
+        <h2>Нестандартные форматы и стажировки</h2>
+        <span>5 карточек без фото + стажировка</span>
+      </div>
+      <div class="pgrid" id="grid-alt"></div>
+    </section>
+  </main>
+
+  <script>
+    const MAIN_CARDS = [
+      {
+        img: '/assets/images/coop-municipal.jpg',
+        title: 'Государственные и муниципальные заказчики',
+        desc: 'Комплексно проектируем общественные пространства, учитывая задачи развития территорий, потребности жителей и требования к дальнейшей эксплуатации.',
+        pts: ['Более 7 лет опыта', 'Комплексный подход', 'Обоснованные решения', 'В рамках бюджета']
+      },
+      {
+        img: '/assets/images/coop-developers.jpg',
+        title: 'Девелоперы и частные инвесторы',
+        desc: 'Проектируем жилые, общественные и коммерческие пространства, формируя привлекательную среду и повышая потребительскую ценность объектов недвижимости и туризма.',
+        pts: ['Индивидуальный подход', 'Учёт потребностей целевой аудитории', 'Экономическая целесообразность', 'Устойчивые решения']
+      },
+      {
+        img: '/assets/images/coop-architects.jpg',
+        title: 'Архитектурные и проектные организации',
+        desc: 'Объединяем профессиональные компетенции для реализации совместных проектов, участия в архитектурных конкурсах и решения специализированных архитектурных и инженерных задач.',
+        pts: ['Многопрофильная команда', 'Согласованность решений', 'Инженерная проработка', 'Сохранение авторской концепции']
+      },
+      {
+        img: '/assets/images/coop-builders.jpg',
+        title: 'Строительные организации',
+        desc: 'Разрабатываем проектную и рабочую документацию с учётом особенностей строительного производства, сопровождаем реализацию объектов и адаптируем проектные решения к фактическим условиям строительства.',
+        pts: ['Детализация решений', 'Учёт технологических особенностей', 'Оптимизация строительных процессов', 'Техническое сопровождение']
+      },
+      {
+        img: '/assets/images/coop-manufacturers.jpg',
+        title: 'Производственные компании',
+        desc: 'Разрабатываем индивидуальные и серийные изделия для городской среды, объединяя предметный дизайн, инженерное проектирование и возможности современного производства.',
+        pts: ['Индивидуальный дизайн', 'Эргономика и функциональность', 'Модульные решения', 'Адаптация для серийного производства']
+      },
+      {
+        img: '/assets/images/coop-community.jpg',
+        title: 'Профессиональное и общественное сообщество',
+        desc: 'Открыты к сотрудничеству с образовательными и научными организациями, профессиональными объединениями, фондами, медиа и общественными инициативами в сфере развития городской среды.',
+        pts: ['Совместные исследования', 'Образовательные проекты', 'Экспертное участие', 'Поддержка общественных инициатив']
+      }
+    ];
+
+    const ALT_CARDS = [
+      {
+        idx: '01',
+        title: 'Экологи, орнитологи и специалисты по природной среде',
+        desc: 'Объединяем проектный опыт и экспертные знания о природе для сохранения биоразнообразия, развития природных территорий и формирования бережного взаимодействия человека с окружающей средой.',
+        pts: ['Образовательные проекты', 'Устойчивые решения', 'Восстановление природных экосистем', 'Природно-ориентированные пространства']
+      },
+      {
+        idx: '02',
+        title: 'Спортсмены и спортивные сообщества',
+        desc: 'Привлекаем спортивные сообщества к проектированию пространств для активного отдыха, учитывая практический опыт, особенности тренировочного процесса и потребности пользователей.',
+        pts: ['Спортивные маршруты', 'Специализированные площадки', 'Сценарии активного отдыха', 'Спорт-хабы']
+      },
+      {
+        idx: '03',
+        title: 'Музеи, краеведы и учреждения культуры',
+        desc: 'Совместно исследуем историческое и культурное наследие территорий, раскрываем их идентичность и интегрируем локальную историю в современную городскую среду.',
+        pts: ['Историко-культурное исследование', 'Интеграция культурного кода', 'Локальная идентичность', 'Просветительская деятельность']
+      },
+      {
+        idx: '04',
+        title: 'Представители креативных индустрий',
+        desc: 'Объединяем архитектуру, дизайн и современное искусство для создания выразительных пространств, раскрытия творческого потенциала территорий и формирования новых сценариев городской жизни.',
+        pts: ['Муралы и монументальная графика', 'Световые, мультимедийные инсталляции', 'Оформление выставок, фестивалей', 'Конкурсные заявки']
+      },
+      {
+        idx: '05',
+        title: 'Учёные, исследовательские лаборатории и аспиранты',
+        desc: 'Объединяем научные знания и практический опыт проектирования для исследования городской среды, апробации новых методик и внедрения научно обоснованных решений в реальные проекты.',
+        pts: ['Совместные исследования', 'Апробация новых методик', 'Внедрение инновационных материалов', 'Экспериментальные проекты']
+      },
+      {
+        idx: '06',
+        career: true,
+        title: 'Работа, стажировка или практика',
+        desc: 'Приглашаем специалистов и студентов, разделяющих наш интерес к развитию городской среды. Ценим профессиональную инициативу, стремление к развитию и готовность работать над междисциплинарными проектами.'
+      }
+    ];
+
+    const SYS_INFO = {
+      1: {
+        title: '01 · Архитектурный паспорт',
+        desc: 'Максимальная тишина и воздух: тонкий разделитель и спокойная спецификация 2×2 с короткой риской. Лайм не шумит в покое, а мягко подсвечивает карточку при наведении. Одинаково чисто работает и с фото 4:3, и без фото.',
+        tag: 'Самый спокойный и журнальный'
+      },
+      2: {
+        title: '02 · Строка-формула (через точку ·)',
+        desc: 'Убираем «списочность» совсем: преимущества становятся лаконичной строкой-подписью внизу карточки — в том же ритме, что метаданные проектов и наград на сайте. Точки вспыхивают лаймом при наведении.',
+        tag: 'Минимум высоты и визуального шума'
+      },
+      3: {
+        title: '03 · Архитектурные бирки',
+        desc: 'Плоские белые 0px-бирки без неона и иконок — напрямую рифмуются с тегами в каталоге проектов. Быстро сканируются глазом, не дробят карточку на таблицы и не перетягивают внимание с заголовка и фото.',
+        tag: 'Лучшая сканируемость и связь с каталогом'
+      },
+      4: {
+        title: '04 · Белая полка (упрощённый вариант F)',
+        desc: 'Идея чистой белой нижней зоны из варианта F, но без 20 лаймовых кружочков и иконок: один тонкий лаймовый акцент по левому краю полки на всю карточку. Чёткое деление на «что делаем» (лаванда) и «ключевые опоры» (белый).',
+        tag: 'Структурно, но в 4 раза тише варианта F'
+      },
+      5: {
+        title: '05 · Линейка РЕЙКИ (фирменная шкала)',
+        desc: 'Фирменный приём по названию бюро: тонкая вертикальная рейка-линия слева от списка преимуществ, которая загорается лаймом при наведении. С фото — выверенная двухколоночная компоновка с полновысотной картинкой.',
+        tag: 'Фирменный характер РЕЙКИ + фото на всю высоту'
+      }
+    };
+
+    function render(sys) {
+      const wrapUpper = sys === '4';
+      const mainHtml = MAIN_CARDS.map(c => {
+        const top = `<div class="pcard-top"><div class="pcard-copy"><h3>${c.title}</h3><p>${c.desc}</p></div><div class="pcard-pic"><img src="${c.img}" alt="${c.title}" loading="lazy"></div></div>`;
+        const list = `<ul class="pts">${c.pts.map(p => `<li>${p}</li>`).join('')}</ul>`;
+        return wrapUpper
+          ? `<article class="pcard has-pic"><div class="pcard-upper">${top}</div>${list}</article>`
+          : `<article class="pcard has-pic">${top}${list}</article>`;
+      }).join('');
+
+      const altHtml = ALT_CARDS.map(c => {
+        if (c.career) {
+          return `<article class="pcard is-alt is-career"><div class="pcard-meta"><span class="pcard-idx">${c.idx}</span><span class="pcard-dot"></span></div><div class="pcard-copy"><h3>${c.title}</h3><p>${c.desc}</p></div><a class="pcard-cta" href="mailto:info@reika.black">Написать о работе или стажировке ↗</a></article>`;
+        }
+        const head = `<div class="pcard-meta"><span class="pcard-idx">${c.idx}</span><span class="pcard-dot"></span></div><div class="pcard-copy"><h3>${c.title}</h3><p>${c.desc}</p></div>`;
+        const list = `<ul class="pts">${c.pts.map(p => `<li>${p}</li>`).join('')}</ul>`;
+        return wrapUpper
+          ? `<article class="pcard is-alt"><div class="pcard-upper">${head}</div>${list}</article>`
+          : `<article class="pcard is-alt">${head}${list}</article>`;
+      }).join('');
+
+      document.getElementById('grid-main').innerHTML = mainHtml;
+      document.getElementById('grid-alt').innerHTML = altHtml;
+      const stage = document.getElementById('lab-stage');
+      stage.className = 'sys-' + sys;
+      const info = SYS_INFO[sys];
+      document.getElementById('sys-title').textContent = info.title;
+      document.getElementById('sys-desc').textContent = info.desc;
+      document.getElementById('sys-tag').textContent = info.tag;
+    }
+
+    document.querySelectorAll('[data-sys]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sys]').forEach(b => b.classList.toggle('is-active', b === btn));
+        render(btn.dataset.sys);
+      });
+    });
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('is-active', b === btn));
+        const v = btn.dataset.view;
+        document.querySelector('[data-sec="main"]').hidden = (v === 'alt');
+        document.querySelector('[data-sec="alt"]').hidden = (v === 'main');
+      });
+    });
+
+    render('1');
+  </script>
+</body>
+</html>
