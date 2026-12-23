@@ -5013,13 +5013,13 @@ dialog button[aria-label*="Close"],
 .rk-sym--star{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/star.png?v=3') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/star.png?v=4') center/contain no-repeat!important;
 }
 .rk-sym--spark,
 .star .star-drawn{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/spark.png?v=3') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat!important;
 }
 .rk-sym--spiral{
   -webkit-mask: none!important;
@@ -5029,27 +5029,27 @@ dialog button[aria-label*="Close"],
 .rk-sym--plus{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/plus.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/plus.png?v=3') center/contain no-repeat!important;
 }
 .rk-sym--wave{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/wave.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/wave.png?v=3') center/contain no-repeat!important;
 }
 .rk-sym--bubble{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/circle.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/circle.png?v=4') center/contain no-repeat!important;
 }
 .rk-sym--quotes{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v3/quotes.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v3/quotes.png?v=3') center/contain no-repeat!important;
 }
 .rk-sym--heart-commas{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v3/heart-commas.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v3/heart-commas.png?v=3') center/contain no-repeat!important;
 }
 .rk-sym--heart,
 .footer-heart{
@@ -5060,7 +5060,7 @@ dialog button[aria-label*="Close"],
 .rk-sym--bang{
   -webkit-mask: none!important;
   mask: none!important;
-  background: url('/assets/accents/v4/bang-salute.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/bang-salute.png?v=3') center/contain no-repeat!important;
 }
 
 /* ── ShGP Hero Визуализация/Реализация switcher + reusable Video block + Cultural Code note (22.12.2026) ── */
@@ -5732,7 +5732,7 @@ p, li, blockquote, dd, figcaption{
   top: auto!important;
   width: var(--sym-size)!important;
   height: var(--sym-size)!important;
-  background: url('/assets/accents/v4/bang-salute.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v4/bang-salute.png?v=3') center/contain no-repeat!important;
   transform: rotate(6deg);
   margin: 0!important;
   pointer-events: none!important;
@@ -7143,7 +7143,7 @@ h1 .hero-point.is-bouncing{
 /* 5. Join card: restore real heart-commas PNG (fix solid lime square!) + clean exact brand-lime top bar */
 /* .about-join-card.is-plum redesigned below (no top green bar) */
 .about-join-card.is-plum .rk-sym--heart-commas{
-  background: url('/assets/accents/v3/heart-commas.png?v=2') center/contain no-repeat!important;
+  background: url('/assets/accents/v3/heart-commas.png?v=3') center/contain no-repeat!important;
   -webkit-mask: none!important;
   mask: none!important;
 }
@@ -7598,12 +7598,7 @@ h1 .hero-point.is-bouncing{
     line-height: 1.48!important;
   }
 }
-#partners .partner-card.is-alt-career a,
-#partners .partner-card.is-alt-career .partner-cta,
-#partners .partner-card.is-alt-career .partner-act{
-  margin-left: 26px!important;
-  margin-bottom: 18px!important;
-}
+
 
 /* ══ /cooperation/ Live Audit Fixes: #services contrast & pill button, #partners tags, #stages fixed X axis (23.12.2026) ══ */
 
@@ -7659,15 +7654,75 @@ h1 .hero-point.is-bouncing{
 }
 
 /* 3. #stages ("колбаса с бусинками"): lock badge column width so .a2-card-body has 0.00px horizontal shift across all 12 stages! */
-@media(min-width:861px){
-  #stages .a2-card-badge,
-  #stages .a2-card-status,
-  #stages .a2-card-meta{
+/* Fix #stages: single-line H2 (keep --t-h2 register), compact lavender card (remove 176px vertical spacer bug),
+   clean REIKA bead styling with zero thick double rings / stray outlines (23.12.2026) */
+#stages .a2-head{
+  align-items: flex-end!important;
+}
+#stages .a2-head h2{
+  max-width: none!important;
+}
+@media(min-width: 981px){
+  #stages .a2-head h2{
+    white-space: nowrap!important;
+  }
+}
+#stages .a2-dot{
+  border: 0!important;
+  box-shadow: none!important;
+  background: var(--lav)!important;
+  color: var(--stone)!important;
+}
+#stages .a2-node.mode-reika .a2-dot{
+  background: var(--li)!important;
+  color: var(--pl)!important;
+  border: 0!important;
+}
+#stages .a2-node.mode-support .a2-dot{
+  background: var(--li-soft)!important;
+  color: var(--pl)!important;
+  border: 0!important;
+}
+#stages .a2-node.is-active .a2-dot{
+  background: var(--pl)!important;
+  color: #fff!important;
+  border: 0!important;
+  box-shadow: none!important;
+  transform: scale(1.12)!important;
+}
+#stages .a2-badge.mode-support{
+  background: var(--li-soft)!important;
+  color: var(--pl)!important;
+  border: 0!important;
+}
+#stages .a2-badge.mode-ext{
+  background: #fff!important;
+  color: var(--stone)!important;
+  border: 0!important;
+}
+#stages .a2-card{
+  padding: 24px 30px!important;
+  gap: 16px 32px!important;
+  min-height: 0!important;
+  border: 0!important;
+  box-shadow: none!important;
+  align-items: start!important;
+}
+@media(min-width: 861px){
+  #stages .a2-card{
+    grid-template-columns: 176px minmax(0, 1fr) auto!important;
+  }
+  #stages .a2-card-num{
     min-width: 176px!important;
-    flex: 0 0 176px!important;
+    width: 176px!important;
+  }
+  #stages .a2-card-meta{
+    min-width: 0!important;
+    flex: none!important;
   }
   #stages .a2-card-body{
     min-width: 0!important;
+    gap: 6px!important;
   }
 }
 
@@ -7711,4 +7766,1760 @@ main h1.rk-sym-head .rk-sym--quotes{
   margin-left: auto!important;
   margin-inline-start: auto!important;
   flex: none!important;
+}
+
+/* ══ Cooperation Call #14 v2: Layers Option 1 + Partner Cards Clean Bleed ══ */
+/* 1. Tracing-paper layers — Option 1 (compact text left + real edge-to-edge photo right) */
+.rk-ly-hint{
+  padding: 0!important;
+  min-height: 0!important;
+  overflow: hidden!important;
+  display: block!important;
+  background: var(--lav)!important;
+  border-left: 3px solid var(--li)!important;
+  transition: opacity 220ms ease, max-height 260ms ease!important;
+}
+.rk-ly-hint.is-empty{
+  display: none!important;
+}
+.rk-ly-opt1{
+  display: grid!important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr)!important;
+  align-items: stretch!important;
+  min-height: 228px!important;
+  width: 100%!important;
+}
+.rk-ly-opt1-copy{
+  padding: 28px 34px!important;
+  display: flex!important;
+  flex-direction: column!important;
+  justify-content: center!important;
+  gap: 10px!important;
+}
+.rk-ly-opt1-copy h3{
+  margin: 0!important;
+  font: 600 22px/1.2 var(--inter)!important;
+  letter-spacing: -.018em!important;
+  color: var(--pl)!important;
+}
+.rk-ly-opt1-copy p{
+  margin: 0!important;
+  font: 400 15.5px/1.55 var(--inter)!important;
+  color: var(--stone)!important;
+  max-width: 52ch!important;
+}
+.rk-ly-opt1-copy u{
+  text-decoration: none!important;
+  color: var(--ri)!important;
+  box-shadow: inset 0 -2px 0 var(--li)!important;
+}
+.rk-ly-opt1-photo{
+  position: relative!important;
+  overflow: hidden!important;
+  min-height: 228px!important;
+  background: var(--pl)!important;
+}
+.rk-ly-opt1-photo img{
+  position: absolute!important;
+  inset: 0!important;
+  width: 100%!important;
+  height: 100%!important;
+  object-fit: cover!important;
+  object-position: center!important;
+  display: block!important;
+}
+@media(max-width: 820px){
+  .rk-ly-opt1{ grid-template-columns: 1fr!important; }
+  .rk-ly-opt1-photo{ min-height: 190px!important; }
+  .rk-ly-opt1-copy{ padding: 20px 22px!important; }
+}
+
+/* 2. Partner cards (#partners) — kill broken Danya dot morph, edge-to-edge photos, equal unclipped height */
+#partners .partner-grid-v2 .partner-card{
+  padding: 0!important;
+  gap: 0!important;
+  column-gap: 0!important;
+  row-gap: 0!important;
+  display: grid!important;
+  grid-template-columns: minmax(0, 1.28fr) minmax(200px, 1fr)!important;
+  grid-template-rows: 1fr!important;
+  align-items: stretch!important;
+  height: 444px!important;
+  min-height: 444px!important;
+  max-height: 444px!important;
+  overflow: hidden!important;
+  position: relative!important;
+  border: 0!important;
+  border-radius: 0!important;
+}
+#partners .partner-grid-v2 .partner-card-top{
+  display: contents!important;
+}
+#partners .partner-grid-v2 .partner-card-copy{
+  grid-column: 1!important;
+  grid-row: 1!important;
+  padding: 24px 26px!important;
+  display: flex!important;
+  flex-direction: column!important;
+  justify-content: flex-start!important;
+  gap: 10px!important;
+  min-width: 0!important;
+  overflow: hidden!important;
+}
+#partners .partner-grid-v2 .partner-card .partner-pic,
+#partners .partner-grid-v2 .partner-card .partner-photo,
+#partners .partner-grid-v2 .partner-card-media,
+#partners .partner-grid-v2 .partner-card > figure,
+#partners .partner-grid-v2 .partner-card .partner-img,
+#partners .partner-grid-v2 .partner-card .pc-media{
+  grid-column: auto!important;
+  grid-row: auto!important;
+  position: absolute!important;
+  top: 0!important;
+  right: 0!important;
+  bottom: 0!important;
+  left: auto!important;
+  width: 44%!important;
+  height: 100%!important;
+  min-height: 100%!important;
+  margin: 0!important;
+  padding: 0!important;
+  overflow: hidden!important;
+  aspect-ratio: auto!important;
+}
+#partners .partner-grid-v2 .partner-card{
+  grid-template-columns: 56% 44%!important;
+}
+#partners .partner-grid-v2 .partner-card .partner-pic img{
+  position: absolute!important;
+  inset: 0!important;
+  width: 100%!important;
+  height: 100%!important;
+  object-fit: cover!important;
+  display: block!important;
+  border-radius: 0!important;
+}
+/* Completely neutralize Danya's broken dot-morph animation — always show clean readable tags! */
+#partners .partner-tags,
+#partners .partner-tags.is-morph{
+  display: flex!important;
+  flex-direction: column!important;
+  gap: 6px!important;
+  margin: auto 0 0 0!important;
+  padding: 0!important;
+  list-style: none!important;
+  opacity: 1!important;
+  visibility: visible!important;
+  transform: none!important;
+}
+#partners .partner-tags li,
+#partners .partner-tags.is-morph li{
+  display: flex!important;
+  align-items: center!important;
+  gap: 0!important;
+  margin: 0!important;
+  padding: 6px 12px!important;
+  border-radius: 999px!important;
+  background: rgba(255,255,255,.78)!important;
+  color: var(--pl)!important;
+  font: 500 12.5px/1.25 var(--inter)!important;
+  opacity: 1!important;
+  visibility: visible!important;
+  transform: none!important;
+  width: fit-content!important;
+  max-width: 100%!important;
+}
+#partners .partner-tags.is-morph .pt-dot,
+#partners .partner-tags .pt-dot{
+  display: none!important;
+}
+#partners .partner-tags.is-morph .pt-txt,
+#partners .partner-tags .pt-txt{
+  opacity: 1!important;
+  visibility: visible!important;
+  transform: none!important;
+  transition: none!important;
+  color: inherit!important;
+  white-space: normal!important;
+}
+#partners .partner-card.is-alt-career .partner-tags li{
+  background: rgba(209,227,75,.22)!important;
+  color: #fff!important;
+}
+@media(max-width: 900px){
+  #partners .partner-grid-v2 .partner-card{
+    grid-template-columns: 1fr!important;
+    grid-template-rows: 220px auto!important;
+    height: auto!important;
+    min-height: 0!important;
+    max-height: none!important;
+  }
+  #partners .partner-grid-v2 .partner-card-copy{ grid-column: 1!important; grid-row: 2!important; }
+  #partners .partner-grid-v2 .partner-card .partner-pic,
+#partners .partner-grid-v2 .partner-card .partner-pic,
+  #partners .partner-grid-v2 .partner-card .partner-photo,
+  #partners .partner-grid-v2 .partner-card-media,
+  #partners .partner-grid-v2 .partner-card > figure,
+  #partners .partner-grid-v2 .partner-card .partner-img,
+  #partners .partner-grid-v2 .partner-card .pc-media{ grid-column: 1!important; grid-row: 1!important; min-height: 220px!important; }
+}
+
+
+/* ══ Layers ••• Button Polish (23.12.2026) ══ */
+.rk-ly-lock{
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 10px!important;
+  border-radius: 999px!important;
+  padding: 10px 20px!important;
+  font: 500 13.5px/1.1 var(--inter)!important;
+  background: var(--li-soft)!important;
+  color: var(--pl)!important;
+  border: 1px solid rgba(209,227,75,.65)!important;
+  box-shadow: 0 2px 10px rgba(64,49,61,.05)!important;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease!important;
+}
+.rk-ly-lock:hover{
+  background: var(--li)!important;
+  border-color: var(--li)!important;
+  color: var(--pl)!important;
+  transform: translateY(-1px)!important;
+}
+.rk-ly-lock.is-locked{
+  background: var(--pl)!important;
+  border-color: var(--pl)!important;
+  color: #fff!important;
+}
+.rk-ly-lock.is-locked:hover{
+  background: var(--li)!important;
+  border-color: var(--li)!important;
+  color: var(--pl)!important;
+}
+.rk-ly-dots{
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 4px!important;
+}
+.rk-ly-dots i{
+  display: block!important;
+  width: 5px!important;
+  height: 5px!important;
+  border-radius: 50%!important;
+  background: currentColor!important;
+}
+
+/* Prevent long Miro subtitle under Строители from touching Эксплуатация */
+.rk-ly-lbl{
+  white-space: normal!important;
+  max-width: 216px!important;
+  text-align: center!important;
+}
+.rk-ly-lbl small{
+  line-height: 1.28!important;
+}
+
+
+/* ══ Partners Switcher & Zero Ball Fix (23.12.2026) ══ */
+/* 1. Completely remove leftover lime seed ball (.pt-seed) and morph dots (.pt-dot) */
+#partners .pt-seed,
+#partners .partner-tags .pt-seed,
+#partners .partner-tags.is-morph .pt-seed,
+#partners .pt-dot,
+#partners .partner-tags .pt-dot,
+#partners .partner-tags.is-morph .pt-dot{
+  display: none!important;
+  opacity: 0!important;
+  visibility: hidden!important;
+  width: 0!important;
+  height: 0!important;
+  pointer-events: none!important;
+}
+
+/* 2. Restore smooth clean elastic sliding pill on #partners tab switcher */
+#partners .partner-seg,
+#partners .partner-seg.is-elastic{
+  position: relative!important;
+  isolation: isolate!important;
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 6px!important;
+  padding: 5px!important;
+  border-radius: 999px!important;
+  background: var(--lav)!important;
+}
+#partners .partner-seg.is-elastic .partner-seg-pill{
+  position: absolute!important;
+  z-index: 1!important;
+  border-radius: 999px!important;
+  background: var(--li)!important;
+  pointer-events: none!important;
+  box-shadow: none!important;
+  transition: left 360ms cubic-bezier(.22,1,.36,1), width 360ms cubic-bezier(.22,1,.36,1), top 200ms ease, height 200ms ease!important;
+}
+#partners .partner-seg button,
+#partners .partner-seg.is-elastic button,
+#partners .partner-seg button[data-partner-mode="main"].is-active,
+#partners .partner-seg button[data-partner-mode="alt"].is-active{
+  position: relative!important;
+  z-index: 2!important;
+  background: transparent!important;
+  border: 0!important;
+  color: var(--pl)!important;
+  padding: 12px 24px!important;
+  font: 500 15px/1.2 var(--inter)!important;
+  border-radius: 999px!important;
+  transition: color 200ms ease!important;
+}
+#partners .partner-seg button:hover:not(.is-active){
+  background: rgba(64,49,61,.05)!important;
+}
+#partners .partner-seg .partner-alt-star{
+  display: none!important;
+}
+
+
+/* ══ Partners RU/EN-Style Switcher & Slim 332px Cards (23.12.2026) ══ */
+/* 1. Partner switcher styled in the exact spirit of the header RU/EN locale toggle */
+#partners .partner-seg,
+#partners .partner-seg.is-elastic{
+  position: relative!important;
+  isolation: isolate!important;
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 4px!important;
+  padding: 4px!important;
+  border-radius: 999px!important;
+  background: #fff!important;
+  border: 1px solid rgba(64,49,61,.18)!important;
+  box-shadow: none!important;
+}
+#partners .partner-seg .partner-seg-pill{
+  display: none!important;
+}
+#partners .partner-seg button,
+#partners .partner-seg.is-elastic button{
+  position: relative!important;
+  z-index: 2!important;
+  border: 0!important;
+  padding: 10px 20px!important;
+  font: 500 14px/1.2 var(--inter)!important;
+  letter-spacing: -.01em!important;
+  border-radius: 999px!important;
+  background: var(--lav)!important;
+  color: var(--pl)!important;
+  transition: background 340ms var(--ease-out), color 280ms var(--ease-out), transform 260ms cubic-bezier(.22,1,.36,1)!important;
+}
+#partners .partner-seg button.is-active,
+#partners .partner-seg.is-elastic button.is-active,
+#partners .partner-seg button[data-partner-mode="main"].is-active,
+#partners .partner-seg button[data-partner-mode="alt"].is-active{
+  background: var(--li)!important;
+  color: var(--ri)!important;
+}
+#partners .partner-seg button:not(.is-active):is(:hover,:focus-visible){
+  background: #ddd6ee!important;
+  color: var(--pl)!important;
+}
+#partners .partner-seg button:active{
+  transform: scale(.97)!important;
+}
+#partners .partner-seg .partner-alt-star{
+  display: none!important;
+}
+
+/* 2. Slimmer, better-proportioned horizontal partner cards (332px vs 444px) */
+@media(min-width: 901px){
+  #partners .partner-grid-v2 .partner-card{
+    height: 356px!important;
+    min-height: 356px!important;
+    max-height: 356px!important;
+    grid-template-columns: 55% 45%!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-pic,
+  #partners .partner-grid-v2 .partner-card .partner-photo,
+  #partners .partner-grid-v2 .partner-card-media,
+  #partners .partner-grid-v2 .partner-card > figure,
+  #partners .partner-grid-v2 .partner-card .partner-img,
+  #partners .partner-grid-v2 .partner-card .pc-media{
+    width: 45%!important;
+  }
+  #partners .partner-grid-v2 .partner-card-copy{
+    padding: 20px 22px!important;
+    gap: 8px!important;
+  }
+  #partners .partner-grid-v2 .partner-card h3{
+    font-size: 19px!important;
+    line-height: 1.2!important;
+  }
+  #partners .partner-grid-v2 .partner-card p{
+    font-size: 13.5px!important;
+    line-height: 1.44!important;
+  }
+}
+/* Compact wrapping tag pills (2 lines instead of 4!) */
+#partners .partner-tags,
+#partners .partner-tags.is-morph{
+  display: flex!important;
+  flex-direction: row!important;
+  flex-wrap: wrap!important;
+  gap: 5px!important;
+  margin: auto 0 0 0!important;
+  padding: 0 22px 18px 22px!important;
+  list-style: none!important;
+  max-width: 100%!important;
+  width: 100%!important;
+  box-sizing: border-box!important;
+}
+#partners .partner-tags li,
+#partners .partner-tags.is-morph li{
+  padding: 5px 10px!important;
+  font: 500 11.5px/1.2 var(--inter)!important;
+  border-radius: 999px!important;
+}
+
+
+
+/* ══ Cooperation Hero Head: Single-line H1 + Stacked Intro Copy (23.12.2026) ══ */
+.coop-hub-clean .rk-ly-head{
+  display: flex!important;
+  flex-direction: column!important;
+  align-items: stretch!important;
+  gap: 22px!important;
+  width: 100%!important;
+}
+html body.edition main .coop-hub-clean .rk-ly-head h1:not(.hero h1),
+html body main .coop-hub-clean .rk-ly-head h1{
+  display: block!important;
+  width: 100%!important;
+  max-width: 100%!important;
+  box-sizing: border-box!important;
+  white-space: normal!important;
+  font-size: var(--t-h1)!important;
+  line-height: 1.04!important;
+  letter-spacing: -.028em!important;
+  margin: 0!important;
+}
+html body main .coop-hub-clean .rk-ly-head h1 .h1-txt{
+  min-width: 0!important;
+}
+.coop-hub-clean .rk-ly-head-copy{
+  display: grid!important;
+  grid-template-columns: minmax(0, 1.12fr) var(--sym-size) minmax(0, .92fr)!important;
+  gap: clamp(20px, 2.8vw, 44px)!important;
+  align-items: center!important;
+  width: 100%!important;
+  max-width: 100%!important;
+}
+.coop-hub-clean .rk-ly-head-copy .rk-coop-plus{
+  order: 2!important;
+  justify-self: center!important;
+  align-self: center!important;
+  display: block!important;
+  flex: none!important;
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  background: url('/assets/accents/v4/plus.png?v=3') center/contain no-repeat!important;
+  pointer-events: auto!important;
+  cursor: pointer!important;
+}
+/* Move paragraph 2 ("Создание городской среды...") to the LEFT regular body column */
+.coop-hub-clean .rk-ly-head-copy p:nth-of-type(2){
+  order: 1!important;
+  margin: 0!important;
+  max-width: 60ch!important;
+  font-size: 16px!important;
+  line-height: 1.58!important;
+  color: var(--stone)!important;
+}
+/* Move paragraph 1 ("Мы открыты к профессиональному диалогу...") to the RIGHT as italic lime-bar callout */
+.coop-hub-clean .rk-ly-head-copy p:nth-of-type(1){
+  order: 3!important;
+  margin: 0!important;
+  padding: 18px 22px!important;
+  background: var(--lav)!important;
+  border-left: 3px solid var(--li)!important;
+  font: italic 400 15.5px/1.55 var(--inter)!important;
+  color: var(--ri)!important;
+  max-width: 100%!important;
+}
+@media(max-width: 980px){
+  html body.edition main .coop-hub-clean .rk-ly-head h1:not(.hero h1),
+  html body main .coop-hub-clean .rk-ly-head h1{
+    white-space: normal!important;
+    font-size: var(--t-h1)!important;
+  }
+  .coop-hub-clean .rk-ly-head-copy .rk-coop-plus{ display: none!important; }
+  .coop-hub-clean .rk-ly-head-copy{
+    grid-template-columns: 1fr!important;
+    gap: 14px!important;
+  }
+  .coop-hub-clean .rk-ly-head-copy p:nth-of-type(1){ order: 1!important; }
+  .coop-hub-clean .rk-ly-head-copy p:nth-of-type(2){ order: 2!important; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   /cooperation/ FULL ART-DIRECTION POLISH (23.12.2026)
+   Scoped strictly to cooperation page sections — never touches / or header.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. HERO + dead-center between left regular text and right lavender callout */
+@media(min-width: 981px){
+  .coop-hub-clean .rk-ly-head-copy{
+    grid-template-columns: minmax(0, 1fr) var(--sym-size) minmax(0, 1fr)!important;
+    gap: clamp(20px, 2.8vw, 44px)!important;
+    align-items: center!important;
+  }
+  .coop-hub-clean .rk-ly-head-copy p:nth-of-type(2){
+    max-width: 100%!important;
+  }
+}
+
+/* 2. #project layers: remove "Общий результат", clean toggle pill below stack, smooth calm hover, lavender detail card */
+.coop-hub-clean .rk-ly-fin{ display: none!important; }
+.coop-hub-clean .rk-ly-stage{
+  position: relative!important;
+  display: flex!important;
+  flex-direction: column!important;
+  align-items: center!important;
+  padding-bottom: 12px!important;
+}
+.coop-hub-clean .rk-ly-stage > svg{
+  order: 1!important;
+  width: 100%!important;
+  max-width: 1160px!important;
+  height: auto!important;
+  display: block!important;
+}
+.coop-hub-clean .rk-ly-lock{
+  order: 2!important;
+  position: static!important;
+  transform: none!important;
+  margin: 10px auto 0!important;
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 10px!important;
+  padding: 10px 20px!important;
+  border-radius: 999px!important;
+  border: 1px solid rgba(64,49,61,.16)!important;
+  background: var(--li-soft)!important;
+  color: var(--pl)!important;
+  font: 500 13.5px/1.1 var(--inter)!important;
+  letter-spacing: -.01em!important;
+  cursor: pointer!important;
+  transition: background 220ms var(--ease-out), border-color 220ms ease, transform 180ms ease!important;
+  z-index: 4!important;
+}
+.coop-hub-clean .rk-ly-lock:hover{
+  background: var(--li)!important;
+  border-color: var(--li)!important;
+}
+.coop-hub-clean .rk-ly-lock:active{ transform: scale(.98)!important; }
+.coop-hub-clean .rk-ly-lock.is-locked{
+  background: var(--lav)!important;
+  border-color: rgba(64,49,61,.16)!important;
+}
+.coop-hub-clean .rk-ly-lock.is-locked:hover{
+  background: #ddd6ee!important;
+}
+.coop-hub-clean .rk-ly-hint{
+  margin-top: 18px!important;
+  padding: 0!important;
+  background: transparent!important;
+  border: 0!important;
+  min-height: 0!important;
+  transition: opacity 280ms ease!important;
+}
+.coop-hub-clean .rk-ly-hint.is-empty{
+  display: none!important;
+}
+.coop-hub-clean .rk-ly-opt1{
+  display: grid!important;
+  grid-template-columns: minmax(0, 1fr) 320px!important;
+  gap: clamp(20px, 3vw, 44px)!important;
+  align-items: center!important;
+  background: var(--lav)!important;
+  border: 0!important;
+  border-radius: 0!important;
+  padding: clamp(22px, 2.6vw, 32px) clamp(24px, 3vw, 38px)!important;
+}
+.coop-hub-clean .rk-ly-opt1-copy{
+  display: flex!important;
+  flex-direction: column!important;
+  gap: 12px!important;
+  max-width: 62ch!important;
+  justify-self: center!important;
+  width: 100%!important;
+}
+.coop-hub-clean .rk-ly-opt1-head{
+  display: flex!important;
+  align-items: center!important;
+  gap: 14px!important;
+}
+.coop-hub-clean .rk-ly-opt1-ico{
+  flex: none!important;
+  width: 44px!important;
+  height: 44px!important;
+  background-position: center!important;
+  background-repeat: no-repeat!important;
+  background-size: contain!important;
+}
+.coop-hub-clean .rk-ly-opt1-copy h3{
+  margin: 0!important;
+  font: 600 clamp(22px, 2vw, 28px)/1.15 var(--inter)!important;
+  letter-spacing: -.02em!important;
+  color: var(--pl)!important;
+}
+.coop-hub-clean .rk-ly-opt1-copy p{
+  margin: 0!important;
+  font: 400 15.5px/1.55 var(--inter)!important;
+  color: var(--ri)!important;
+}
+.coop-hub-clean .rk-ly-opt1-photo{
+  width: 320px!important;
+  aspect-ratio: 4 / 3!important;
+  overflow: hidden!important;
+  background: #e7e3f1!important;
+  border-radius: 0!important;
+  justify-self: end!important;
+}
+.coop-hub-clean .rk-ly-opt1-photo img{
+  width: 100%!important;
+  height: 100%!important;
+  object-fit: cover!important;
+  object-position: center!important;
+  display: block!important;
+}
+@media(max-width: 860px){
+  .coop-hub-clean .rk-ly-opt1{
+    grid-template-columns: 1fr!important;
+  }
+  .coop-hub-clean .rk-ly-opt1-photo{
+    width: 100%!important;
+    justify-self: stretch!important;
+  }
+}
+
+/* 3. #services: aligned header, /about/ pillar card palette (plum / lavender / white+contour),
+      compact light-green scope dropdown, thin light-green CTA bar */
+#services .srv-a-head{
+  display: grid!important;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr)!important;
+  gap: clamp(20px, 3vw, 48px)!important;
+  align-items: baseline!important;
+  margin-bottom: clamp(22px, 2.6vw, 32px)!important;
+}
+#services .srv-a-head h2{
+  grid-column: 1!important;
+  margin: 0!important;
+  line-height: 1.06!important;
+}
+#services .srv-a-head p{
+  grid-column: 2!important;
+  margin: 0!important;
+  max-width: 62ch!important;
+  color: var(--stone)!important;
+  line-height: 1.54!important;
+}
+@media(max-width: 860px){
+  #services .srv-a-head{
+    grid-template-columns: 1fr!important;
+    gap: 12px!important;
+  }
+  #services .srv-a-head p{ grid-column: 1!important; }
+}
+
+/* Service cards matching /about/ "Цель, миссия, философия" (.about-pillar-col) */
+#services .srv-a-card{
+  border-radius: 0!important;
+  overflow: hidden!important;
+  transition: transform 220ms var(--ease-out), box-shadow 220ms ease!important;
+}
+#services .srv-a-card[data-srv-card="0"]{
+  background: var(--pl)!important;
+  color: #fff!important;
+  border: 0!important;
+}
+#services .srv-a-card[data-srv-card="0"] h3,
+#services .srv-a-card[data-srv-card="0"] .srv-a-lead,
+#services .srv-a-card[data-srv-card="0"] .srv-a-link{
+  color: #fff!important;
+}
+#services .srv-a-card[data-srv-card="0"] .srv-a-lead{
+  color: rgba(238,236,246,.88)!important;
+}
+#services .srv-a-card[data-srv-card="0"] .srv-a-badge{
+  background: var(--li)!important;
+  color: var(--pl)!important;
+}
+
+#services .srv-a-card[data-srv-card="1"]{
+  background: var(--lav)!important;
+  color: var(--ri)!important;
+  border: 0!important;
+}
+#services .srv-a-card[data-srv-card="1"] h3{ color: var(--ri)!important; }
+#services .srv-a-card[data-srv-card="1"] .srv-a-lead{ color: var(--stone)!important; }
+#services .srv-a-card[data-srv-card="1"] .srv-a-badge{
+  background: #fff!important;
+  color: var(--pl)!important;
+}
+
+#services .srv-a-card[data-srv-card="2"]{
+  background: #fff!important;
+  color: var(--ri)!important;
+  border: 1px solid var(--hair)!important;
+}
+#services .srv-a-card[data-srv-card="2"] h3{ color: var(--ri)!important; }
+#services .srv-a-card[data-srv-card="2"] .srv-a-lead{ color: var(--stone)!important; }
+#services .srv-a-card[data-srv-card="2"] .srv-a-badge{
+  background: var(--lav)!important;
+  color: var(--pl)!important;
+}
+
+#services .srv-a-badge{
+  display: inline-block!important;
+  border-radius: 999px!important;
+  padding: 6px 12px!important;
+  font: 600 11px/1 var(--inter)!important;
+  letter-spacing: .04em!important;
+  text-transform: uppercase!important;
+  border: 0!important;
+}
+#services .srv-a-head-pad{
+  padding: 24px 26px 18px!important;
+}
+#services .srv-a-top{
+  margin-bottom: 14px!important;
+}
+
+/* Scope dropdown: compact (1.5x slimmer), soft-lime background, no micro-kicker, no count */
+#services .srv-a-shelf{
+  background: var(--li-soft)!important;
+  border: 0!important;
+  border-left: 0!important;
+  border-radius: 0!important;
+  padding: 18px 26px!important;
+  margin-top: 16px!important;
+}
+#services .srv-a-shelf-kicker{
+  display: none!important;
+}
+#services .srv-a-shelf-head{
+  margin-bottom: 10px!important;
+}
+#services .srv-a-shelf-head strong{
+  font: 600 18px/1.2 var(--inter)!important;
+  color: var(--pl)!important;
+  display: block!important;
+  margin-bottom: 4px!important;
+}
+#services .srv-a-shelf-sub{
+  margin: 0!important;
+  font: 400 14px/1.45 var(--inter)!important;
+  color: var(--stone)!important;
+}
+#services .srv-a-shelf-list{
+  gap: 5px 24px!important;
+  margin: 12px 0 0!important;
+}
+#services .srv-a-shelf-list li{
+  font: 400 13.5px/1.42 var(--inter)!important;
+  color: var(--ri)!important;
+  padding: 0 0 0 16px!important;
+}
+#services .srv-a-toggle{
+  margin-top: 12px!important;
+  padding: 7px 16px!important;
+  border-radius: 999px!important;
+  border: 1px solid rgba(64,49,61,.16)!important;
+  background: #fff!important;
+  color: var(--pl)!important;
+  font: 500 13px/1.1 var(--inter)!important;
+  transition: background 180ms ease, border-color 180ms ease!important;
+}
+#services .srv-a-toggle:hover{
+  background: var(--li)!important;
+  border-color: var(--li)!important;
+}
+
+/* Thin light-green CTA bar matching /projects/ note strip language */
+#services .srv-a-foot{
+  margin-top: 14px!important;
+  padding: 13px 22px!important;
+  background: var(--li-soft)!important;
+  border-radius: 0!important;
+  border: 0!important;
+}
+#services .srv-a-foot p{
+  margin: 0!important;
+  font: 400 14.5px/1.45 var(--inter)!important;
+  color: var(--pl)!important;
+}
+#services .srv-a-foot-link{
+  font-weight: 500!important;
+  color: var(--pl)!important;
+  background: linear-gradient(transparent 62%, var(--li) 62%)!important;
+  text-decoration: none!important;
+  padding-inline: 2px!important;
+}
+
+/* 4. #partners: slimmer 312px cards, pure brand tag palette, left-shifted mural crop,
+      aligned plum career card link */
+@media(min-width: 901px){
+  #partners .partner-grid-v2 .partner-card{
+    height: 368px!important;
+    min-height: 368px!important;
+    max-height: 368px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy{
+    padding: 18px 20px 10px 22px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy h3{
+    font-size: 19px!important;
+    line-height: 1.18!important;
+    margin: 0 0 8px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy p{
+    font-size: 13.5px!important;
+    line-height: 1.44!important;
+    margin: 0!important;
+  }
+}
+
+/* Brand-only tag capsule colors (no murky translucent grey-white!) */
+#partners [data-partner-panel="main"] .partner-tags li,
+#partners [data-partner-panel="main"] .partner-tags.is-morph li{
+  background: var(--lav)!important;
+  color: var(--pl)!important;
+  border: 0!important;
+}
+#partners [data-partner-panel="alt"] .partner-card:not(.is-alt-career) .partner-tags li,
+#partners [data-partner-panel="alt"] .partner-card:not(.is-alt-career) .partner-tags.is-morph li{
+  background: var(--li-soft)!important;
+  color: var(--pl)!important;
+  border: 0!important;
+}
+#partners .partner-card.is-alt-career .partner-tags li,
+#partners .partner-card.is-alt-career .partner-tags.is-morph li{
+  background: var(--li)!important;
+  color: var(--pl)!important;
+}
+
+/* Mural framing: shift focus left so players on concrete wall are centered properly */
+#partners img[src*="coop-alt-creative"]{
+  object-position: left center!important;
+}
+
+/* Plum career card link: aligned on exact left text column axis & bottom baseline */
+#partners .partner-grid-v2 .partner-card.is-alt-career .partner-act,
+#partners .partner-card.is-alt-career .partner-act{
+  position: relative!important;
+  z-index: 2!important;
+  grid-column: 1!important;
+  grid-row: 3!important;
+  align-self: end!important;
+  justify-self: start!important;
+  margin: auto 0 0 0!important;
+  margin-left: 0!important;
+  padding: 0 22px 20px 22px!important;
+  width: 100%!important;
+  box-sizing: border-box!important;
+  text-align: left!important;
+}
+
+
+/* 5. #stages: brand dash accent, lime marker hover (NO black underline!),
+      capsule status badge & big matching round bead with no leading zero */
+#stages .rk-stages-dash{
+  width: 72px!important;
+  height: 36px!important;
+  background: url('/assets/accents/v4/dash.png?v=3') center/contain no-repeat!important;
+  margin-left: 14px!important;
+  vertical-align: middle!important;
+  display: inline-block!important;
+}
+#stages .a2-node.is-active .a2-lbl,
+#stages .a2-node:hover .a2-lbl{
+  text-decoration: none!important;
+  color: var(--pl)!important;
+  background: linear-gradient(transparent 62%, var(--li) 62%)!important;
+  padding-inline: 3px!important;
+}
+#stages .a2-card-num{
+  display: flex!important;
+  flex-direction: column!important;
+  align-items: center!important;
+  gap: 10px!important;
+  min-width: 164px!important;
+  width: 164px!important;
+}
+#stages .a2-card-num strong[data-a2-c-num]{
+  width: 56px!important;
+  height: 56px!important;
+  border-radius: 50%!important;
+  display: flex!important;
+  align-items: center!important;
+  justify-content: center!important;
+  font: 700 22px/1 var(--inter)!important;
+  letter-spacing: -.02em!important;
+  background: var(--li)!important;
+  color: var(--pl)!important;
+}
+#stages .a2-card-num.mode-support strong[data-a2-c-num]{
+  background: var(--li-soft)!important;
+  color: var(--pl)!important;
+}
+#stages .a2-card-num.mode-ext strong[data-a2-c-num]{
+  background: #fff!important;
+  color: var(--pl)!important;
+}
+#stages .a2-badge{
+  border-radius: 999px!important;
+  padding: 5px 12px!important;
+  font: 600 10.5px/1 var(--inter)!important;
+  letter-spacing: .04em!important;
+  text-transform: uppercase!important;
+  border: 0!important;
+}
+#stages .a2-badge.mode-reika{
+  background: var(--li)!important;
+  color: var(--pl)!important;
+}
+#stages .a2-badge.mode-support{
+  background: var(--li-soft)!important;
+  color: var(--pl)!important;
+}
+#stages .a2-badge.mode-ext{
+  background: #fff!important;
+  color: var(--pl)!important;
+}
+#stages .a2-card{
+  background: var(--lav)!important;
+  padding: 24px 30px!important;
+  gap: 16px 28px!important;
+  align-items: center!important;
+}
+#stages .a2-card-body h3{
+  color: var(--pl)!important;
+  margin: 0!important;
+}
+#stages .a2-card-body p{
+  color: var(--ri)!important;
+  margin: 2px 0 0!important;
+}
+
+/* Guaranteed below-stage placement for layers toggle button (23.12.2026) */
+.coop-hub-clean .rk-ly-lock-row{
+  display: flex!important;
+  justify-content: center!important;
+  width: 100%!important;
+  margin: 8px 0 0 0!important;
+}
+.coop-hub-clean .rk-ly-lock-row .rk-ly-lock{
+  position: static!important;
+  margin: 0!important;
+  top: auto!important;
+  right: auto!important;
+  transform: none!important;
+}
+
+/* ══ #project Layers Hero: full-width axis-locked diamond spread (23.12.2026) ══ */
+.coop-hub-clean .rk-ly-stage{
+  position: relative!important;
+  display: block!important;
+  width: 100%!important;
+  max-width: 100%!important;
+  padding: 0!important;
+  margin: 4px 0 0 0!important;
+  aspect-ratio: 1280 / 340!important;
+}
+.coop-hub-clean .rk-ly-stage > svg{
+  position: absolute!important;
+  inset: 0!important;
+  width: 100%!important;
+  max-width: 100%!important;
+  height: 100%!important;
+  display: block!important;
+  overflow: visible!important;
+}
+.coop-hub-clean .rk-ly-lbl{
+  position: absolute!important;
+  transform: translateX(-50%)!important;
+  width: 210px!important;
+  text-align: center!important;
+  display: flex!important;
+  flex-direction: column!important;
+  align-items: center!important;
+  gap: 3px!important;
+  padding: 0!important;
+  margin: 0!important;
+  background: transparent!important;
+  border: 0!important;
+}
+.coop-hub-clean .rk-ly-lbl b,
+.coop-hub-clean .rk-ly-lbl small{
+  text-align: center!important;
+  max-width: 210px!important;
+}
+.coop-hub-clean .rk-ly-lbl.on b{
+  background: linear-gradient(transparent 62%, var(--li) 62%)!important;
+  padding-inline: 4px!important;
+  text-decoration: none!important;
+}
+.coop-hub-clean .rk-ly-lock-row{
+  display: flex!important;
+  justify-content: center!important;
+  width: 100%!important;
+  margin: 6px 0 0 0!important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   /cooperation/ ROUND 2 ART-DIRECTION REFINEMENT (23.12.2026)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Hero headline spacing: tighter intra-line leading (0.98) vs clean gap to body (34px) */
+.coop-hub-clean .rk-ly-head{
+  gap: 34px!important;
+}
+html body.edition main .coop-hub-clean .rk-ly-head h1:not(.hero h1),
+html body main .coop-hub-clean .rk-ly-head h1{
+  line-height: 0.98!important;
+}
+
+/* 2. #project .rk-ly-opt1: slim lavender bar, 3-col [big icon + title | copy | flush photo] */
+.coop-hub-clean .rk-ly-opt1{
+  display: grid!important;
+  grid-template-columns: 270px minmax(0, 1fr) 310px!important;
+  gap: 0!important;
+  align-items: stretch!important;
+  background: var(--lav)!important;
+  border: 0!important;
+  border-radius: 0!important;
+  padding: 0!important;
+  min-height: 196px!important;
+  overflow: hidden!important;
+}
+.coop-hub-clean .rk-ly-opt1-id{
+  display: flex!important;
+  align-items: center!important;
+  gap: 16px!important;
+  padding: 20px 18px 20px 28px!important;
+}
+.coop-hub-clean .rk-ly-opt1-ico{
+  flex: none!important;
+  width: 82px!important;
+  height: 82px!important;
+  background-position: center!important;
+  background-repeat: no-repeat!important;
+  background-size: contain!important;
+}
+.coop-hub-clean .rk-ly-opt1-id h3{
+  margin: 0!important;
+  font: 600 clamp(20px, 1.75vw, 25px)/1.12 var(--inter)!important;
+  letter-spacing: -.02em!important;
+  color: var(--pl)!important;
+}
+.coop-hub-clean .rk-ly-opt1-copy{
+  display: flex!important;
+  align-items: center!important;
+  padding: 20px 28px 20px 8px!important;
+  max-width: 100%!important;
+}
+.coop-hub-clean .rk-ly-opt1-copy p{
+  margin: 0!important;
+  font: 400 15px/1.52 var(--inter)!important;
+  color: var(--ri)!important;
+}
+.coop-hub-clean .rk-ly-opt1-photo{
+  width: 100%!important;
+  height: 100%!important;
+  min-height: 196px!important;
+  aspect-ratio: auto!important;
+  margin: 0!important;
+  padding: 0!important;
+  border: 0!important;
+  border-radius: 0!important;
+  overflow: hidden!important;
+  justify-self: stretch!important;
+}
+.coop-hub-clean .rk-ly-opt1-photo img{
+  width: 100%!important;
+  height: 100%!important;
+  object-fit: cover!important;
+  object-position: center!important;
+  display: block!important;
+}
+@media(max-width: 960px){
+  .coop-hub-clean .rk-ly-opt1{
+    grid-template-columns: 1fr!important;
+  }
+  .coop-hub-clean .rk-ly-opt1-id{ padding: 20px 22px 8px!important; }
+  .coop-hub-clean .rk-ly-opt1-copy{ padding: 0 22px 18px!important; }
+  .coop-hub-clean .rk-ly-opt1-photo{ height: 200px!important; }
+}
+
+/* 3. #services: unified --sym-size spark icon, 3-col grid-locked header,
+      compact 2-col light-green scope panel with italic lime-bar description & 3-dot pill */
+#services .rk-srv-spark{
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  background: url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat!important;
+  display: inline-block!important;
+  vertical-align: middle!important;
+  margin-left: 12px!important;
+}
+#services .srv-a-head{
+  display: grid!important;
+  grid-template-columns: repeat(3, minmax(0, 1fr))!important;
+  gap: 16px!important;
+  align-items: center!important;
+  margin-bottom: 24px!important;
+}
+#services .srv-a-head h2{
+  grid-column: 1!important;
+  margin: 0!important;
+}
+#services .srv-a-head p{
+  grid-column: 2 / span 2!important;
+  margin: 0!important;
+  max-width: 62ch!important;
+}
+@media(max-width: 860px){
+  #services .srv-a-head{ grid-template-columns: 1fr!important; gap: 12px!important; }
+  #services .srv-a-head p{ grid-column: 1!important; }
+}
+
+/* Compact light-green scope dropdown locked to 3-col grid */
+#services .srv-a-shelf{
+  background: var(--li-soft)!important;
+  padding: 20px 26px!important;
+  margin-top: 16px!important;
+  display: grid!important;
+  grid-template-columns: repeat(3, minmax(0, 1fr))!important;
+  gap: 14px 28px!important;
+  align-items: start!important;
+}
+#services .srv-a-shelf-head{
+  grid-column: 1!important;
+  margin: 0!important;
+}
+#services .srv-a-shelf-head strong{
+  font: 600 18px/1.2 var(--inter)!important;
+  color: var(--pl)!important;
+  margin: 0 0 10px 0!important;
+}
+#services .srv-a-shelf-sub{
+  margin: 0!important;
+  padding: 2px 0 2px 14px!important;
+  border-left: 3px solid var(--li)!important;
+  font: italic 400 14px/1.48 var(--inter)!important;
+  color: var(--pl)!important;
+}
+#services .srv-a-shelf-list{
+  grid-column: 2 / span 2!important;
+  display: grid!important;
+  grid-template-columns: repeat(2, minmax(0, 1fr))!important;
+  gap: 6px 24px!important;
+  margin: 0!important;
+  padding: 0!important;
+  list-style: none!important;
+}
+#services .srv-a-shelf-list li{
+  padding: 0 0 0 15px!important;
+  font: 400 13.5px/1.4 var(--inter)!important;
+  color: var(--ri)!important;
+}
+#services .srv-a-toggle{
+  grid-column: 2 / span 2!important;
+  justify-self: start!important;
+  width: fit-content!important;
+  max-width: max-content!important;
+  margin: 4px 0 0 0!important;
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 10px!important;
+  padding: 9px 18px!important;
+  border-radius: 999px!important;
+  border: 1px solid rgba(64,49,61,.16)!important;
+  background: #fff!important;
+  color: var(--pl)!important;
+  font: 500 13.5px/1.1 var(--inter)!important;
+  letter-spacing: -.01em!important;
+  cursor: pointer!important;
+  transition: background 200ms ease, border-color 200ms ease!important;
+}
+#services .srv-a-toggle:hover{
+  background: var(--li)!important;
+  border-color: var(--li)!important;
+}
+@media(max-width: 900px){
+  #services .srv-a-shelf{ grid-template-columns: 1fr!important; }
+  #services .srv-a-shelf-list,
+  #services .srv-a-toggle{ grid-column: 1!important; }
+  #services .srv-a-shelf-list{ grid-template-columns: 1fr!important; }
+}
+
+/* 4. #partners: unified --sym-size ring icon, pure WHITE tag pills on both Tab 1 & Tab 2,
+      consistent row-wrap layout, compact 346px cards */
+#partners .rk-prt-ring{
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  background: url('/assets/accents/v4/ring.png?v=3') center/contain no-repeat!important;
+  display: inline-block!important;
+  vertical-align: middle!important;
+  margin-left: 12px!important;
+}
+@media(min-width: 901px){
+  #partners .partner-grid-v2 .partner-card{
+    height: 364px!important;
+    min-height: 364px!important;
+    max-height: 364px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy{
+    padding: 18px 18px 8px 22px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy p{
+    font-size: 13.2px!important;
+    line-height: 1.4!important;
+  }
+}
+#partners .partner-tags,
+#partners .partner-tags.is-morph{
+  display: flex!important;
+  flex-direction: row!important;
+  flex-wrap: wrap!important;
+  gap: 5px!important;
+  padding: 0 18px 16px 22px!important;
+}
+#partners [data-partner-panel="main"] .partner-tags li,
+#partners [data-partner-panel="main"] .partner-tags.is-morph li,
+#partners [data-partner-panel="alt"] .partner-card:not(.is-alt-career) .partner-tags li,
+#partners [data-partner-panel="alt"] .partner-card:not(.is-alt-career) .partner-tags.is-morph li{
+  background: #fff!important;
+  color: var(--pl)!important;
+  border: 0!important;
+  padding: 5px 10px!important;
+  font: 500 11.5px/1.2 var(--inter)!important;
+  border-radius: 999px!important;
+  width: fit-content!important;
+}
+
+/* 5. #stages: unified --sym-size dash icon, per-line marker underline ONLY on label text (NOT bead!),
+      fixed card min-height (0px jump between 10/11/12), BIG 92px bead with --t-h2 number */
+#stages .rk-stages-dash{
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  background: url('/assets/accents/v4/dash.png?v=3') center/contain no-repeat!important;
+  margin-left: 12px!important;
+  vertical-align: middle!important;
+  display: inline-block!important;
+}
+#stages .a2-node,
+#stages .a2-node:hover,
+#stages .a2-node.is-active{
+  text-decoration: none!important;
+  background: none!important;
+}
+#stages .a2-node .a2-dot,
+#stages .a2-node:hover .a2-dot,
+#stages .a2-node.is-active .a2-dot{
+  text-decoration: none!important;
+}
+#stages .a2-node.is-active .a2-lbl,
+#stages .a2-node:hover .a2-lbl{
+  background: none!important;
+  text-decoration: none!important;
+  color: var(--pl)!important;
+}
+#stages .a2-node.is-active .a2-lbl,
+#stages .a2-node:hover .a2-lbl{
+  background-image: none!important;
+}
+#stages .a2-node.is-active .a2-lbl{
+  text-decoration: underline!important;
+  text-decoration-color: var(--li)!important;
+  text-decoration-thickness: 5px!important;
+  text-underline-offset: -1px!important;
+  text-decoration-skip-ink: none!important;
+}
+#stages .a2-node:hover:not(.is-active) .a2-lbl{
+  text-decoration: underline!important;
+  text-decoration-color: var(--li)!important;
+  text-decoration-thickness: 3px!important;
+  text-underline-offset: 2px!important;
+  text-decoration-skip-ink: none!important;
+}
+
+/* Detail card: locked min-height so stage 10->11->12 NEVER jumps, big 92px bead with --t-h2 numeral */
+#stages .a2-card{
+  min-height: 208px!important;
+  padding: 26px 34px!important;
+  gap: 18px 34px!important;
+  align-items: center!important;
+  background: var(--lav)!important;
+}
+#stages .a2-card-num{
+  min-width: 176px!important;
+  width: 176px!important;
+  gap: 12px!important;
+}
+#stages .a2-card-num strong[data-a2-c-num]{
+  width: 92px!important;
+  height: 92px!important;
+  border-radius: 50%!important;
+  display: flex!important;
+  align-items: center!important;
+  justify-content: center!important;
+  font: 600 var(--t-h2)/1 var(--inter)!important;
+  letter-spacing: -.03em!important;
+  background: var(--li)!important;
+  color: var(--pl)!important;
+}
+#stages .a2-card-body{
+  display: flex!important;
+  flex-direction: column!important;
+  gap: 8px!important;
+  justify-content: center!important;
+}
+#stages .a2-card-meta{
+  font: 500 13px/1.3 var(--inter)!important;
+  color: var(--stone)!important;
+}
+#stages .a2-card-body h3{
+  font: 600 clamp(22px, 1.9vw, 26px)/1.18 var(--inter)!important;
+  letter-spacing: -.02em!important;
+  color: var(--pl)!important;
+  margin: 0!important;
+}
+#stages .a2-card-body p{
+  font: 400 15.5px/1.55 var(--inter)!important;
+  color: var(--ri)!important;
+  margin: 0!important;
+  max-width: 68ch!important;
+}
+
+
+/* ══ #partners Tab 1 (lavender) & Tab 2 (soft-lime) background swap (23.12.2026) ══ */
+#partners [data-partner-panel="main"] .partner-card{
+  background: var(--lav)!important;
+}
+#partners [data-partner-panel="alt"] .partner-card:not(.is-alt-career){
+  background: var(--li-soft)!important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   /cooperation/ ROUND 3 POLISH: pure #D1E34B icons, --sym-size, tilted ;,
+   compact scope panel, restored plum link, optically centered bead numerals
+   (23.12.2026)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Participant card: unified --sym-size (126.72px) & crisp pure #D1E34B icon */
+.coop-hub-clean .rk-ly-opt1{
+  grid-template-columns: 318px minmax(0, 1fr) 300px!important;
+  min-height: 190px!important;
+}
+.coop-hub-clean .rk-ly-opt1-id{
+  padding: 18px 14px 18px 24px!important;
+  gap: 16px!important;
+}
+.coop-hub-clean .rk-ly-opt1-ico{
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  flex: none!important;
+  filter: saturate(1.1) brightness(1.03)!important;
+}
+
+/* 2. #services: stacked H2 + intro on left, tilted semicolon (;) on right (off the edge!) */
+#services .srv-a-head{
+  display: flex!important;
+  justify-content: space-between!important;
+  align-items: center!important;
+  gap: 32px!important;
+  margin-bottom: 24px!important;
+}
+#services .srv-a-head-txt{
+  display: flex!important;
+  flex-direction: column!important;
+  gap: 14px!important;
+  max-width: 64ch!important;
+}
+#services .srv-a-head-txt h2{
+  margin: 0!important;
+  line-height: 1.04!important;
+}
+#services .srv-a-head-txt p{
+  margin: 0!important;
+  color: var(--stone)!important;
+  line-height: 1.54!important;
+}
+#services .rk-srv-semicolon{
+  flex: none!important;
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  margin-right: clamp(24px, 4vw, 68px)!important;
+  background: url('/assets/accents/v4/semicolon.png?v=6') center/contain no-repeat!important;
+  display: block!important;
+}
+@media(max-width: 860px){
+  #services .srv-a-head{ flex-direction: column!important; align-items: flex-start!important; }
+  #services .rk-srv-semicolon{ display: none!important; }
+}
+
+/* Compact light-green scope panel: 4 items visible by default (2x2 tight grid) */
+#services .srv-a-shelf{
+  padding: 16px 24px!important;
+  gap: 10px 24px!important;
+}
+#services .srv-a-shelf-list.is-collapsed li:nth-child(n+5){
+  display: none!important;
+}
+
+/* 3. #partners: clean dot-filled icon (replace dirty ring), tighter 356px cards,
+      restore original plum career card link styling (keep left: 22px alignment!) */
+#partners .rk-prt-dot{
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  background: url('/assets/accents/v4/dot-filled.png?v=4') center/contain no-repeat!important;
+  display: inline-block!important;
+  vertical-align: middle!important;
+  margin-left: 12px!important;
+}
+@media(min-width: 901px){
+  #partners .partner-grid-v2 .partner-card{
+    height: 356px!important;
+    min-height: 356px!important;
+    max-height: 356px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy{
+    padding: 16px 18px 6px 22px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy p{
+    font-size: 13px!important;
+    line-height: 1.38!important;
+  }
+}
+
+
+
+/* 4. #stages: clean vibrant wave icon, optically dead-center numerals inside ALL beads,
+      fixed 212px desktop height (0.00px jump across ALL 12 stages!) */
+#stages .rk-stages-wave{
+  width: var(--sym-size)!important;
+  height: var(--sym-size)!important;
+  background: url('/assets/accents/v4/wave.png?v=5') center/contain no-repeat!important;
+  margin-left: 12px!important;
+  vertical-align: middle!important;
+  display: inline-block!important;
+}
+#stages .a2-dot,
+#stages .a2-card-num strong[data-a2-c-num]{
+  display: flex!important;
+  align-items: center!important;
+  justify-content: center!important;
+  line-height: 0!important;
+  padding: 0!important;
+  font-variant-numeric: tabular-nums lining-nums!important;
+  font-feature-settings: "tnum" 1, "lnum" 1!important;
+}
+@media(min-width: 861px){
+  #stages .a2-card{
+    height: 212px!important;
+    min-height: 212px!important;
+    max-height: 212px!important;
+  }
+}
+
+
+/* ══ #services .srv-a-shelf: ultra-compact stacked layout + centered ••• Развернуть (23.12.2026) ══ */
+#services .srv-a-shelf{
+  display: flex!important;
+  flex-direction: column!important;
+  gap: 12px!important;
+  padding: 18px 26px 16px!important;
+  margin-top: 14px!important;
+  background: var(--li-soft)!important;
+}
+#services .srv-a-shelf-head{
+  width: 100%!important;
+  max-width: 100%!important;
+  margin: 0!important;
+}
+#services .srv-a-shelf-head strong{
+  font: 600 18px/1.2 var(--inter)!important;
+  color: var(--pl)!important;
+  margin: 0 0 8px 0!important;
+  display: block!important;
+}
+#services .srv-a-shelf-sub{
+  width: 100%!important;
+  max-width: 100%!important;
+  margin: 0!important;
+  padding: 2px 0 2px 14px!important;
+  border-left: 3px solid var(--li)!important;
+  font: italic 400 14px/1.45 var(--inter)!important;
+  color: var(--pl)!important;
+}
+#services .srv-a-shelf-list{
+  display: grid!important;
+  grid-template-columns: repeat(2, minmax(0, 1fr))!important;
+  gap: 6px 28px!important;
+  width: 100%!important;
+  margin: 2px 0 0 0!important;
+  padding: 0!important;
+  list-style: none!important;
+}
+#services .srv-a-shelf-list.is-collapsed li:nth-child(n+5){
+  display: none!important;
+}
+#services .srv-a-shelf-list li{
+  padding: 0 0 0 15px!important;
+  font: 400 13.5px/1.38 var(--inter)!important;
+  color: var(--ri)!important;
+}
+#services .srv-a-toggle{
+  align-self: center!important;
+  margin: 4px auto 0 auto!important;
+  width: fit-content!important;
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 10px!important;
+  padding: 8px 18px!important;
+  border-radius: 999px!important;
+  border: 1px solid rgba(64,49,61,.16)!important;
+  background: #fff!important;
+  color: var(--pl)!important;
+  font: 500 13px/1.1 var(--inter)!important;
+}
+#services .srv-a-toggle:hover{
+  background: var(--li)!important;
+  border-color: var(--li)!important;
+}
+@media(max-width: 820px){
+  #services .srv-a-shelf-list{
+    grid-template-columns: 1fr!important;
+  }
+}
+
+/* Optical size bump for semicolon so it matches chunky icons (23.12.2026) */
+#services .rk-srv-semicolon{
+  width: calc(var(--sym-size) * 1.18)!important;
+  height: calc(var(--sym-size) * 1.18)!important;
+}
+
+/* Plum career card: keep exact site-wide approved a.line (underline + lime dot), just crisp white text (23.12.2026) */
+#partners .partner-card.is-alt-career .partner-act a.line{
+  color: #fff!important;
+}
+
+/* Align plum career a.line strictly on 22px left column axis & 1 crisp line (23.12.2026) */
+#partners .partner-card.is-alt-career .partner-act{
+  margin: auto 0 0 0!important;
+  padding: 0 18px 20px 22px!important;
+}
+#partners .partner-card.is-alt-career .partner-act a.line{
+  margin-left: 0!important;
+  white-space: nowrap!important;
+  font-size: 13.5px!important;
+}
+
+
+/* ══ #partners: true minimum-height cards (zero dead vertical space!) + mural center crop (23.12.2026) ══ */
+@media(min-width: 901px){
+  #partners .partner-grid-v2{
+    align-items: stretch!important;
+  }
+  #partners .partner-grid-v2 .partner-card{
+    height: auto!important;
+    min-height: 0!important;
+    max-height: none!important;
+    row-gap: 12px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy{
+    padding: 16px 18px 0 22px!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy h3{
+    margin: 0 0 6px 0!important;
+  }
+  #partners .partner-grid-v2 .partner-card .partner-card-copy p{
+    margin: 0!important;
+    font-size: 13px!important;
+    line-height: 1.38!important;
+  }
+  #partners .partner-tags,
+  #partners .partner-tags.is-morph{
+    margin: 4px 0 0 0!important;
+    padding: 0 18px 16px 22px!important;
+    gap: 5px!important;
+  }
+  #partners .partner-card.is-alt-career .partner-act{
+    margin: 8px 0 0 0!important;
+    padding: 0 18px 16px 22px!important;
+  }
+  #partners .partner-pic{
+    position: absolute!important;
+    top: 0!important;
+    right: 0!important;
+    bottom: 0!important;
+    height: 100%!important;
+    width: 45%!important;
+  }
+  #partners .partner-pic img{
+    width: 100%!important;
+    height: 100%!important;
+    object-fit: cover!important;
+  }
+}
+#partners img[src*="coop-alt-creative"]{
+  object-position: center center!important;
+}
+
+/* Optical size bump for horizontal wave icon in #stages (23.12.2026) */
+#stages .rk-stages-wave{
+  width: calc(var(--sym-size) * 1.45)!important;
+  height: calc(var(--sym-size) * 0.85)!important;
+  margin-left: 16px!important;
+}
+
+
+/* ══ /cooperation/ ROUND 4: 3-col compact #services shelf + #stages flush-right legend & bigger wave (23.12.2026) ══ */
+
+/* 1. #services .srv-a-shelf: restore crisp 3 vertical columns matching the 3 service cards above, ultra-compact height */
+#services .srv-a-shelf{
+  display: grid!important;
+  grid-template-columns: repeat(3, minmax(0, 1fr))!important;
+  gap: 8px 24px!important;
+  padding: 16px 24px 14px!important;
+  margin-top: 14px!important;
+  background: var(--li-soft)!important;
+  align-items: start!important;
+}
+#services .srv-a-shelf-head{
+  grid-column: 1!important;
+  grid-row: 1!important;
+  width: 100%!important;
+  margin: 0!important;
+}
+#services .srv-a-shelf-head strong{
+  font: 600 17px/1.18 var(--inter)!important;
+  color: var(--pl)!important;
+  margin: 0 0 6px 0!important;
+  display: block!important;
+}
+#services .srv-a-shelf-sub{
+  width: 100%!important;
+  max-width: 100%!important;
+  margin: 0!important;
+  padding: 1px 0 1px 12px!important;
+  border-left: 3px solid var(--li)!important;
+  font: italic 400 13px/1.4 var(--inter)!important;
+  color: var(--pl)!important;
+}
+#services .srv-a-shelf-list{
+  grid-column: 2 / span 2!important;
+  grid-row: 1!important;
+  display: grid!important;
+  grid-template-columns: repeat(2, minmax(0, 1fr))!important;
+  gap: 6px 24px!important;
+  margin: 0!important;
+  padding: 0!important;
+  list-style: none!important;
+  align-self: center!important;
+}
+#services .srv-a-shelf-list.is-collapsed li:nth-child(n+5){
+  display: none!important;
+}
+#services .srv-a-shelf-list li{
+  padding: 0 0 0 14px!important;
+  font: 400 13.5px/1.36 var(--inter)!important;
+  color: var(--ri)!important;
+}
+#services .srv-a-toggle{
+  grid-column: 1 / -1!important;
+  grid-row: 2!important;
+  justify-self: center!important;
+  margin: 6px auto 0 auto!important;
+  width: fit-content!important;
+  padding: 7px 16px!important;
+  font: 500 13px/1.1 var(--inter)!important;
+}
+@media(max-width: 900px){
+  #services .srv-a-shelf{ grid-template-columns: 1fr!important; }
+  #services .srv-a-shelf-list{ grid-column: 1!important; grid-row: 2!important; grid-template-columns: 1fr!important; }
+  #services .srv-a-toggle{ grid-column: 1!important; grid-row: 3!important; }
+}
+
+/* 2. #stages: lock legend FLUSH RIGHT opposite subtitle (never wrap left!) + bigger chunky wave icon */
+#stages .a2-head{
+  display: grid!important;
+  grid-template-columns: minmax(0, 1fr) auto!important;
+  align-items: end!important;
+  gap: 14px 32px!important;
+}
+#stages .a2-head > div:first-child{
+  grid-column: 1!important;
+  min-width: 0!important;
+}
+#stages .a2-legend{
+  grid-column: 2!important;
+  justify-self: end!important;
+  align-items: flex-start!important;
+  flex-shrink: 0!important;
+  white-space: nowrap!important;
+}
+#stages .rk-stages-wave{
+  width: calc(var(--sym-size) * 1.9)!important;
+  height: calc(var(--sym-size) * 1.05)!important;
+  margin-left: 14px!important;
+  vertical-align: middle!important;
+  display: inline-block!important;
+}
+@media(max-width: 860px){
+  #stages .a2-head{ grid-template-columns: 1fr!important; }
+  #stages .a2-legend{ grid-column: 1!important; justify-self: start!important; }
+}
+
+#stages .rk-stages-wave{ width: 176px!important; height: 56px!important; background-size: 100% auto!important; margin-left: 16px!important; }
+
+
+/* ══ Unified 3-dot hover wave animation across #awards, #project (.rk-ly-lock), and #services (.srv-a-toggle) ══ */
+.rk-ly-dots,
+#awards .aw-dots{
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 4px!important;
+}
+.rk-ly-dots i,
+#awards .aw-dots i{
+  display: block!important;
+  width: 5px!important;
+  height: 5px!important;
+  border-radius: 50%!important;
+  background: var(--pl)!important;
+  transition: transform 220ms ease, opacity 220ms ease!important;
+}
+.rk-ly-dots i:nth-child(2),
+#awards .aw-dots i:nth-child(2){
+  transition-delay: 30ms!important;
+}
+.rk-ly-dots i:nth-child(3),
+#awards .aw-dots i:nth-child(3){
+  transition-delay: 60ms!important;
+}
+.rk-ly-lock:hover .rk-ly-dots i:nth-child(2),
+.srv-a-toggle:hover .rk-ly-dots i:nth-child(2),
+#awards .aw-toggle-btn:hover .aw-dots i:nth-child(2){
+  transform: translateY(-2px)!important;
+}
+.rk-ly-lock:hover .rk-ly-dots i:nth-child(3),
+.srv-a-toggle:hover .rk-ly-dots i:nth-child(3),
+#awards .aw-toggle-btn:hover .aw-dots i:nth-child(3){
+  transform: translateY(-1px)!important;
+}
+.rk-ly-lock[aria-expanded="true"] .rk-ly-dots i,
+.srv-a-toggle[aria-expanded="true"] .rk-ly-dots i,
+#awards .aw-list.is-expanded + .aw-toggle-wrap .aw-dots i{
+  opacity: .55!important;
 }

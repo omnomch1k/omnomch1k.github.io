@@ -291,7 +291,9 @@ header a.rk-hl::before{display:none}
   const B = { items: new Set(), canvas: null, ctx: null, particles: [], last: 0, running: false };
   const BEAD = { size: 5, spacing: 12, dur: 1100, force: 380, burst: 900 };
   function beadGeom(it) {
-    const r = it.el.getBoundingClientRect(), g = it.gap;
+    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const raw = it.el.getBoundingClientRect(), g = it.gap;
+    const r = { left: raw.left / z, top: raw.top / z, width: raw.width / z, height: raw.height / z };
     const w = r.width + 2 * g, h = r.height + 2 * g;
     const br = parseFloat(getComputedStyle(it.el).borderTopLeftRadius) || 0;
     const k = it.el.offsetWidth ? r.width / it.el.offsetWidth : 1;
