@@ -488,6 +488,7 @@ header a.rk-hl::before{display:none}
       d.appendChild(fab); fab.classList.add('docked'); fab.classList.remove('rk-up'); fab.style.width = fab.style.height = fab.style.transform = '';
       fab.setAttribute('aria-label', which === 'footer' ? (en?'Contact':'Связь') : (en?'Discuss a project':'Обсудить проект'));
       docked = true; setLbl(lblH, which === 'header' ? 1 : 0); setLbl(lblD, which === 'footer' ? 1 : 0); ico.style.opacity = 0;
+      particles.length = 0; ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
     function undock() {
       const r = rect(fab), hadFocus = document.activeElement === fab;
@@ -498,7 +499,7 @@ header a.rk-hl::before{display:none}
     function desired() {
       if (scrollY < HEADER_OFF) return 'header';
       const fr = rect(slotF);
-      if (fr.top < vh() * .82) return 'footer';
+      if (fr.top < vh() * .82 || (fr.top < vh() && scrollY + vh() >= document.documentElement.scrollHeight - 24)) return 'footer';
       return 'corner';
     }
     async function collapse(from, r) {

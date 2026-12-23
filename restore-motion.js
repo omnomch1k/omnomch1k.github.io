@@ -124,7 +124,8 @@ if (location.pathname === (en ? '/en/' : '/')) {
   syncWordmark();
  }
 }
-const top=mast.querySelector('.navcta'),bottom=footer.querySelector('.footrow .pill')||footer.querySelector('.footer-contact');
+const top=mast.querySelector('.navcta');let bottom=footer.querySelector('.footrow .pill')||footer.querySelector('.footer-contact');
+if(isCoopPage&&!bottom){const fl=footer.querySelector('.footbase>div')||footer;const a=document.createElement('a');a.className='pill bead footer-contact';a.href=base+'/contacts/';a.textContent=en?'Discuss a project':'Обсудить проект';fl.prepend(a);bottom=a;}
 if(top){
  const envelope='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>';
  const title=en?'Contact the bureau':'Связаться с бюро',label=en?'Contact':'Связь';

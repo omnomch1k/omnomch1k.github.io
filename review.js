@@ -1850,3 +1850,57 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
     list.after(btn);
   });
 })();
+
+/* ══ #awards collapsible list toggle (replaces parallel sticky scroll) ══ */
+(() => {
+  const sec = document.getElementById('awards');
+  if (!sec) return;
+  const list = sec.querySelector('.aw-list');
+  if (!list) return;
+  const items = list.querySelectorAll(':scope > li');
+  if (items.length <= 5) return;
+  if (sec.querySelector('.aw-toggle-btn')) return;
+  const isEn = document.documentElement.lang === 'en';
+  const lblShow = isEn ? 'Show all awards' : 'Показать все награды';
+  const lblHide = isEn ? 'Show less' : 'Свернуть';
+  const wrap = document.createElement('div');
+  wrap.className = 'aw-toggle-wrap';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'aw-toggle-btn';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('data-no-marker', '');
+  btn.innerHTML = `<span class="aw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="aw-lbl">${lblShow}</span>`;
+  btn.addEventListener('click', () => {
+    const open = list.classList.toggle('is-expanded');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('.aw-lbl').textContent = open ? lblHide : lblShow;
+  });
+  wrap.appendChild(btn);
+  const col = document.createElement('div');
+  col.className = 'aw-list-col';
+  list.parentNode.insertBefore(col, list);
+  col.appendChild(list);
+  col.appendChild(wrap);
+})();
+
+/* ══ inner-h1-dot-hop: logo-ball jump on hover/click across inner section pages ══ */
+document.querySelectorAll('main h1 .hero-point').forEach(dot => {
+  const hop = () => {
+    dot.classList.remove('is-bouncing');
+    void dot.offsetWidth;
+    dot.classList.add('is-bouncing');
+  };
+  dot.addEventListener('pointerenter', hop);
+  dot.addEventListener('click', hop);
+  dot.addEventListener('animationend', () => dot.classList.remove('is-bouncing'));
+});
+
+/* ══ #recognition: anchor .coop-team-link flush to section left edge (under plum frame) ══ */
+(() => {
+  const split = document.querySelector('#recognition .awards-split');
+  const note = document.querySelector('#recognition .coop-team-link');
+  if (split && note && note.parentElement !== split) {
+    split.appendChild(note);
+  }
+})();
