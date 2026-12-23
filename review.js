@@ -610,6 +610,18 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
         tb.setAttribute('aria-selected', String(on));
       });
     };
+    const lockPanels = () => {
+      const mWas = mainGrid.hidden, aWas = altGrid.hidden;
+      mainGrid.style.minHeight = ''; altGrid.style.minHeight = '';
+      mainGrid.hidden = false; altGrid.hidden = false;
+      const maxH = Math.max(mainGrid.offsetHeight, altGrid.offsetHeight);
+      mainGrid.hidden = mWas; altGrid.hidden = aWas;
+      if (maxH > 0) { mainGrid.style.minHeight = maxH + 'px'; altGrid.style.minHeight = maxH + 'px'; }
+    };
+    lockPanels();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockPanels);
+    let pT = null;
+    window.addEventListener('resize', () => { clearTimeout(pT); pT = setTimeout(lockPanels, 140); });
     tabs.forEach(tb => tb.addEventListener('click', () => setMode(tb.dataset.partnerMode)));
     if (location.hash === '#career') setMode('alt');
     window.addEventListener('hashchange', () => { if (location.hash === '#career') setMode('alt'); });
@@ -943,605 +955,343 @@ document.querySelectorAll('[data-coop-matcher]').forEach(box=>{
 
 
 /* v24.19 · A2 Interactive 12-stage timeline + role filter (/cooperation/#stages) */
-
 (() => {
-
   const sec = document.querySelector('[data-a2-stages]');
-
   if (!sec) return;
-
   const nodes = [...sec.querySelectorAll('[data-a2-idx]')];
-
   const roles = [...sec.querySelectorAll('[data-a2-role]')];
-
   const cNum = sec.querySelector('[data-a2-c-num]');
-
   const cBadge = sec.querySelector('[data-a2-c-badge]');
-
   const cMeta = sec.querySelector('[data-a2-c-meta]');
-
   const cTitle = sec.querySelector('[data-a2-c-title]');
-
   const cDesc = sec.querySelector('[data-a2-c-desc]');
-
   const card = sec.querySelector('.a2-card');
-
   const prevBtn = sec.querySelector('[data-a2-prev]');
-
   const nextBtn = sec.querySelector('[data-a2-next]');
-
   const isEn = document.documentElement.lang === 'en';
-
   let cur = 2;
 
-
-
   const renderCard = (idx) => {
-
     const n = nodes[idx];
-
     if (!n) return;
-
     if (cNum) cNum.textContent = n.dataset.a2Num || '';
-
     if (cBadge) {
-
       cBadge.textContent = n.dataset.a2Badge || '';
-
       cBadge.className = 'a2-badge mode-' + (n.dataset.a2Mode || 'reika');
-
     }
-
     if (cMeta) {
-
       const ph = n.dataset.a2Phase || '';
-
       cMeta.textContent = isEn
-
         ? `Phase “${ph}” · stage ${idx + 1} of ${nodes.length}`
-
         : `Фаза «${ph}» · этап ${idx + 1} из ${nodes.length}`;
-
     }
-
     if (cTitle) cTitle.textContent = n.dataset.a2Title || '';
-
     if (cDesc) cDesc.textContent = n.dataset.a2Desc || '';
-
   };
-
-
 
   const select = (idx) => {
-
     cur = ((idx % nodes.length) + nodes.length) % nodes.length;
-
     nodes.forEach((b, i) => {
-
       const on = i === cur;
-
       b.classList.toggle('is-active', on);
-
       b.setAttribute('aria-pressed', String(on));
-
     });
-
     renderCard(cur);
-
   };
-
-
 
   nodes.forEach((b, i) => {
-
     b.addEventListener('click', () => select(i));
-
     b.addEventListener('pointerenter', (e) => {
-
       if (e.pointerType === 'mouse') select(i);
-
     });
-
   });
-
   const lockCard = () => {
-
     if (!card || !nodes.length) return;
-
     card.style.minHeight = '';
-
     let maxH = 0;
-
     for (let i = 0; i < nodes.length; i++) {
-
       renderCard(i);
-
       const h = card.offsetHeight;
-
       if (h > maxH) maxH = h;
-
     }
-
     renderCard(cur);
-
     if (maxH > 0) card.style.minHeight = maxH + 'px';
-
   };
-
   lockCard();
-
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockCard);
-
   let a2T = null;
-
   window.addEventListener('resize', () => { clearTimeout(a2T); a2T = setTimeout(lockCard, 120); });
-
   if (prevBtn) prevBtn.addEventListener('click', () => select(cur - 1));
-
   if (nextBtn) nextBtn.addEventListener('click', () => select(cur + 1));
 
-
-
   roles.forEach((btn) => {
-
     btn.addEventListener('click', () => {
-
       roles.forEach((r) => {
-
         const on = r === btn;
-
         r.classList.toggle('is-active', on);
-
         r.setAttribute('aria-pressed', String(on));
-
       });
-
       const allowed = new Set((btn.dataset.a2Steps || '').split(',').map(Number));
-
       nodes.forEach((n, i) => n.classList.toggle('is-dimmed', !allowed.has(i + 1)));
-
       if (!allowed.has(cur + 1)) {
-
         const firstIdx = nodes.findIndex((_, i) => allowed.has(i + 1));
-
         if (firstIdx !== -1) select(firstIdx);
-
       }
-
     });
-
   });
-
 })();
-
-
 
 // Call 20.12.2026: wire up prev/next arrows + progress bar on horizontal project rails
-
 document.querySelectorAll('[data-hrail]').forEach(rail => {
-
   const track = rail.querySelector('[data-hrail-track]');
-
   const fill = rail.querySelector('[data-hrail-fill]');
-
   const prev = rail.querySelector('[data-hrail-prev]');
-
   const next = rail.querySelector('[data-hrail-next]');
-
   if (!track) return;
-
   const syncFill = () => {
-
     if (!fill) return;
-
     const max = Math.max(1, track.scrollWidth - track.clientWidth);
-
     const pct = Math.min(100, Math.max(12, (track.scrollLeft / max) * 100));
-
     fill.style.width = pct + '%';
-
   };
-
   const step = dir => {
-
     const card = track.querySelector('article, .tile, a');
-
     const w = card ? card.getBoundingClientRect().width + 24 : 360;
-
     track.scrollBy({ left: dir * w, behavior: 'smooth' });
-
   };
-
   track.addEventListener('scroll', syncFill, { passive: true });
-
   if (prev) prev.addEventListener('click', () => step(-1));
-
   if (next) next.addEventListener('click', () => step(1));
-
   syncFill();
-
 });
 
-
-
 /* ==========================================================================
-
    REVERTIBLE · Elastic slingshot segmented switcher (.partner-seg)
-
    ========================================================================== */
-
 (() => {
-
   document.querySelectorAll('[data-partner-switcher] .partner-seg').forEach(seg => {
-
     const tabs = [...seg.querySelectorAll('[data-partner-mode]')];
-
     if (tabs.length < 2) return;
 
-
-
     seg.classList.add('is-elastic');
-
     const pill = document.createElement('span');
-
     pill.className = 'partner-seg-pill';
-
     pill.setAttribute('aria-hidden', 'true');
-
     seg.prepend(pill);
 
-
-
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     let activeTab = tabs.find(t => t.classList.contains('is-active')) || tabs[0];
-
     let anim = null;
-
     let state = { left: 0, top: 0, width: 0, height: 0, scaleY: 1 };
 
-
-
     const rectOf = (btn) => ({
-
       left: btn.offsetLeft,
-
       top: btn.offsetTop,
-
       width: btn.offsetWidth,
-
       height: btn.offsetHeight
-
     });
 
+    const parseScaleY = (tr) => {
+      if (!tr || tr === 'none') return 1;
+      const m = tr.match(/matrix\(([^)]+)\)/);
+      if (!m) return 1;
+      const parts = m[1].split(',').map(Number);
+      return Number.isFinite(parts[3]) ? parts[3] : 1;
+    };
 
+    const readLive = () => {
+      const cs = getComputedStyle(pill);
+      return {
+        left: parseFloat(cs.left) || state.left,
+        top: parseFloat(cs.top) || state.top,
+        width: parseFloat(cs.width) || state.width,
+        height: parseFloat(cs.height) || state.height,
+        scaleY: parseScaleY(cs.transform)
+      };
+    };
 
     const applyState = (s, transitionCss = 'none') => {
-
       pill.style.transition = transitionCss;
-
       pill.style.left = s.left + 'px';
-
       pill.style.top = s.top + 'px';
-
       pill.style.width = s.width + 'px';
-
       pill.style.height = s.height + 'px';
-
       pill.style.transform = `scaleX(1) scaleY(${s.scaleY})`;
-
       state = { ...s };
-
     };
 
-
+    // Freeze live visual position into inline styles before cancelling WAAPI so it NEVER snaps back to a stale tab
+    const freezeAnim = () => {
+      if (!anim) return;
+      const live = readLive();
+      anim.cancel();
+      anim = null;
+      applyState(live, 'none');
+      void pill.offsetWidth;
+    };
 
     const syncImmediate = () => {
-
       if (anim) { anim.cancel(); anim = null; }
-
       const cur = tabs.find(t => t.classList.contains('is-active')) || activeTab;
-
       activeTab = cur;
-
       const r = rectOf(cur);
-
       pill.style.transformOrigin = '50% 50%';
-
       applyState({ ...r, scaleY: 1 }, 'none');
-
     };
-
-
 
     // Hovering inactive tab: pill stretches into the inter-tab gap (never overlapping the other tab) & pinches vertically
-
     const pullToward = (hoverBtn) => {
-
       if (reduced.matches || hoverBtn === activeTab) return;
-
-      if (anim) { anim.cancel(); anim = null; }
-
+      freezeAnim();
       const a = rectOf(activeTab);
-
       const b = rectOf(hoverBtn);
-
       if (Math.abs(a.top - b.top) > 8) return;
-
       const goingRight = b.left > a.left;
-
       const gap = goingRight ? (b.left - (a.left + a.width)) : (a.left - (b.left + b.width));
-
-      // Strictly stay clear of the other tab's bounds (leave at least 4px air)
-
       const pull = Math.max(0, Math.min(18, Math.floor(gap - 4)));
-
       const next = {
-
         left: goingRight ? a.left : a.left - pull,
-
         top: a.top,
-
         width: a.width + pull,
-
         height: a.height,
-
         scaleY: 0.74
-
       };
-
       pill.style.transformOrigin = goingRight ? '0% 50%' : '100% 50%';
-
       applyState(next, 'left 360ms cubic-bezier(.22,1,.36,1), width 360ms cubic-bezier(.22,1,.36,1), transform 360ms cubic-bezier(.22,1,.36,1)');
-
     };
-
-
 
     const relax = () => {
-
       if (anim) return;
-
       const a = rectOf(activeTab);
-
       pill.style.transformOrigin = '50% 50%';
-
       applyState({ ...a, scaleY: 1 }, 'left 390ms cubic-bezier(.22,1,.36,1), width 390ms cubic-bezier(.22,1,.36,1), transform 390ms cubic-bezier(.22,1,.36,1)');
-
     };
 
-
-
-    // Clicking inactive tab: shoots across (50% slower = 690ms), squashes horizontally & bulges vertically at destination, then settles
-
+    // Clicking inactive tab: shoots across, squashes horizontally & bulges vertically at destination, then settles
     const shootTo = (targetBtn) => {
-
       const prevTab = activeTab;
-
       activeTab = targetBtn;
-
       const target = rectOf(targetBtn);
 
-
-
       if (reduced.matches || prevTab === targetBtn || !pill.animate) {
-
         syncImmediate();
-
         return;
-
       }
 
-
-
-      const cs = getComputedStyle(pill);
-
-      const curLeft = parseFloat(cs.left) || state.left;
-
-      const curTop = parseFloat(cs.top) || state.top;
-
-      const curWidth = parseFloat(cs.width) || state.width;
-
-      const curHeight = parseFloat(cs.height) || state.height;
-
-      const curScaleY = state.scaleY;
-
-
-
+      const live = readLive();
       if (anim) { anim.cancel(); anim = null; }
 
-      pill.style.transition = 'none';
-
-
-
-      const sameRow = Math.abs(curTop - target.top) <= 8;
-
-      const goingRight = target.left > curLeft;
-
+      // Commit target as underlying resting inline state immediately so WAAPI end or cancel NEVER flashes old tab
+      const sameRow = Math.abs(live.top - target.top) <= 8;
+      const goingRight = target.left > live.left;
       pill.style.transformOrigin = sameRow ? (goingRight ? '100% 50%' : '0% 50%') : '50% 50%';
-
-
+      applyState({ ...target, scaleY: 1 }, 'none');
 
       const midLeft = goingRight
-
-        ? curLeft + (target.left - curLeft) * 0.48
-
-        : target.left + (curLeft - target.left) * 0.28;
-
-      const midWidth = Math.max(curWidth, target.width) + (sameRow ? 14 : 0);
-
-
+        ? live.left + (target.left - live.left) * 0.48
+        : target.left + (live.left - target.left) * 0.34;
+      const midWidth = Math.round((live.width + target.width) * 0.5 + (sameRow ? 18 : 0));
 
       anim = pill.animate([
-
         {
-
           offset: 0,
-
-          left: curLeft + 'px',
-
-          top: curTop + 'px',
-
-          width: curWidth + 'px',
-
-          height: curHeight + 'px',
-
-          transform: `scaleX(1) scaleY(${curScaleY})`
-
+          left: live.left + 'px',
+          top: live.top + 'px',
+          width: live.width + 'px',
+          height: live.height + 'px',
+          transform: `scaleX(1) scaleY(${live.scaleY})`
         },
-
         {
-
           offset: 0.32,
-
           left: midLeft + 'px',
-
-          top: (curTop + (target.top - curTop) * 0.5) + 'px',
-
+          top: (live.top + (target.top - live.top) * 0.5) + 'px',
           width: midWidth + 'px',
-
           height: target.height + 'px',
-
           transform: 'scaleX(1.06) scaleY(0.74)'
-
         },
-
         {
-
           offset: 0.62,
-
           left: target.left + 'px',
-
           top: target.top + 'px',
-
           width: target.width + 'px',
-
           height: target.height + 'px',
-
           transform: 'scaleX(0.89) scaleY(1.22)'
-
         },
-
         {
-
           offset: 0.83,
-
           left: target.left + 'px',
-
           top: target.top + 'px',
-
           width: target.width + 'px',
-
           height: target.height + 'px',
-
           transform: 'scaleX(1.03) scaleY(0.95)'
-
         },
-
         {
-
           offset: 1,
-
           left: target.left + 'px',
-
           top: target.top + 'px',
-
           width: target.width + 'px',
-
           height: target.height + 'px',
-
           transform: 'scaleX(1) scaleY(1)'
-
         }
-
       ], {
-
         duration: 690,
-
         easing: 'cubic-bezier(.22,1,.36,1)',
-
         fill: 'none'
-
       });
 
-
-
-      const finish = () => {
-
+      const curAnim = anim;
+      anim.onfinish = () => {
+        if (anim !== curAnim) return;
         anim = null;
-
         pill.style.transformOrigin = '50% 50%';
-
         applyState({ ...target, scaleY: 1 }, 'none');
-
       };
-
-      anim.onfinish = finish;
-
-      anim.oncancel = () => { anim = null; };
-
+      anim.oncancel = () => {
+        if (anim === curAnim) anim = null;
+      };
     };
 
-
-
     tabs.forEach(btn => {
-
       btn.addEventListener('pointerenter', (e) => {
-
         if (e.pointerType !== 'touch') pullToward(btn);
-
       });
-
-      btn.addEventListener('focus', () => pullToward(btn));
-
+      btn.addEventListener('focus', () => {
+        if (btn.matches(':focus-visible')) pullToward(btn);
+      });
       btn.addEventListener('pointerleave', () => relax());
-
       btn.addEventListener('blur', () => relax());
-
       btn.addEventListener('click', () => shootTo(btn));
-
     });
-
-
 
     seg.addEventListener('pointerleave', () => relax());
-
     window.addEventListener('hashchange', () => {
-
       requestAnimationFrame(() => {
-
         const next = tabs.find(t => t.classList.contains('is-active'));
-
         if (next && next !== activeTab) shootTo(next);
-
       });
-
     });
 
-
-
+    let lastW = 0;
     if ('ResizeObserver' in window) {
-
-      new ResizeObserver(() => syncImmediate()).observe(seg);
-
+      new ResizeObserver(() => {
+        const w = seg.offsetWidth;
+        if (Math.abs(w - lastW) > 1) {
+          lastW = w;
+          syncImmediate();
+        }
+      }).observe(seg);
     } else {
-
       window.addEventListener('resize', syncImmediate);
-
     }
-
     if (document.fonts && document.fonts.ready) {
-
       document.fonts.ready.then(syncImmediate);
-
     }
-
-    requestAnimationFrame(syncImmediate);
-
+    requestAnimationFrame(() => {
+      lastW = seg.offsetWidth;
+      syncImmediate();
+    });
   });
-
 })();
-
 /* END REVERTIBLE · Elastic slingshot segmented switcher */
 
 
