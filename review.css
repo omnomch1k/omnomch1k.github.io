@@ -7697,3 +7697,35 @@ main h1.rk-sym-head .rk-sym--quotes{
     gap: 16px;
   }
 }
+
+/* /cooperation/#project: keep the H1 in its intended 3 lines (the first line needs its full width) */
+@media(min-width:861px){
+  .coop-hub-clean .rk-ly-head{
+    grid-template-columns: max-content minmax(0, 1fr)!important;
+  }
+}
+
+/* /cooperation/ on phones and tablets: award texts were clipped on the right, layer labels overlapped */
+@media(max-width:860px){
+  #recognition .awards-split{
+    grid-template-columns: minmax(0, 1fr)!important;
+  }
+  #recognition .coop-team-link{
+    white-space: normal!important;
+  }
+  .coop-hub-clean .rk-ly-lbl b{
+    font-size: 12.5px!important;
+  }
+}
+@media(max-width:560px){
+  .coop-hub-clean .rk-ly-lbl:nth-of-type(even) b{
+    transform: translateY(18px);
+  }
+}
+@media(max-width:560px){
+  #recognition .rk-sym-head{
+    font-size: clamp(24px, 7.6vw, 34px)!important;
+    overflow-wrap: normal!important;
+    word-break: normal!important;
+  }
+}
