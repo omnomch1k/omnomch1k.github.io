@@ -60,7 +60,7 @@ body.ff #focus .fd-right > .is-active::before{ content:''!important; display:blo
 body.ff #focus .fd-right > *{ position:relative!important }
 body.ff #focus .fd-stage-pic{ background:var(--ff-lav) }
 body.ff #focus .fd-stage-pic img, body.ff #focus .fd-card-pic img{ object-position:50% 50%!important }
-body.ff #focus .fd-card-pic img[src*="optikov-card"]{ object-position:40% 70%!important }
+body.ff #focus .fd-card-pic picture{ display:contents }
 body.ff #focus .fd-card-pic img[src*="nopriz"]{ object-position:84% 50%!important }
 body.ff #focus :is(.fd-stage-desc,.fd-metrics,.fd-stage-foot){ width:100%!important; max-width:none!important; box-sizing:border-box!important }
 body.ff #focus .fd-stage-desc{ font:400 17px/1.58 var(--inter)!important; color:var(--ff-text2)!important; border:0!important; padding:0!important; display:block!important; height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important }
