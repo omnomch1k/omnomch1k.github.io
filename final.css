@@ -1,0 +1,356 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Итоговые страницы по доске «Сайт передача Ане» (25.12.2026).
+   Действует только на страницах с классом body.ff:
+   Главная, О бюро, Проекты, Политика + окно контактов и плашка cookie.
+   Опорная ширина макета 1440 px. Уже: размеры уменьшаются вместе с окном.
+   Шире: поля и кегли не растут, растёт только ширина колонок (до 1560 px).
+   ══════════════════════════════════════════════════════════════════════ */
+body.ff{
+  --ff-pad: min(5vw, 64px);
+  --ff-h1: min(5.2vw, 66.56px);
+  --ff-h2: min(4vw, 51.84px);
+  --ff-hero: min(5.556vw, 80px);
+  --ff-cap: 12.5px;
+  --ff-text2: rgba(64,49,61,.81);
+  --ff-line: rgba(64,49,61,.26);
+  --ff-plum: #40313d; --ff-lime: #d1e34b; --ff-soft: #f4f8d4; --ff-lav: #eeecf6; --ff-lilac: #ada0d3;
+  --t-h1: var(--ff-h1); --t-h2: var(--ff-h2);
+  --sym-size: 113px;
+}
+@media(max-width:960px){ body.ff{ --ff-h1: clamp(34px, 6.4vw, 54px); --ff-h2: clamp(30px, 5vw, 42px); --sym-size: 84px } }
+body.ff [hidden]{ display:none!important }
+
+/* ── Шапка и сетка ── */
+@media(min-width:961px){
+  body.ff .wrap{ padding-left:var(--ff-pad)!important; padding-right:var(--ff-pad)!important }
+  body.ff .mast .locale{ width:78px!important }
+  body.ff .mast .locale > *{ position:static!important; flex:none!important; width:36px!important; height:36px!important; opacity:1!important; visibility:visible!important; transform:none!important; border-radius:50%!important; clip-path:none!important }
+  body.ff .mast .locale .locale-current{ background:var(--ff-lime)!important; color:var(--ff-plum)!important }
+  body.ff .mast .locale .locale-other{ background:var(--ff-lav)!important; color:var(--ff-plum)!important }
+}
+/* Полоска в шапке: 725 / 284 / 316 / 115 от 1440, сливовый вдвое короче прежнего */
+body.ff .mast .bar::after{ background:linear-gradient(90deg,#d1e34b 0 50.35%,#ada0d3 50.35% 70.07%,#edf4be 70.07% 92.01%,#40313d 92.01%)!important }
+
+/* ── Главная: первый экран ── */
+@media(min-width:961px){
+  body.ff .hero{ height:clamp(430px, 41.81vw, 660px)!important; min-height:0!important; max-height:none!important }
+  body.ff .hero .herocopy{ position:absolute!important; inset:0 auto auto 0!important; left:min(3.7vw,53px)!important; top:min(2.5vw,36px)!important; padding:0!important; margin:0!important }
+  body.ff .hero h1{ font-size:var(--ff-hero)!important; line-height:1.01!important; margin:min(2.3vw,33px) 0 min(1.35vw,19px)!important }
+  body.ff .hero .herocopy p{ font-size:17px!important; line-height:1.58!important; max-width:460px!important }
+  body.ff .hero .herocopy .heroey a.marker-link::after, body.ff .hero .herocopy .heroey a.marker-link .page-marker-text::after{ display:none!important }
+  body.ff .hero .herocopy .heroey a.marker-link .page-marker-text:not(:hover){ background-image:none!important; border:0!important; box-shadow:none!important; text-decoration:none!important }
+  body.ff .hero .herocopy a, body.ff .hero .herocopy a .page-marker-label{ border-bottom:0!important; text-decoration:none!important; background-size:0 0!important }
+  body.ff .hero .star{ top:min(2.5vw,36px)!important; right:min(3vw,43px)!important; left:auto!important; width:min(7.82vw,112.6px)!important; height:min(7.82vw,112.6px)!important }
+  body.ff .hero .star .star-drawn{ width:100%!important; height:100%!important }
+  body.ff .hero .herobase{ left:min(3.76vw,54px)!important; right:min(3.2vw,46px)!important; bottom:26px!important; width:auto!important }
+}
+
+/* ── Главная: «Сейчас в фокусе» ── */
+body.ff #focus .fd-stage-meta b, body.ff #focus .fd-meta b{ font-weight:600!important }
+body.ff #focus .fd-card strong{ font-size:20px!important; line-height:1.22!important; font-weight:500!important }
+body.ff #focus .fd-card-p{ font-size:17px!important; line-height:1.58!important; color:var(--ff-text2)!important; display:block!important; -webkit-line-clamp:none!important; overflow:visible!important; max-height:none!important }
+body.ff #focus .fd-card.is-plum .fd-card-p{ color:rgba(238,236,246,.81)!important }
+body.ff #focus .fd-right > :nth-child(-n+2){ background:var(--ff-soft)!important }
+body.ff #focus .fd-right > :nth-child(n+3){ background:var(--ff-plum)!important }
+body.ff #focus .fd-right > .is-active{ box-shadow:inset 4px 0 0 var(--ff-lime)!important }
+body.ff #focus .pc-star{ position:static!important; width:12px!important; height:12px!important; flex:none!important; margin:0!important; opacity:1!important; color:var(--ff-lime)!important; transform:none!important }
+body.ff #focus .fd-card-body{ overflow:visible!important }
+body.ff #focus .fd-dot{ background:var(--ff-lime)!important }
+body.ff #focus .fd-right > .is-active::before{ content:''!important; display:block!important; position:absolute!important; z-index:3; inset:0 auto 0 0!important; width:4px!important; height:auto!important; background:var(--ff-lime)!important; transform:none!important; opacity:1!important }
+body.ff #focus .fd-right > *{ position:relative!important }
+body.ff #focus .fd-stage-pic{ background:var(--ff-lav) }
+body.ff #focus .fd-stage-pic img, body.ff #focus .fd-card-pic img{ object-position:50% 50%!important }
+body.ff #focus .fd-card-pic img[src*="optikov-card"]{ object-position:40% 70%!important }
+body.ff #focus .fd-card-pic img[src*="nopriz"]{ object-position:84% 50%!important }
+body.ff #focus :is(.fd-stage-desc,.fd-metrics,.fd-stage-foot){ width:100%!important; max-width:none!important; box-sizing:border-box!important }
+body.ff #focus .fd-stage-desc{ font:400 17px/1.58 var(--inter)!important; color:var(--ff-text2)!important; border:0!important; padding:0!important; display:block!important; height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important }
+body.ff #focus .fd-metrics{ display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:8px 16px!important; padding:9px 0!important; border:solid var(--ff-line)!important; border-width:1px 0!important; height:auto!important; min-height:0!important; max-height:none!important }
+body.ff #focus .fd-met{ display:block!important; border:0!important; padding:0!important }
+body.ff #focus .fd-met strong{ display:block!important; font-size:17px!important; line-height:21px!important; margin:0 0 4px!important }
+body.ff #focus .fd-met span{ display:block!important; font-size:var(--ff-cap)!important; line-height:17.25px!important; color:var(--ff-text2)!important; margin:0!important }
+body.ff #focus .fd-met :is(strong,span){ white-space:normal!important; overflow:visible!important; text-overflow:clip!important; -webkit-line-clamp:none!important }
+body.ff #focus .fd-cta{ font-weight:600!important; gap:6px!important }
+body.ff #focus .fd-stage-foot{ display:flex!important; flex-wrap:wrap!important; gap:10px 22px!important; height:auto!important; align-items:center!important }
+body.ff #focus .fd-ilinks{ display:flex!important; flex-wrap:wrap!important; gap:10px 22px!important }
+@media(min-width:961px){
+  body.ff #focus{ padding-top:64px!important; padding-bottom:64px!important }
+  body.ff #focus .fd-head h2{ line-height:55px!important; margin:0!important }
+  body.ff #focus .fd-head .rk-sym{ margin-top:38px!important }
+  body.ff #focus .fd-head p{ margin-top:16px!important }
+  body.ff #focus .fd-grid{ grid-template-columns:minmax(0,660.9fr) minmax(0,610.1fr)!important; gap:min(2.85vw,41px)!important; align-items:stretch!important }
+  body.ff #focus .fd-stage{ align-self:stretch!important; height:auto!important; min-height:0!important; max-height:none!important; display:flex!important; flex-direction:column!important }
+  body.ff #focus .fd-stage-pic{ flex:1 0 auto!important; height:auto!important; min-height:0!important; max-height:none!important; aspect-ratio:660.9 / 565!important; margin:0 0 16px!important }
+  body.ff #focus .fd-stage-body{ flex:none!important; display:flex!important; flex-direction:column!important; gap:0!important; height:auto!important; min-height:0; max-height:none!important; overflow:visible!important }
+  body.ff #focus .fd-stage-meta{ height:auto!important; line-height:17.25px!important; margin:0 0 8px!important }
+  body.ff #focus .fd-stage-title{ font-size:min(2.475vw,31.68px)!important; line-height:1.16!important; height:auto!important; margin:0 0 16px!important; white-space:normal!important; overflow:visible!important }
+  body.ff #focus .fd-stage-desc{ margin:0 0 25px!important }
+  body.ff #focus .fd-metrics{ margin:auto 0 20px!important }
+  body.ff #focus .fd-right{ grid-template-rows:repeat(4,minmax(218px,1fr))!important; gap:10px!important; align-content:stretch!important }
+  body.ff #focus .fd-card{ grid-template-columns:min(12.5vw,180px) minmax(0,1fr)!important; min-height:218px!important; height:auto!important; max-height:none!important }
+  body.ff #focus .fd-card-pic{ position:relative!important; min-height:100%!important }
+  body.ff #focus .fd-card-pic img{ position:absolute!important; inset:0!important }
+  body.ff #focus .fd-card-body{ padding:16px 20px 13px!important; justify-content:flex-start!important; gap:0!important }
+  body.ff #focus .fd-card .fd-meta{ flex-wrap:wrap!important; gap:0 8px!important; margin:0 0 8px!important; line-height:18px!important }
+  body.ff #focus .fd-card .fd-meta b{ flex:0 1 auto!important; max-width:calc(100% - 20px)!important }
+  body.ff #focus .fd-card .fd-meta em{ flex:0 0 100%!important }
+  body.ff #focus .fd-card strong{ margin:0 0 12px!important; padding:0!important; align-self:flex-start!important }
+}
+
+/* ── Главная и «О бюро»: материалы редакции ── */
+body.ff #content .ed-spread h3{ font-weight:500!important }
+@media(min-width:961px){
+  body.ff #content :is(.ed-spread-stage,.ed-spread-card,.ed-spread-link){ height:auto!important; min-height:0!important; max-height:none!important }
+  body.ff #content .ed-spread-body{ max-height:none!important; overflow:visible!important }
+  body.ff #content :is(.ed-spread-deck,.ed-spread-quote,.ed-spread-body h3){ max-height:none!important; overflow:visible!important }
+  body.ff #content .ed-spread-tags{ flex:none!important; height:auto!important }
+  body.ff #content .ed-spread-card .ed-spread-link{ grid-template-columns:minmax(0,660.9fr) minmax(0,651.1fr)!important; grid-template-rows:auto!important; align-items:stretch!important; min-height:0!important; height:auto!important }
+  body.ff #content .ed-spread-media{ aspect-ratio:660.9 / 414.8!important; width:100%!important; height:auto!important; min-height:0!important; max-height:none!important; align-self:start!important }
+  body.ff #content .ed-spread-media img{ aspect-ratio:auto!important; min-height:0!important; max-height:none!important }
+  body.ff #content .ed-spread-media img{ height:100%!important }
+  body.ff #content .ed-spread .ed-spread-body, body.ff #content .ed-spread-body{ display:flex!important; flex-direction:column!important; justify-content:space-between!important; gap:16px!important; padding:0 0 20px min(2.85vw,41px)!important; min-height:0!important; height:100%!important }
+  body.ff #content .ed-spread-main{ display:block!important; padding:0!important }
+  body.ff #content .ed-spread-author{ margin:0 0 12px!important; padding:0!important; min-height:0!important }
+  body.ff #content .ed-spread-body h3{ font-size:min(2.475vw,31.68px)!important; line-height:1.16!important; margin:0 0 16px!important; min-height:0!important; height:auto!important }
+  body.ff #content .ed-spread-deck{ font-size:17px!important; line-height:1.58!important; margin:0 0 20px!important; min-height:0!important; height:auto!important; max-width:min(100%,520px)!important; color:var(--ff-text2)!important }
+  body.ff #content .ed-spread-quote{ font:italic 400 14.5px/21.75px var(--inter)!important; margin:0!important; padding:14px 19px!important; max-width:458px!important; border-left:3px solid var(--ff-lime)!important; background:var(--ff-lav)!important; min-height:0!important; height:auto!important; box-sizing:border-box!important }
+  body.ff #content .ed-spread-tags{ margin:0!important; padding:0!important }
+}
+body.ff #content .ed-spread-tags .pc-tag{ font-size:var(--ff-cap)!important; line-height:15px!important; padding:4px 11px!important }
+body.ff #content .ed-tab-meta, body.ff #content .ed-tab-author{ font-size:var(--ff-cap)!important; line-height:17.25px!important }
+body.ff #content .ed-tab-title{ font-size:14.5px!important; line-height:1.3!important }
+
+/* ── О бюро ── */
+body.ff .about-collage{ display:grid }
+body.ff .about-intro-grid + .about-collage{ margin:0 }
+body.ff .ff-phrase{ display:flex; align-items:center; justify-content:space-between; gap:40px; padding:32px min(3.4vw,48px); background:var(--ff-soft) }
+body.ff .ff-phrase p{ margin:0; font:500 40px/48px var(--inter); letter-spacing:-.025em; color:var(--ff-plum); text-wrap:balance }
+body.ff .ff-phrase u{ text-decoration:underline solid var(--ff-lime) 5px; text-underline-offset:6px; text-decoration-skip-ink:none }
+body.ff .ff-phrase .rk-sym{ position:static!important; flex:none!important; width:113px!important; height:113px!important; margin:0!important }
+body.ff .about-lead a .page-marker-text:not(:hover){ background-image:none!important; border:0!important; text-decoration:none!important }
+body.ff .about-lead a::after, body.ff .about-lead a .page-marker-text::after{ display:none!important }
+body.ff .about-lead a{ font-weight:400!important; border:0!important; background:none!important; text-decoration:none!important }
+body.ff .about-join-body p u{ text-decoration:underline solid var(--ff-lime) 1.5px; text-underline-offset:4px }
+body.ff .about-pillar-badge{ font-size:var(--ff-cap)!important; line-height:17.25px!important; padding:6px 12px!important }
+body.ff .about-sub{ font-size:20px!important; line-height:1.22!important }
+body.ff .person-card h3{ font-size:20px!important; line-height:1.22!important }
+@media(min-width:961px){
+  body.ff .pagehead{ padding-top:51px!important; padding-bottom:32px!important }
+  body.ff .about-essence{ gap:58px!important; padding-top:0!important; padding-bottom:0!important }
+  body.ff .about-intro-grid{ grid-template-columns:minmax(0,545.5fr) minmax(0,702.5fr)!important; gap:64px!important }
+  body.ff .about-lead{ font-size:min(1.9vw,24.3px)!important; line-height:1.34!important; max-width:451px!important }
+  body.ff .about-intro-sym{ width:115px!important; height:115px!important; margin:0!important; align-self:flex-start!important }
+  body.ff .about-collage{ grid-template-columns:520.7fr 385.7fr 385.7fr!important; grid-template-rows:repeat(2,min(16vw,230.4px))!important; gap:10px!important }
+  body.ff .about-pillar-col{ padding:33px!important }
+  body.ff .about-pillars-grid{ margin:0!important }
+  body.ff .about-pillar-col .about-thesis{ min-height:0!important }
+  body.ff .about-team-lead, body.ff .about-team-lead p{ max-width:637.5px!important }
+  body.ff .ff-phrase{ margin-top:32px }
+  body.ff #team .section{ padding-top:64px!important; padding-bottom:0!important }
+  body.ff .team-intro .rk-sym{ width:125px!important; height:125px!important }
+  body.ff .people-grid .person-photo{ aspect-ratio:314.5 / 393.1!important; height:auto!important }
+  body.ff .about-join-card{ margin-bottom:0!important; grid-template-columns:minmax(0,1fr) minmax(0,1.03fr)!important; padding:55px min(3.75vw,54px)!important }
+  body.ff .about-join-head{ order:2!important }
+  body.ff .about-join-body{ order:1!important; max-width:540px!important }
+  body.ff #awards{ padding-top:52px!important; padding-bottom:52px!important }
+  body.ff #awards .awards-split{ grid-template-columns:minmax(0,426.7fr) minmax(0,765.2fr)!important; gap:min(8.3vw,120px)!important }
+  body.ff #awards .awards-stage, body.ff #awards .awards-scan-preview{ justify-content:flex-start!important; align-items:flex-start!important; padding:0!important; margin:0!important }
+  body.ff #awards .aw-frame img{ display:block!important; width:min(25.4vw,366px)!important; height:auto!important; aspect-ratio:auto!important; max-width:none!important; max-height:none!important }
+  body.ff #awards .aw-list:not(.is-expanded){ min-height:522px!important }
+  body.ff #awards .aw-list:not(.is-expanded) + .aw-toggle-wrap{ left:0!important; right:0!important; width:100%!important; text-align:center!important; display:flex!important; justify-content:center!important }
+}
+body.ff #awards .aw-frame{ padding:0!important; border:0!important; box-shadow:none!important; background:none!important }
+body.ff #awards .aw-frame img{ filter:none!important; box-shadow:none!important; border:0!important; padding:0!important; background:none!important }
+body.ff #awards .aw-row.is-active::before{ top:50%!important; margin-top:-12px!important }
+body.ff #awards .aw-list + .aw-toggle-wrap{ width:100%!important }
+body.ff #awards .aw-list + .aw-toggle-wrap{ display:flex!important; justify-content:center!important }
+
+/* Кнопка с тремя точками: награды и список города */
+body.ff .ff-dots, body.ff #awards .aw-toggle-btn{ display:flex!important; align-items:center!important; justify-content:center!important; gap:4px!important; width:73px!important; height:47px!important; padding:0!important; box-sizing:border-box!important; border:1px solid rgba(209,227,75,.65)!important; border-radius:999px!important; background:var(--ff-soft)!important; font-size:0!important; cursor:pointer; transition:background .18s ease }
+body.ff .ff-dots:hover, body.ff #awards .aw-toggle-btn:is(:hover,:focus-visible){ background:var(--ff-lime)!important }
+body.ff .ff-dots i, body.ff #awards .aw-dots i{ display:block!important; width:7px!important; height:7px!important; border-radius:50%!important; background:var(--ff-plum)!important }
+body.ff #awards .aw-dots{ gap:4px!important }
+body.ff .ff-dots[aria-expanded="true"] i{ opacity:.55 }
+
+/* ── Проекты: шапка и фильтры ── */
+body.ff .ffp-head h1{ display:flex; align-items:center; gap:16px; margin:0 }
+body.ff .ff-check{ position:static!important; flex:none; width:113px!important; height:113px!important; margin:-22px 0 -23px!important; -webkit-mask:none!important; mask:none!important; background:url('/assets/accents/v4/check.png?v=1') center/contain no-repeat!important; animation:none!important }
+body.ff .ffp-intro p{ margin:22px 0 0; max-width:640px; font:400 17px/1.58 var(--inter); color:var(--ri) }
+body.ff .ffp-tools .search-field{ width:100%!important; max-width:none!important; margin:0 0 16px!important }
+body.ff .ffp-tools .search-field input{ width:100%!important; box-sizing:border-box!important }
+body.ff .ffp-chips{ display:flex; flex-wrap:wrap; gap:10px }
+body.ff .ffp-chips button, body.ff .ffm-cities button{ margin:0; padding:8px 14px; min-height:36px; box-sizing:border-box; border:0; border-radius:999px; background:#f4f8d4; color:#40313d; font:400 15px/20px var(--inter); cursor:pointer; transition:background .18s ease }
+body.ff .ffp-chips button:is(:hover,[aria-pressed="true"]), body.ff .ffm-cities button:is(:hover,[aria-pressed="true"]){ background:#d1e34b }
+body.ff .ffp-chips .ffp-more{ background:#fff; box-shadow:inset 0 0 0 1px rgba(64,49,61,.26) }
+body.ff .ffp-chips .ffp-more:hover{ background:#f4f8d4 }
+@media(min-width:961px){
+  body.ff .ffp-head{ display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding-bottom:55px!important }
+  body.ff .ffp-intro p{ max-width:638px; padding-right:18px }
+}
+
+/* ── Проекты: карточки ── */
+body.ff .ffp-catalog{ padding-top:0!important; padding-bottom:0!important }
+body.ff .ffp-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px min(1.87vw,26.9px) }
+body.ff .ffc{ display:flex; flex-direction:column; min-width:0 }
+body.ff .ffc-link{ display:flex; flex-direction:column; flex:1 1 auto; color:inherit; text-decoration:none }
+body.ff .ffc-pic{ display:block; aspect-ratio:3 / 2; overflow:hidden; background:#eeecf6 }
+body.ff .ffc-pic img{ display:block; width:100%; height:100%; object-fit:cover }
+body.ff .ffc-meta{ display:flex; align-items:center; gap:4px; margin:28px 0 8px!important ; font:500 12.5px/17.25px var(--inter)!important ; color:rgba(64,49,61,.81) }
+body.ff .ffc-meta i{ width:8px; height:8px; border-radius:50%; background:#d1e34b }
+body.ff .ffc-badges{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 7px!important }
+body.ff .ffc-badge{ display:inline-flex; align-items:center; gap:6px; padding:2px 9px!important ; border-radius:999px; font:600 12.5px/17.25px var(--inter)!important ; color:#40313d }
+body.ff .ffc-badge.is-award{ background:#d1e34b } body.ff .ffc-badge.is-done{ background:#f4f8d4 } body.ff .ffc-badge.is-concept{ background:#eeecf6 }
+body.ff .ffc-badge i{ width:7px; height:7px; border-radius:50%; background:#d1e34b } body.ff .ffc-badge.is-concept i{ background:#ada0d3 }
+body.ff .ffc-badge svg{ width:12px; height:12px; flex:none }
+body.ff .ffc h3{ margin:0 0 13px!important ; font:500 20px/24.4px var(--inter)!important ; letter-spacing:-.015em; color:var(--ri) }
+body.ff .ffc-title{ background:linear-gradient(#d1e34b,#d1e34b) 0 100%/0 42% no-repeat; transition:background-size .22s ease }
+a.ffc-link:is(:hover,:focus-visible) .ffc-title{ background-size:100% 42% }
+body.ff .ffc-arr{ white-space:nowrap } body.ff .ffc-arr svg{ width:12px; height:12px; display:inline-block }
+body.ff .ffc p{ margin:0 0 20px!important ; font:400 17px/1.58 var(--inter)!important ; color:var(--ri) }
+body.ff .ffc-tags{ display:flex; flex-wrap:wrap; gap:6px }
+body.ff .ffc-tags button{ margin:0!important ; padding:4px 11px!important ; border:0!important ; border-radius:999px; background:#f4f8d4; color:#40313d; font:500 12.5px/15px var(--inter)!important ; cursor:pointer; transition:background .18s ease }
+body.ff .ffc-tags button:is(:hover,[aria-pressed="true"]){ background:#d1e34b }
+body.ff .ffp-empty{ font:400 17px/1.58 var(--inter)!important }
+
+/* ── Проекты: карта городов ── */
+body.ff .ffm{ margin-top:48px!important; margin-bottom:64px!important; padding-top:0!important; padding-bottom:0!important }
+body.ff .ffm-in{ border-top:1px solid rgba(64,49,61,.26)!important ; padding-top:18px }
+body.ff .ffm-head{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap }
+body.ff .ffm-head h2{ margin:0!important ; font-weight:500 }
+body.ff .ffm-head a{ font:400 14px/17px var(--inter)!important ; border-bottom:1px solid currentColor!important }
+body.ff .ffm-lead{ margin:15px 0 20px!important ; font:400 17px/1.58 var(--inter)!important }
+body.ff .ffm-body{ display:grid; grid-template-columns:minmax(0,591.7fr) minmax(0,694.7fr); gap:min(1.8vw,25.6px); align-items:start }
+body.ff .ffm-plate{ border:1px solid rgba(173,160,211,.5)!important }
+body.ff .ffm-map{ position:relative; aspect-ratio:589.7 / 368.6; background:#eeecf6; overflow:hidden }
+body.ff .ffm-map svg{ position:absolute; inset:0; width:100%; height:100% }
+body.ff .ffm-moscow{ position:absolute; left:49.1%; top:64.3%; font:600 12.5px/17.25px var(--inter)!important ; color:rgba(64,49,61,.81) }
+body.ff .ffm-pin{ position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px!important ; padding:0!important ; border:0!important ; background:none; cursor:pointer }
+body.ff .ffm-pin::before{ content:''; position:absolute; inset:-6px }
+body.ff .ffm-pin i{ position:absolute; inset:0; border-radius:50%; box-sizing:border-box; border:1px solid #40313d!important ; background:#d1e34b }
+body.ff .ffm-pin span{ position:absolute; top:50%; transform:translateY(-50%); padding:4px 5px!important ; background:#fff; color:#40313d; font:500 14.1px/16px var(--inter)!important ; white-space:nowrap; transition:background .18s ease }
+body.ff .ffm-pin.is-r span{ left:calc(100% + 3px) } body.ff .ffm-pin.is-l span{ right:calc(100% + 2px) }
+body.ff .ffm-pin.is-t span{ right:0; top:auto; bottom:calc(100% + 6px); transform:none }
+body.ff .ffm-pin:is(:hover,[aria-pressed="true"]) span{ background:#d1e34b }
+body.ff .ffm-cities{ display:flex; flex-wrap:wrap; gap:6px; padding:12px!important }
+body.ff .ffm-case{ border-top:1px solid #40313d!important ; min-width:0 }
+body.ff .ffm-case figure{ margin:0!important }
+body.ff .ffm-case img{ display:block; width:100%; aspect-ratio:694.7 / 272.4; object-fit:cover; background:#eeecf6 }
+body.ff .ffm-case figcaption{ min-height:17.25px!important ; padding-top:8px; font:500 12.5px/17.25px var(--inter)!important ; color:rgba(64,49,61,.81) }
+body.ff .ffm-place{ margin:20px 0 8px!important ; font:600 16px/24px var(--inter)!important }
+body.ff .ffm-case h3{ margin:0 0 16px!important ; font:500 min(2.5vw,32px)/1.13 var(--inter)!important ; letter-spacing:-.025em }
+body.ff .ffm-text{ margin:0 0 14px!important ; max-width:630px!important ; min-height:calc(1.58em * 5)!important ; font:400 17px/1.58 var(--inter)!important }
+body.ff .ffm-case ul{ list-style:none; margin:0!important ; padding:0!important ; border-bottom:1px solid rgba(64,49,61,.26)!important }
+body.ff .ffm-case li > *{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px!important ; box-sizing:border-box; padding:10px 0!important ; border-top:1px solid rgba(64,49,61,.26)!important ; font:400 16px/22px var(--inter)!important ; color:#40313d; text-decoration:none }
+body.ff .ffm-case li svg{ width:12px; height:12px; flex:none; margin-right:3px }
+body.ff .ffm-case li a:hover{ background:linear-gradient(#d1e34b,#d1e34b) 0 100%/100% 2px no-repeat }
+body.ff .ff-dots{ margin:13px auto 0!important }
+
+/* ── Подвал ── */
+@media(min-width:961px){
+  body.ff .foot.big .mega.mega-brand{ width:min(72.2vw,1040px)!important }
+  body.ff footer.foot.compact .wrap .foot-info{ grid-template-columns:minmax(0,843fr) minmax(0,469fr)!important; gap:0!important }
+  body.ff .foot .footer-address .bureau-address{ max-width:270px!important }
+  body.ff .foot.big h2{ font-size:min(3.82vw,55px)!important; line-height:1.04!important }
+  body.ff .foot.big .footer-lead{ font-size:17px!important; line-height:1.58!important }
+}
+
+/* ── Политика ── */
+body.ff .privacy-text{ max-width:866px!important; margin:0 0 64px!important }
+body.ff .privacy-text section{ border-top:1px solid var(--ff-line)!important; padding:24px 0 34px!important }
+body.ff .privacy-text h2{ margin:0 0 16px!important; font-weight:500!important }
+body.ff .privacy-text :is(p,li,td,dd,dt,th){ font-size:17px!important; line-height:1.58!important }
+body.ff .privacy-text p{ margin:0 0 20px!important } body.ff .privacy-text section > p:last-child{ margin-bottom:0!important }
+body.ff .privacy-dl > div{ display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important; gap:4px 28px!important; padding:9px 0!important; border-bottom:1px solid var(--ff-lav)!important }
+body.ff .privacy-dl > div:last-child{ border-bottom:0!important }
+body.ff .privacy-dl{ margin:0!important } body.ff .privacy-dl :is(dt,dd){ margin:0!important } body.ff .privacy-dl dt{ font-weight:600!important; color:var(--ff-plum) }
+body.ff .privacy-table :is(td,th):first-child{ width:51.5% }
+body.ff .privacy-table{ width:100%; border-collapse:collapse; margin:8px 0 0!important; table-layout:fixed }
+body.ff .privacy-table :is(th,td){ text-align:left; vertical-align:top; border:0!important; border-bottom:1px solid var(--ff-line)!important; padding:12px 28px 12px 0!important; background:none!important }
+body.ff .privacy-table :is(th,td):last-child{ padding-right:0!important }
+body.ff .privacy-table tr:last-child td{ border-bottom:0!important }
+body.ff .privacy-table ul{ margin:0!important; padding-left:21px!important } body.ff .privacy-table li{ margin:0 0 10px!important }
+body.ff .privacy-text .pn{ margin:0 0 20px!important; padding:20px!important; background:var(--ff-lav)!important; border-radius:0!important }
+body.ff .privacy-text a:not(.line){ text-decoration:underline solid var(--ff-lime) 2px; text-underline-offset:4px }
+body.ff .privacy-map{ border:1px solid var(--ff-line)!important; border-radius:0!important }
+body.ff .privacy-map iframe{ display:block; width:100%; height:292px; border:0 }
+body.ff .privacy-map-bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:12px 16px; font-size:var(--ff-cap); color:var(--ff-text2) }
+@media(min-width:961px){ body.ff .pagehead > p{ max-width:638px!important; font-size:17px!important; line-height:1.58!important } }
+
+/* ── Окно «На связи с вами» ── */
+@media(min-width:861px){
+  body.ff .rk-cm-home .in{ padding:56px 60px!important }
+  body.ff .rk-cm-home h2{ font-size:51.84px!important; line-height:56px!important; letter-spacing:-.025em!important; margin:0!important; font-weight:500!important }
+  body.ff .rk-cm-home .in > p{ font-size:17px!important; line-height:26.86px!important; max-width:640px!important; margin:14px 0 32px!important; color:var(--ff-text2)!important }
+  body.ff .rk-cm-home .contact-modal-grid{ grid-template-columns:452px minmax(0,1fr)!important; gap:24px!important; margin:0!important }
+  body.ff .rk-cm-home dl{ display:flex!important; flex-direction:column!important; gap:24px!important; margin:0!important }
+  body.ff .rk-cm-home dl > div{ margin:0!important; padding:0!important }
+  body.ff .rk-cm-home dd a{ font-size:24px!important; line-height:32px!important; font-weight:400!important }
+}
+body.ff .rk-cm-home dt{ font:400 12.5px/17.25px var(--inter)!important; color:var(--ff-text2)!important; margin:0 0 4px!important }
+body.ff .rk-cm-home dd{ margin:0!important }
+body.ff .rk-cm-home dd a{ background:none!important; border:0!important; text-decoration:underline solid var(--ff-lime) 2px!important; text-underline-offset:6px!important; text-decoration-skip-ink:none!important }
+body.ff .rk-cm-home .netstrip button{ border-color:rgba(64,49,61,.34)!important }
+body.ff .rk-cm-home .contact-map{ border:0!important; min-height:0!important }
+body.ff .rk-cm-home .contact-map-bar{ background:none!important; border:0!important; padding:12px 0 0!important }
+body.ff .rk-cm-home .contact-map-bar a{ font-size:14px!important }
+/* Крестик: ровно по центру кружка, кружок по линии заголовка */
+body.ff .rk-cm-home .x{ display:grid!important; place-items:center!important; width:44px!important; height:44px!important; top:62px!important; right:60px!important; padding:0!important; line-height:0!important; border:0!important; border-radius:50%!important; background:var(--ff-soft)!important; color:var(--ff-plum)!important }
+body.ff .rk-cm-home .x:hover{ background:var(--ff-lime)!important }
+body.ff .rk-cm-home .x svg{ display:block }
+
+/* ── Плашка cookie ── */
+body.ff .rk-cookie{ display:block!important; box-sizing:border-box!important; width:min(440px,calc(100vw - 28px))!important; padding:20px!important; border:1px solid var(--ff-line)!important; border-radius:0!important }
+body.ff .rk-cookie p{ margin:0 0 20px!important; font:400 14px/21px var(--inter)!important }
+body.ff .rk-cookie-btns{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+body.ff .rk-cookie-btns button{ width:100%!important; height:40px; margin:0!important; padding:0 12px!important; box-sizing:border-box; border:1px solid var(--ff-lime)!important; background:var(--ff-lime)!important; color:var(--ff-plum)!important; font:500 14px/17px var(--inter)!important; border-radius:999px!important; white-space:nowrap }
+body.ff .rk-cookie-btns button + button{ background:#fff!important; border-color:var(--ff-plum)!important }
+@media(max-width:400px){ body.ff .rk-cookie-btns{ grid-template-columns:1fr } }
+
+/* ── Небольшой ноутбук ── */
+@media(min-width:961px) and (max-width:1200px){
+  body.ff .ffm-pin span{ font-size:12.5px!important; padding:2px 4px!important }
+  body.ff #focus .fd-metrics{ grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.2fr)!important }
+  body.ff #focus .fd-met strong{ font-size:15px!important }
+  body.ff #focus .fd-right{ grid-template-rows:repeat(4,minmax(0,1fr))!important }
+  body.ff #focus .fd-card{ grid-template-columns:104px minmax(0,1fr)!important; min-height:0!important }
+  body.ff #focus .fd-card-body{ padding:14px 14px 12px 16px!important }
+  body.ff #focus .fd-card strong{ font-size:18px!important; margin-bottom:8px!important }
+  body.ff #focus .fd-card-p{ font-size:15px!important; line-height:1.45!important }
+}
+@media(max-width:480px), (min-width:961px) and (max-width:1200px){ body.ff .ffm-pin[data-city="Гребнево"] span{ left:auto; right:-40px; top:calc(100% + 5px); transform:none } }
+@media(max-width:480px){ body.ff .ffm-pin[data-city="Красногорск"] span{ right:auto; left:-60px; top:calc(100% + 5px); transform:none } }
+@media(max-width:760px){ body.ff .about-pillars-grid{ grid-template-columns:minmax(0,1fr)!important } }
+
+/* ── Планшет ── */
+@media(max-width:960px){
+  body.ff .ffp-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 20px }
+  body.ff .ffm-body{ grid-template-columns:minmax(0,1fr); gap:28px }
+  body.ff .ffm-case h3{ font-size:28px!important }
+  body.ff .ffm-text{ min-height:0!important; max-width:none!important }
+  body.ff .ffp-tools{ margin-top:24px }
+  body.ff .ff-check{ width:76px!important; height:76px!important; margin:-14px 0!important }
+  body.ff .ff-phrase p{ font-size:clamp(24px,4.4vw,36px); line-height:1.2 }
+  body.ff .ff-phrase .rk-sym{ width:84px!important; height:84px!important }
+  body.ff .ff-phrase u{ text-decoration-thickness:4px }
+  body.ff #focus .fd-stage-pic{ aspect-ratio:660.9 / 565!important; height:auto!important; min-height:0!important; max-height:none!important }
+  body.ff #focus .fd-stage-body{ display:flex!important; flex-direction:column!important; gap:14px!important; height:auto!important; min-height:0!important; max-height:none!important }
+  body.ff #focus .fd-stage-title{ white-space:normal!important; height:auto!important; line-height:1.16!important }
+  body.ff #focus .fd-card{ height:auto!important; max-height:none!important }
+}
+/* ── Телефон ── */
+@media(max-width:620px){
+  body.ff .ffp-grid{ grid-template-columns:minmax(0,1fr) }
+  body.ff .ffc-meta{ margin-top:16px!important }
+  body.ff .ffm-pin span{ font-size:12.5px!important; padding:2px 4px!important }
+  body.ff .ffm-case ul{ margin-top:4px }
+  body.ff .ff-phrase{ padding:24px 20px; gap:16px; align-items:flex-end }
+  body.ff .ff-phrase .rk-sym{ width:64px!important; height:64px!important }
+  body.ff .ffp-chips{ gap:8px }
+  body.ff #focus .fd-card strong{ font-size:18px!important }
+  body.ff #focus .fd-card-p{ font-size:15px!important }
+  body.ff #focus .fd-metrics{ grid-template-columns:minmax(0,1fr)!important }
+  body.ff .privacy-dl > div{ grid-template-columns:minmax(0,1fr)!important }
+  body.ff .privacy-table, body.ff .privacy-table :is(tbody,tr,td){ display:block; width:auto } body.ff .privacy-table thead{ display:none }
+  body.ff .privacy-table :is(td,th):first-child{ width:auto }
+  body.ff .privacy-table td{ padding:10px 0!important } body.ff .privacy-table td:first-child{ border-bottom:0!important; font-weight:600 }
+}
+@media(prefers-reduced-motion:reduce){ .ffc-title,.ffp-chips button,.ffm-cities button{ transition:none } }

@@ -336,7 +336,7 @@ if (pageActions) {
 /* Cookie consent banner (mandatory per legal review 02.12.2026) */
 (() => {
   const KEY = 'rk_cookie_consent_v1';
-  try { if (localStorage.getItem(KEY) === '1') return; } catch {}
+  try { if (['1', 'necessary'].includes(localStorage.getItem(KEY))) return; } catch {}
   const en = document.documentElement.lang === 'en';
   const banner = document.createElement('aside');
   banner.className = 'rk-cookie';
@@ -345,11 +345,12 @@ if (pageActions) {
   const href = en ? '/en/privacy/' : '/privacy/';
   banner.innerHTML = en
     ? `<p>We use cookies and Yandex Metrica analytics to keep the site running smoothly. <a href="${href}">Privacy &amp; cookie policy</a></p><button type="button" data-no-marker>Got it</button>`
-    : `<p>Мы используем файлы cookie и Яндекс.Метрику, чтобы сайт работал корректно. <a href="${href}">Политика конфиденциальности</a></p><button type="button" data-no-marker>Принять</button>`;
-  banner.querySelector('button').addEventListener('click', () => {
-    try { localStorage.setItem(KEY, '1'); } catch {}
+    : `<p>Технические файлы cookie нужны, чтобы сайт работал корректно. С вашего согласия мы также используем Яндекс.Метрику, чтобы считать посещаемость и улучшать сайт. <a href="${href}">Политика конфиденциальности</a></p><div class="rk-cookie-btns"><button type="button" data-consent="1" data-no-marker>Принять</button><button type="button" data-consent="necessary" data-no-marker>Только необходимые</button></div>`;
+  // Подключая Яндекс.Метрику, проверяйте: значение '1' = согласие, 'necessary' = счётчик не загружать.
+  banner.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem(KEY, b.dataset.consent || '1'); } catch {}
     banner.remove();
-  });
+  }));
   document.body.append(banner);
 })();
 

@@ -58,7 +58,9 @@ function trapContactFocus(overlay) {
 function prepareContact(panel) {
  panel.classList.add('rk-cm-home');
  panel.querySelector('.cd').setAttribute('aria-label', contactTitle);
- panel.querySelector('.x').setAttribute('aria-label', en ? 'Close' : 'Закрыть');
+ const closeBtn = panel.querySelector('.x');
+ closeBtn.setAttribute('aria-label', en ? 'Close' : 'Закрыть');
+ closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1 15 15M15 1 1 15"/></svg>';
  panel.querySelector('h2').textContent = contactTitle;
  panel.querySelector('.in>p').textContent = contactIntro;
  panel.querySelector('dt').textContent = en ? 'Email' : 'Почта';
