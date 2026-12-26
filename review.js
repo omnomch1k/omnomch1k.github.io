@@ -269,6 +269,9 @@ if (editorialShelf) {
   const indexed = entries.map(item => normalize(item.textContent + " " + item.dataset.editorialKeywords));
   let topic = '';
   const grid = editorialShelf.querySelector('.editorial-bento');
+  const more = editorialShelf.querySelector('[data-ed-more]');
+  const extra = entries.filter(item => item.hasAttribute('data-ed-extra'));
+  let expanded = false;
   const filter = () => {
     const q = normalize(search.value);
     const words = q ? q.split(/\s+/) : [];
@@ -278,6 +281,13 @@ if (editorialShelf) {
       item.hidden = (topic !== '' && item.dataset.editorialTopic !== topic)
         || words.some(word => !indexed[i].includes(word));
     });
+    // Свёрнутая лента: первые шесть статей и кнопка с точками. При поиске и выборе темы видны все совпадения.
+    if (more) {
+      if (!active && !expanded) extra.forEach(item => { item.hidden = true; });
+      more.hidden = active;
+      more.setAttribute('aria-expanded', String(expanded));
+      more.setAttribute('aria-label', expanded ? 'Свернуть список статей' : 'Показать ещё статьи');
+    }
     empty.hidden = entries.some(item => !item.hidden);
   };
   search.addEventListener('input', filter);
@@ -301,6 +311,8 @@ if (editorialShelf) {
     }
     filter();
   };
+  if (more) more.addEventListener('click', () => { expanded = !expanded; filter(); });
+  filter();
   const initBlogTag = new URLSearchParams(location.search).get('tag');
   if (initBlogTag) applyBlogTag(initBlogTag);
   editorialShelf.querySelectorAll('[data-blog-tag]').forEach(a => a.addEventListener('click', e => {
@@ -1475,7 +1487,14 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
       btn.setAttribute('aria-expanded', String(!collapsed));
       btn.innerHTML = dotsHtml + (collapsed ? lblShow : lblHide);
     });
-    list.after(btn);
+    const plate = document.body.classList.contains('ff') && list.closest('[data-srv-shelf]');
+    (plate || list).after(btn);
+    // высота плашки считается по свёрнутому списку, поэтому пересчитываем после каждого переключения
+    if (plate) {
+      const relock = () => window.dispatchEvent(new Event('resize'));
+      relock();
+      btn.addEventListener('click', () => { plate.style.minHeight = ''; if (list.classList.contains('is-collapsed')) relock(); });
+    }
   });
 })();
 
