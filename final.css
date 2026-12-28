@@ -783,3 +783,17 @@ body.ff #content #stages :is(.a2-seg.l-support,.a2-leg-support i){ border-top:0!
 
 /* Главная: на планшете и телефоне в кадре Оптиков видна линза */
 @media(max-width:1000px){ body.ff .hero .heroimg[data-slide-img="3"]{ object-position:30% 50%!important } }
+
+/* В фокусе: ссылки держатся верхней строки, даже если место оставлено под две */
+body.ff #focus .fd-stage-foot{ align-content:flex-start!important }
+
+/* От редакции: статьи лежат друг на друге, высоту держит самая длинная, страница не прыгает при смене */
+body.ff #content .ed-spread-stage:has(> .ed-spread-card + .ed-spread-card){ display:grid!important; grid-template-columns:minmax(0,1fr)!important }
+body.ff #content .ed-spread-stage:has(> .ed-spread-card + .ed-spread-card) > .ed-spread-card{ grid-area:1 / 1!important; display:grid!important; grid-template-columns:minmax(0,1fr)!important; align-self:stretch!important }
+body.ff #content .ed-spread-stage:has(> .ed-spread-card + .ed-spread-card) > .ed-spread-card[hidden]{ visibility:hidden!important; pointer-events:none!important; animation:none!important }
+@media(min-width:1001px){
+  body.ff #content .ed-spread-stage:has(> .ed-spread-card + .ed-spread-card) .ed-spread-media{ align-self:stretch!important }
+}
+@media(min-width:1201px){
+  body.ff #content .ed-spread-stage > .ed-spread-card:nth-child(2) .ed-spread-quote{ max-width:480px!important; padding-right:14px!important }
+}
