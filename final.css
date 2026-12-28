@@ -625,7 +625,7 @@ body.ff .hero a.caption .page-marker-text{ background-image:linear-gradient(rgba
 body.ff .foot .tight-dl{ letter-spacing:inherit }
 @media(prefers-reduced-motion:reduce){ body.ff .foot.big .mega.mega-brand .rk-fdot:not(.lilac){ background:var(--li) } }
 
-body.ff .hero .star .star-drawn{ background:url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat,url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat,url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat!important; filter:drop-shadow(5px 5px 0 var(--ff-plum)) }
+body.ff .hero .star .star-drawn{ background:url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat,url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat,url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat!important; filter:none!important }
 
 /* Проекты: точка в плашке статуса */
 body.ff .ffc-arr{ margin-left:4px }
@@ -774,7 +774,6 @@ body.ff .privacy-map-bar a.line:is(:hover,:focus-visible){ background-size:100% 
 body.ff #content #stages :is(.a2-seg.l-support,.a2-leg-support i){ border-top:0!important; height:2px!important; background:repeating-linear-gradient(90deg,var(--li) 0 4px,transparent 4px 6px) }
 @media(max-width:620px){
   body.ff .hero .star, body.ff .hero .star .star-drawn{ width:56px!important; height:56px!important }
-  body.ff .hero .star .star-drawn{ filter:drop-shadow(3px 3px 0 var(--ff-plum)) }
   body.ff #content :is(.about-join-head,#awards) .rk-sym-head{ overflow-wrap:normal!important; word-break:normal!important; gap:8px!important }
   body.ff #content :is(.about-join-head,#awards) .rk-sym{ width:64px!important; height:64px!important; margin:0!important }
 }
