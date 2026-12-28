@@ -55,19 +55,20 @@
   input.addEventListener('input', () => filter(true));
 
   const cities = JSON.parse(src.textContent), dots = $('[data-m-more]'), list = $('[data-m-list]');
-  const SHORT = 2;
+  // до трёх проектов список виден целиком, длиннее: два проекта и кнопка с тремя точками
+  const SHORT = 2, WHOLE = 3;
   let city = '', full = false;
   function drawList() {
-    const items = cities[city].items;
-    list.replaceChildren(...items.slice(0, full ? items.length : SHORT).map(([name, url]) => {
+    const items = cities[city].items, whole = full || items.length <= WHOLE;
+    list.replaceChildren(...items.slice(0, whole ? items.length : SHORT).map(([name, url]) => {
       const li = document.createElement('li'), row = document.createElement(url ? 'a' : 'span');
       if (url) row.href = url;
       row.append(name);
-      if (url) row.insertAdjacentHTML('beforeend', '<svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg>');
+      row.insertAdjacentHTML('beforeend', '<svg class="arr" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg>');
       li.append(row);
       return li;
     }));
-    dots.hidden = items.length <= SHORT;
+    dots.hidden = whole;
     dots.setAttribute('aria-expanded', String(full));
     dots.setAttribute('aria-label', full ? 'Свернуть список' : 'Показать все проекты города');
   }

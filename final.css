@@ -598,3 +598,184 @@ body.ff #content #services .srv-a-card h3 .card-hl{ background-size:100% 0!impor
 
 /* О бюро: ссылка «Все статьи» под карточкой, справа */
 body.ff .ff-story-all{ display:flex; justify-content:flex-end; margin-top:24px }
+
+/* ══ Сверка с Figma, 28.12.2026 ══ */
+/* Цвет текста и знаки в размер макета */
+body.ff:has(.hero), body.ff:has(.privacy-text){ --ri:#40313d }
+body.ff .rk-sym--quotes{ background-size:96% auto!important }
+body.ff .rk-sym--bang{ background-size:97% auto!important }
+body.ff .rk-sym--star{ background-size:92% auto!important }
+body.ff :is(.rk-sym--heart,.footer-heart){ background-size:87% auto!important }
+body.ff .rk-sym--spiral{ background-size:91% auto!important; --sym-rot:0deg }
+body.ff .rk-sym--spiral:not(.is-wiggling,.is-popping){ transform:none }
+body.ff #content #project .rk-coop-plus{ background-size:91% auto!important }
+body.ff #content #stages .rk-stages-wave{ background-size:88% auto!important }
+body.ff .ff-question{ background-size:95% auto!important }
+body.ff #content #partners .rk-prt-dot{ width:var(--sym-size)!important; height:var(--sym-size)!important; background-size:83% auto!important }
+
+/* Ссылка с точкой: тонкая тёмная линия идёт под всей ссылкой, точка справа по центру строки */
+body.ff #content a.line:not(.hero *,.privacy-map-bar *){ padding:1px 25px 4px 0!important; border:0!important; align-items:center!important; line-height:22.4px!important; background-position:right 25px bottom 1px!important }
+body.ff #content a.line:not(.hero *,.privacy-map-bar *) :is(.page-marker-label,.page-marker-text){ border:0!important; box-shadow:none!important; text-decoration:none!important; padding:0!important }
+body.ff #content a.line:not(.hero *,.privacy-map-bar *)::before{ left:0!important; right:0!important; bottom:0!important; width:auto!important; height:1px!important; background:currentColor!important }
+body.ff #content a.line:not(.hero *,.privacy-map-bar *,:hover,:focus-visible)::before{ opacity:1!important }
+body.ff #content a.line:not(.hero *,.privacy-map-bar *)::after{ bottom:auto!important; top:4.6px!important; width:16px!important; height:16px!important; --d:16px }
+
+/* Главная: подписи и подвал */
+body.ff .hero a.caption .page-marker-text{ background-image:linear-gradient(rgba(209,227,75,.7),rgba(209,227,75,.7))!important }
+body.ff .foot .tight-dl{ letter-spacing:inherit }
+body.ff .foot.big .mega.mega-brand .rk-fdot:not(.alt,.lilac){ background:var(--li) }
+body.ff .foot.big .mega.mega-brand .rk-fdot.alt{ background:var(--ff-lav) }
+
+body.ff .hero .star .star-drawn{ background:url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat,url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat,url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat!important; filter:drop-shadow(5px 5px 0 var(--ff-plum)) }
+
+/* Проекты: точка в плашке статуса */
+body.ff .ffc-arr{ margin-left:4px }
+body.ff .ffc-badge:not(.is-award){ gap:9px }
+body.ff .ffc-badge.is-award{ padding-right:11px!important }
+body.ff .search-field svg{ opacity:.8; stroke-width:1.5 }
+
+body.ff .ff-dots[hidden]{ display:none!important }
+
+/* О бюро */
+body.ff #content .about-lead a[href]:not(:hover,:focus-visible){ background-size:100% 0!important }
+body.ff #awards .aw-row.is-active:not(:hover,:focus-visible) .aw-name{ background-size:100% 0!important }
+body.ff #awards .aw-frame img{ outline:11px solid #2c222a; outline-offset:-11px }
+body.ff .about-close .ed-author-pic.is-bureau{ background:var(--ff-lav)!important }
+
+/* Сотрудничество: вводный текст спокойнее, ссылка в нём в полный цвет */
+body.ff #content #project .rk-ly-head-copy p:nth-of-type(2){ color:var(--ff-text2)!important }
+body.ff #content #project .rk-ly-head-copy p:nth-of-type(2) a{ color:var(--ff-plum)!important; font-weight:500 }
+
+@media(min-width:1201px){
+  body.ff .ff-nb{ white-space:nowrap }
+  /* Строки переносятся как в макете: по ширине колонки, без выравнивания */
+  body.ff #content :is(p,li,dd,blockquote,h3,figcaption){ text-wrap:wrap!important }
+  body.ff .foot.big .footer-lead{ text-wrap:wrap!important; max-width:none!important }
+}
+@media(min-width:961px){
+  /* Подвал */
+  body.ff footer.foot.compact .footbase{ padding:6px 0 28px!important }
+  body.ff footer.foot.compact .foot-info{ padding-bottom:16px!important }
+  body.ff .foot.big > .wrap{ padding-top:min(4vw,58px)!important }
+  body.ff .foot.big .footrow h2{ margin:5px 0 3px!important }
+  body.ff .foot.big .foot-info{ grid-template-columns:minmax(0,513.5fr) minmax(0,418.4fr) minmax(0,380.1fr)!important; gap:0!important; padding-bottom:clamp(12px,2.8vh,26px)!important }
+  body.ff .foot.big :is(.footer-lead,.netstrip){ padding-right:38px }
+  body.ff .foot.big .footbase{ margin-top:-3px }
+  body.ff .foot.big .foot-info > :nth-child(3){ justify-self:start }
+
+  /* Главная */
+  body.ff .hero .heroimg[data-slide-img="0"]{ object-position:50% 50%!important }
+  body.ff .hero .heroimg[data-slide-img="2"]{ object-position:50% 78%!important }
+  body.ff .hero .heroimg[data-slide-img="3"]{ object-position:50% 50%!important }
+  body.ff .hero .herobase{ bottom:28px!important; left:min(4.03vw,58px)!important }
+  body.ff #focus{ padding-bottom:61px!important }
+  body.ff #focus .fd-head .rk-sym{ translate:-13px 14px }
+  body.ff #focus + .section .rk-sym{ translate:7px 0 }
+  body.ff #focus .fd-head p{ margin-top:20px!important }
+  body.ff #focus .fd-stage-meta{ margin-bottom:9px!important }
+  body.ff #focus .fd-stage-title{ margin-bottom:13px!important }
+  body.ff #focus .fd-stage-foot{ padding-bottom:2px!important }
+  body.ff #focus .fd-card strong{ margin-bottom:13px!important }
+  body.ff #content #focus + .section .ed-spread{ margin:-6px 0 -9px!important }
+  body.ff #content .ed-spread .ed-spread-author{ margin-bottom:11px!important }
+  body.ff #content .ed-spread .ed-spread-body h3{ margin-bottom:15px!important }
+  body.ff #content .ed-spread .ed-spread-deck{ max-width:424px!important }
+  body.ff #content .ed-spread-quote{ padding-right:30px!important }
+
+  /* О бюро */
+  body.ff .about-intro-sym{ width:113px!important; height:113px!important; margin:5px 0 0 -2px!important; --sym-rot:-1deg }
+  body.ff .about-intro-sym:not(.is-wiggling,.is-popping){ transform:rotate(-1deg) }
+  body.ff .about-intro-grid + .about-collage{ margin-top:-32px!important }
+  body.ff .about-pillar-badge{ margin:2px 0 -2px!important }
+  body.ff .about-pillar-col.is-white{ padding:32px!important }
+  body.ff .about-pillar-col > p:last-child{ margin-top:7px!important; flex:1 1 auto }
+  body.ff .team-intro-copy p{ max-width:351px!important }
+  body.ff .ff-phrase{ margin-top:39px }
+  body.ff #team .section{ padding-top:83px!important }
+  body.ff .about-team-lead, body.ff .about-team-lead p{ max-width:634px!important; line-height:1.58!important }
+  body.ff #team > .wrap.section > .about-team-lead{ margin-top:2px!important }
+  body.ff #team > .wrap.section > .team-intro{ margin-left:-24px!important }
+  body.ff #team .people-grid{ margin-top:4px!important }
+  body.ff .people-grid .person-card{ padding-bottom:2px }
+  body.ff .about-join-head h3{ position:relative; left:-9px }
+  body.ff #awards .aw-list + .aw-toggle-wrap{ margin-top:-5px!important }
+  body.ff .about-story-wrap{ padding-top:39px!important }
+  body.ff .about-close{ margin-bottom:-9px }
+  body.ff .about-join-head .rk-sym{ translate:0 5px }
+  body.ff .about-join-card{ padding-bottom:61px!important }
+  body.ff .about-join-body p{ line-height:1.58!important }
+  body.ff #content .about-close .ed-spread-main{ margin-top:-4px }
+  body.ff #content .about-close .ed-spread-deck{ max-width:606px!important }
+  body.ff #content .about-close .ed-spread-quote{ padding-right:91px!important }
+
+  /* Проекты */
+  body.ff .ffc-badges{ margin-bottom:9px!important }
+  body.ff .ffm{ margin-top:60px!important; margin-bottom:102px!important }
+  body.ff .ffm-case figcaption{ padding-top:0 }
+
+  /* Сотрудничество */
+  body.ff #content #services .srv-a-link{ position:relative; top:-3px }
+  body.ff #content #services .srv-a-shelf{ padding:23px 26px 20px!important; min-height:177px!important }
+  body.ff .ff-phrase.is-plum svg{ width:.76em; height:.76em; margin-left:.12em; vertical-align:.04em }
+  body.ff #content #recognition.section{ padding-bottom:51px!important }
+  body.ff #content #recognition .coop-team-link{ margin-top:36px!important }
+
+  body.ff #content #project .rk-ly-hint{ margin-top:40px!important }
+  body.ff #content #project .rk-ly-opt1{ grid-template-columns:minmax(0,443fr) minmax(0,442.5fr) minmax(0,426.5fr)!important; min-height:252px!important }
+  body.ff #content #project .rk-ly-opt1-id{ padding-left:26px!important }
+  body.ff #content #project .rk-ly-opt1-ico{ background-size:91% auto; background-position:center; background-repeat:no-repeat }
+  body.ff #content #project .rk-ly-opt1-copy{ padding:0!important }
+  body.ff #content #project .rk-ly-opt1-copy p{ max-width:416px!important; width:100%; margin:0 auto 0 0!important; padding:0!important }
+  body.ff #content #partners .partner-card.is-alt-career .partner-act{ padding:0 26px 22px!important }
+  body.ff #content #partners .partner-card.is-alt-career .partner-act a.line{ font-size:16px!important }
+
+  /* Редакция */
+  body.ff #content .ff-edhead h1 .rk-sym{ margin:-3px 0!important }
+  body.ff #content .ff-edhead .editorial-authors{ max-width:445px!important }
+  body.ff #content .editorial-bento > .bento-6 h3{ max-width:383px }
+  body.ff #content .editorial-bento > .bento-6 .ed-card-author{ align-items:flex-start!important }
+  body.ff #content .editorial-bento > .bento-6 .pc-tags{ padding-bottom:21px!important }
+  body.ff #content .editorial-bento .issue-meta{ margin-bottom:5px!important }
+  body.ff #content .editorial-bento > .bento-4 .issue-heading{ padding-bottom:19px!important }
+  body.ff #content .editorial-bento > .bento-4 .ed-card-author{ padding-bottom:14px!important }
+  body.ff #content .editorial-bento > .editorial-entry.bento-4 .pc-tags{ padding-bottom:20px!important }
+
+  body.ff .editorial-shelf.section{ padding-bottom:60px!important }
+
+  /* Окно контактов */
+  body.ff .rk-cm-home .in{ padding-bottom:59px!important }
+  body.ff .rk-cm-home dt{ margin-bottom:5.5px!important }
+  body.ff .rk-cm-home dl{ gap:22.5px!important }
+  body.ff .rk-cm-home .netstrip dd{ padding-top:5px }
+  body.ff .rk-cm-home .contact-map iframe{ height:292px!important; flex:none!important }
+
+  /* Политика: заголовок слева, текст справа */
+  body.ff .privacy-text{ max-width:none!important }
+  body.ff .privacy-text > section{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; column-gap:0; padding:42px 0 40px!important }
+  body.ff .privacy-text > section > *{ grid-column:2 }
+  body.ff .privacy-text > section > h2{ grid-column:1; grid-row:1 / span 12; padding-right:24px; margin:0!important; text-wrap:wrap }
+  body.ff .privacy-text > section > :is(.privacy-dl,.privacy-table){ grid-column:1 / -1 }
+  body.ff .privacy-text > section:has(.privacy-dl,.privacy-table) > h2{ grid-row:1 }
+  body.ff .privacy-text > section:first-child > h2{ grid-column:1 / -1; margin-bottom:16px!important }
+  body.ff .privacy-dl > div{ column-gap:0!important; padding:8.4px 0!important }
+  body.ff .privacy-table{ margin-top:18px!important }
+  body.ff .privacy-table :is(td,th):first-child{ width:50%!important }
+  body.ff .privacy-text > section:last-child > h2{ grid-column:1 / -1; grid-row:1; margin-bottom:16px!important }
+  body.ff .privacy-text > section:last-child > .pn{ grid-column:1; grid-row:2; align-self:stretch; margin:0 28px 0 0!important }
+  body.ff .privacy-text > section:last-child > .privacy-map{ grid-column:2; grid-row:2 }
+  body.ff .privacy-map iframe{ height:225px }
+}
+body.ff:has(.privacy-text) .pagehead .eyebrow{ font:400 12.5px/17.25px var(--inter)!important; color:var(--ri)!important }
+/* Политика: ссылка на карту подчёркнута лаймовым, без точки */
+body.ff .privacy-map-bar a.line{ padding:0 0 3px!important; border:0!important; background:linear-gradient(var(--li),var(--li)) 0 100%/100% 2px no-repeat!important; color:var(--ri)!important; transition:background-size .22s ease }
+body.ff .privacy-map-bar a.line :is(.page-marker-label,.page-marker-text){ border:0!important; box-shadow:none!important; text-decoration:none!important; padding:0!important }
+body.ff .privacy-map-bar a.line::after{ display:none!important }
+body.ff .privacy-map-bar a.line:is(:hover,:focus-visible){ background-size:100% .44em!important }
+/* Этапы: мелкий пунктир у линии «Сопровождаем» */
+body.ff #content #stages :is(.a2-seg.l-support,.a2-leg-support i){ border-top:0!important; height:2px!important; background:repeating-linear-gradient(90deg,var(--li) 0 4px,transparent 4px 6px) }
+@media(max-width:620px){
+  body.ff .hero .star, body.ff .hero .star .star-drawn{ width:56px!important; height:56px!important }
+  body.ff .hero .star .star-drawn{ filter:drop-shadow(3px 3px 0 var(--ff-plum)) }
+  body.ff #content :is(.about-join-head,#awards) .rk-sym-head{ overflow-wrap:normal!important; word-break:normal!important; gap:8px!important }
+  body.ff #content :is(.about-join-head,#awards) .rk-sym{ width:64px!important; height:64px!important; margin:0!important }
+}
