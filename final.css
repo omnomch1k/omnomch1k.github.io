@@ -601,7 +601,7 @@ body.ff .ff-story-all{ display:flex; justify-content:flex-end; margin-top:24px }
 
 /* ══ Сверка с Figma, 28.12.2026 ══ */
 /* Цвет текста и знаки в размер макета */
-body.ff:has(.hero), body.ff:has(.privacy-text){ --ri:#40313d }
+body.ff:has(.hero){ --ri:#40313d }
 body.ff .rk-sym--quotes{ background-size:96% auto!important }
 body.ff .rk-sym--bang{ background-size:97% auto!important }
 body.ff .rk-sym--star{ background-size:92% auto!important }
@@ -639,7 +639,6 @@ body.ff .ff-dots[hidden]{ display:none!important }
 body.ff #content .about-lead a[href]:not(:hover,:focus-visible){ background-size:100% 0!important }
 body.ff #awards .aw-row.is-active:not(:hover,:focus-visible) .aw-name{ background-size:100% 0!important }
 body.ff #awards .aw-frame img{ outline:11px solid #2c222a; outline-offset:-11px }
-body.ff .about-close .ed-author-pic.is-bureau{ background:var(--ff-lav)!important }
 
 /* Сотрудничество: вводный текст спокойнее, ссылка в нём в полный цвет */
 body.ff #content #project .rk-ly-head-copy p:nth-of-type(2){ color:var(--ff-text2)!important }
@@ -748,27 +747,22 @@ body.ff #content #project .rk-ly-head-copy p:nth-of-type(2) a{ color:var(--ff-pl
   body.ff .rk-cm-home .netstrip dd{ padding-top:5px }
   body.ff .rk-cm-home .contact-map iframe{ height:292px!important; flex:none!important }
 
-  /* Политика: заголовок слева, текст справа */
-  body.ff .privacy-text{ max-width:none!important }
-  body.ff .privacy-text > section{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; column-gap:0; padding:42px 0 40px!important }
-  body.ff .privacy-text > section > *{ grid-column:2 }
-  body.ff .privacy-text > section > h2{ grid-column:1; grid-row:1 / span 12; padding-right:24px; margin:0!important; text-wrap:wrap }
-  body.ff .privacy-text > section > :is(.privacy-dl,.privacy-table){ grid-column:1 / -1 }
-  body.ff .privacy-text > section:has(.privacy-dl,.privacy-table) > h2{ grid-row:1 }
-  body.ff .privacy-text > section:first-child > h2{ grid-column:1 / -1; margin-bottom:16px!important }
-  body.ff .privacy-dl > div{ column-gap:0!important; padding:8.4px 0!important }
-  body.ff .privacy-table{ margin-top:18px!important }
-  body.ff .privacy-table :is(td,th):first-child{ width:50%!important }
-  body.ff .privacy-text > section:last-child > h2{ grid-column:1 / -1; grid-row:1; margin-bottom:16px!important }
-  body.ff .privacy-text > section:last-child > .pn{ grid-column:1; grid-row:2; align-self:stretch; margin:0 28px 0 0!important }
-  body.ff .privacy-text > section:last-child > .privacy-map{ grid-column:2; grid-row:2 }
-  body.ff .privacy-map iframe{ height:225px }
 }
-body.ff:has(.privacy-text) .pagehead .eyebrow{ font:400 12.5px/17.25px var(--inter)!important; color:var(--ri)!important }
+body.ff:has(.privacy-text) .pagehead .eyebrow{ font:400 12.5px/17.25px var(--inter)!important; color:var(--ff-plum)!important }
+body.ff:has(.privacy-text) #content :is(h1,h2,.privacy-text p,.privacy-text li,.privacy-text dd,.privacy-text td,.privacy-text .pn){ color:#312930!important }
+body.ff .ff-br{ display:none }
+@media(min-width:1201px){
+  body.ff .ff-br{ display:inline }
+  body.ff .privacy-text section{ padding-bottom:28px!important }
+  body.ff .privacy-text section:first-child{ padding-top:30px!important }
+  body.ff .privacy-table li:last-child{ margin-bottom:3px!important }
+  body.ff .privacy-map iframe{ height:294px }
+  body.ff .privacy-text{ margin-bottom:95px!important }
+}
 /* Политика: ссылка на карту подчёркнута лаймовым, без точки */
 body.ff .privacy-map-bar a.line{ padding:0 0 3px!important; border:0!important; background:linear-gradient(var(--li),var(--li)) 0 100%/100% 2px no-repeat!important; color:var(--ri)!important; transition:background-size .22s ease }
 body.ff .privacy-map-bar a.line :is(.page-marker-label,.page-marker-text){ border:0!important; box-shadow:none!important; text-decoration:none!important; padding:0!important }
-body.ff .privacy-map-bar a.line::after{ display:none!important }
+body.ff .privacy-map-bar a.line::before, body.ff .privacy-map-bar a.line::after{ display:none!important }
 body.ff .privacy-map-bar a.line:is(:hover,:focus-visible){ background-size:100% .44em!important }
 /* Этапы: мелкий пунктир у линии «Сопровождаем» */
 body.ff #content #stages :is(.a2-seg.l-support,.a2-leg-support i){ border-top:0!important; height:2px!important; background:repeating-linear-gradient(90deg,var(--li) 0 4px,transparent 4px 6px) }
@@ -786,3 +780,6 @@ body.ff #content #stages :is(.a2-seg.l-support,.a2-leg-support i){ border-top:0!
   body.ff .rk-lbl-h{ gap:12px!important }
   body.ff .rk-lbl-h svg{ width:12px; height:12px; flex:none }
 }
+
+/* Главная: на планшете и телефоне в кадре Оптиков видна линза */
+@media(max-width:1000px){ body.ff .hero .heroimg[data-slide-img="3"]{ object-position:30% 50%!important } }
