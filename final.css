@@ -23,11 +23,10 @@ body.ff [hidden]{ display:none!important }
 /* ── Шапка и сетка ── */
 @media(min-width:961px){
   body.ff .wrap{ padding-left:var(--ff-pad)!important; padding-right:var(--ff-pad)!important }
-  body.ff .mast .locale{ width:78px!important }
-  body.ff .mast .locale > *{ position:static!important; flex:none!important; width:36px!important; height:36px!important; opacity:1!important; visibility:visible!important; transform:none!important; border-radius:50%!important; clip-path:none!important }
-  body.ff .mast .locale .locale-current{ background:var(--ff-lime)!important; color:var(--ff-plum)!important }
-  body.ff .mast .locale .locale-other{ background:var(--ff-lav)!important; color:var(--ff-plum)!important }
 }
+/* Язык: в покое один лавандовый кружок с выбранным языком, на наведении рамка с RU и EN */
+body.ff .mast .locale .locale-current{ background:var(--ff-lav)!important; color:var(--ff-plum)!important }
+body.ff .mast .locale[data-open="true"] .locale-current{ background:var(--ff-lime)!important }
 /* Полоска в шапке: 725 / 284 / 316 / 115 от 1440, сливовый вдвое короче прежнего */
 body.ff .mast .bar::after{ background:linear-gradient(90deg,#d1e34b 0 50.35%,#ada0d3 50.35% 70.07%,#edf4be 70.07% 92.01%,#40313d 92.01%)!important }
 
@@ -173,7 +172,7 @@ body.ff .ff-dots[aria-expanded="true"] i{ opacity:.55 }
 
 /* ── Проекты: шапка и фильтры ── */
 body.ff .ffp-head h1{ display:flex; align-items:center; gap:16px; margin:0 }
-body.ff .ff-check{ position:static!important; flex:none; width:113px!important; height:113px!important; margin:-22px 0 -23px!important; -webkit-mask:none!important; mask:none!important; background:url('/assets/accents/v4/check.png?v=1') center/contain no-repeat!important; animation:none!important }
+body.ff .ff-check{ position:static!important; flex:none; width:113px!important; height:113px!important; margin:-22px 0 -23px!important; -webkit-mask:none!important; mask:none!important; background:url('/assets/accents/v4/check.png?v=1') center/contain no-repeat!important }
 body.ff .ffp-intro p{ margin:22px 0 0; max-width:640px; font:400 17px/1.58 var(--inter); color:var(--ri) }
 body.ff .ffp-tools .search-field{ width:100%!important; max-width:none!important; margin:0 0 16px!important }
 body.ff .ffp-tools .search-field input{ width:100%!important; box-sizing:border-box!important }
@@ -358,7 +357,7 @@ body.ff .rk-cookie-btns button + button{ background:#fff!important; border-color
 /* ══════════════════════════════════════════════════════════════════════
    Сотрудничество и Редакция: секция «Сотрудничество и редакция» (26.12.2026)
    ══════════════════════════════════════════════════════════════════════ */
-body.ff .ff-question{ -webkit-mask:none!important; mask:none!important; background:url('/assets/accents/v4/question.png?v=4') center/contain no-repeat!important; animation:none!important }
+body.ff .ff-question{ -webkit-mask:none!important; mask:none!important; background:url('/assets/accents/v4/question.png?v=4') center/contain no-repeat!important }
 body.ff .ff-phrase.is-plum{ background:var(--ff-plum) }
 body.ff .ff-phrase.is-plum :is(p,a,u){ color:#fff!important }
 body.ff .ff-phrase a{ border:0!important; background:none!important; text-decoration:none!important; font:inherit!important; letter-spacing:inherit!important }
@@ -372,7 +371,7 @@ body.ff #content #project .rk-ly-head-copy p:nth-of-type(2){ font-size:17px!impo
 body.ff #content #project .rk-ly-head-copy p:nth-of-type(1){ font:italic 400 14.5px/1.5 var(--inter)!important; color:var(--ff-plum)!important; margin:0!important; max-width:none!important; padding:18px 24px!important; border:0!important; border-left:3px solid var(--ff-lime)!important; background:var(--ff-lav)!important; box-sizing:border-box!important }
 body.ff #content #project .rk-ly-lock{ min-height:40px!important; border:1px solid rgba(209,227,75,.65)!important; background:var(--ff-soft)!important }
 body.ff #content #project .rk-ly-lock:hover{ background:var(--ff-lime)!important }
-body.ff #content #project .rk-ly-lock:not(.is-locked){ width:75px!important; min-width:0!important; padding:0!important; justify-content:center!important }
+body.ff #content #project .rk-ly-lock{ width:75px!important; min-width:0!important; padding:0!important; justify-content:center!important }
 body.ff #content #project .rk-ly-opt1-copy p{ font-size:17px!important; line-height:1.58!important }
 body.ff #content #project .rk-ly-opt1-photo img[src*="residents"]{ object-position:50% 80%!important }
 body.ff #content #project .rk-ly-opt1-photo img[src*="ops"]{ object-position:50% 60%!important }
@@ -393,7 +392,7 @@ body.ff #content #services .srv-a-lead{ font-size:17px!important; line-height:1.
 body.ff #content #services .srv-a-card h3{ font-size:20px!important; line-height:1.22!important; font-weight:500!important }
 body.ff #content #services img[data-pic="service-maf"]{ object-position:50% 62%!important }
 body.ff #content #services .srv-a-shelf-list li{ font-size:14px!important; line-height:19.6px!important }
-body.ff #content #services .srv-a-toggle{ display:flex!important; align-items:center!important; justify-content:center!important; width:max-content!important; min-height:40px!important; margin:20px auto 0!important; padding:0 22px!important; position:static!important; transform:none!important; background:var(--ff-soft)!important; border:1px solid rgba(209,227,75,.65)!important }
+body.ff #content #services .srv-a-toggle{ display:flex!important; align-items:center!important; justify-content:center!important; width:75px!important; min-width:0!important; max-width:none!important; min-height:40px!important; margin:20px auto 0!important; padding:0!important; position:static!important; transform:none!important; background:var(--ff-soft)!important; border:1px solid rgba(209,227,75,.65)!important }
 body.ff #content #services .srv-a-toggle:hover{ background:var(--ff-lime)!important }
 body.ff #content #services .ff-phrase{ margin-top:112px }
 @media(min-width:961px){
@@ -442,7 +441,22 @@ body.ff .ff-voice{ display:flex; align-items:center; justify-content:space-betwe
 body.ff .ff-voice-in{ border-left:3px solid var(--ff-lime); padding-left:16px }
 body.ff .ff-voice-in .editorial-authors{ font:italic 400 14.5px/1.5 var(--inter)!important; color:var(--ff-plum)!important; border:0!important; padding:0!important; margin:0 0 8px!important; max-width:445px!important; background:none!important }
 body.ff .ff-voice-in .editorial-propose{ font:500 17px/23px var(--inter)!important; font-style:normal!important }
-body.ff .ff-quote-end{ position:static!important; flex:none!important; margin:0!important; width:var(--sym-size)!important; height:var(--sym-size)!important; transform:rotate(6deg) scaleX(-1)!important }
+body.ff .ff-quote-end{ position:static!important; flex:none!important; margin:0!important; width:var(--sym-size)!important; height:var(--sym-size)!important; --sym-rot:6deg; transform:rotate(6deg) scaleX(-1) }
+/* правые кавычки зеркальные, поэтому у них свои кадры: качаются и подпрыгивают, не переворачиваясь */
+body.ff .ff-quote-end.is-wiggling:not(.is-popping){ animation:ff-quote-wiggle 820ms var(--ease-inout) 1!important }
+body.ff .ff-quote-end.is-popping{ animation:ff-quote-pop 520ms var(--ease-spring) 1!important }
+@keyframes ff-quote-wiggle{
+  0%,100%{ transform:rotate(6deg) scaleX(-1) }
+  30%{ transform:rotate(19deg) scale(-1.07,1.07) }
+  70%{ transform:rotate(-4deg) scale(-1.04,1.04) }
+}
+@keyframes ff-quote-pop{
+  0%{ transform:rotate(6deg) scale(-.9,.9) }
+  45%{ transform:rotate(22deg) translateY(-8px) scale(-1.14,1.14) }
+  75%{ transform:rotate(0deg) translateY(1px) scale(-.98,.98) }
+  100%{ transform:rotate(6deg) scaleX(-1) }
+}
+@media(prefers-reduced-motion:reduce){ body.ff .ff-quote-end:is(.is-wiggling,.is-popping){ animation:none!important } }
 body.ff #content .editorial-bento > .editorial-entry{ min-width:0 }
 body.ff #content .editorial-bento .issue-deck{ font-size:17px!important; line-height:1.58!important }
 body.ff #content .editorial-shelf .ff-dots{ margin:44px auto 0!important }
@@ -574,3 +588,13 @@ body.ff:has(#partners,.ff-voice) #content :is(p,li,blockquote,h3){ text-wrap:pre
 @media(min-width:961px){ body.ff .ff-phrase.is-plum p{ font-size:clamp(24px,calc(4.2vw - 20.5px),40px) } }
 @media(min-width:961px) and (max-width:1100px){ body.ff #content #partners .partner-grid-v2 .partner-card h3{ min-height:0!important } }
 @media(max-width:620px){ body.ff #content #recognition .coop-team-link, body.ff #content #recognition .coop-team-link :is(a,span){ white-space:normal!important; max-width:100%!important } }
+
+/* Точки на кнопках схемы и услуг: 7 px и одного цвета в обоих состояниях, как в макете */
+body.ff #content :is(.rk-ly-lock,.srv-a-toggle) .rk-ly-dots i{ width:7px!important; height:7px!important; opacity:1!important }
+
+/* Названия услуг: маркер появляется под текстом, как у карточек проектов и статей */
+body.ff #content #services .srv-a-card h3 .card-hl{ background-size:100% 0!important }
+@media(hover:hover){ body.ff #content #services .srv-a-card h3:hover .card-hl{ background-size:100% .42em!important } }
+
+/* О бюро: ссылка «Все статьи» под карточкой, справа */
+body.ff .ff-story-all{ display:flex; justify-content:flex-end; margin-top:24px }

@@ -175,9 +175,16 @@ if(document.getElementById('messengers'))fetch('/contact-channels.json').then(r=
     locale.addEventListener('pointerleave', event => {
       if (event.pointerType !== 'mouse') return;
       hover = false;
-      if (!pinned && document.activeElement !== alternate) close();
+      // курсор ушёл: снова один кружок, даже если по кнопке кликали мышью
+      const focused = document.activeElement;
+      if (locale.contains(focused)) {
+        if (focused.matches(':focus-visible')) return;
+        focused.blur();
+      }
+      close();
     });
     current.addEventListener('click', () => {
+      if (hover) return;
       pinned = !pinned;
       setOpen(pinned);
     });
@@ -1481,11 +1488,18 @@ document.querySelectorAll('[data-hrail]').forEach(rail => {
     const dotsHtml = '<span class="rk-ly-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
     const lblShow = isEn ? 'Expand' : 'Развернуть';
     const lblHide = isEn ? 'Collapse' : 'Свернуть';
-    btn.innerHTML = dotsHtml + lblShow;
+    // на новых страницах кнопка без слов, как в макете: подпись остаётся только для скринридера
+    const dotsOnly = document.body.classList.contains('ff');
+    const setLabel = collapsed => {
+      const label = collapsed ? lblShow : lblHide;
+      btn.innerHTML = dotsHtml + (dotsOnly ? '' : label);
+      if (dotsOnly) btn.setAttribute('aria-label', label + ' состав работ');
+    };
+    setLabel(true);
     btn.addEventListener('click', () => {
       const collapsed = list.classList.toggle('is-collapsed');
       btn.setAttribute('aria-expanded', String(!collapsed));
-      btn.innerHTML = dotsHtml + (collapsed ? lblShow : lblHide);
+      setLabel(collapsed);
     });
     const plate = document.body.classList.contains('ff') && list.closest('[data-srv-shelf]');
     (plate || list).after(btn);
