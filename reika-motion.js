@@ -450,6 +450,13 @@ header a.rk-hl::before{display:none}
     const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'rk-fab'; fab.setAttribute('aria-label', 'Обсудить проект');
     fab.innerHTML = '<span class="rk-lbl rk-lbl-h">обсудить проект</span><span class="rk-lbl rk-lbl-d">Связь<svg class="rk-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span><span class="rk-ico">' + ARROW + '</span>';
     if(en){slotC.firstChild.nodeValue='Contact';fab.querySelector('.rk-lbl-h').textContent='Discuss a project';fab.querySelector('.rk-lbl-d').firstChild.nodeValue='Contact';fab.setAttribute('aria-label','Discuss a project')}
+    // новые страницы: надпись как в макете, «Обсудить проект» обычными буквами, в шапке со стрелкой
+    const plain = !en && document.body.classList.contains('ff');
+    if (plain) {
+      slotC.textContent = 'Обсудить проект';
+      fab.querySelector('.rk-lbl-d').textContent = 'Обсудить проект';
+      fab.querySelector('.rk-lbl-h').innerHTML = 'Обсудить проект<svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>';
+    }
     const lblH = fab.querySelector('.rk-lbl-h'), lblD = fab.querySelector('.rk-lbl-d'), ico = fab.querySelector('.rk-ico');
 
     const C = 52, MARGIN = () => vw() <= 720 ? 18 : 44, HEADER_OFF = 60;
@@ -488,7 +495,7 @@ header a.rk-hl::before{display:none}
       if (which === 'header') setAway(false);
       const d = which === 'header' ? HD().dock : dockF;
       d.appendChild(fab); fab.classList.add('docked'); fab.classList.remove('rk-up'); fab.style.width = fab.style.height = fab.style.transform = '';
-      fab.setAttribute('aria-label', which === 'footer' ? (en?'Contact':'Связь') : (en?'Discuss a project':'Обсудить проект'));
+      fab.setAttribute('aria-label', which === 'footer' ? (en?'Contact':plain?'Обсудить проект':'Связь') : (en?'Discuss a project':'Обсудить проект'));
       docked = true; setLbl(lblH, which === 'header' ? 1 : 0); setLbl(lblD, which === 'footer' ? 1 : 0); ico.style.opacity = 0;
       particles.length = 0; ctx.clearRect(0, 0, canvas.width, canvas.height);
     }

@@ -206,7 +206,7 @@ if(top){
  }
  function startDesktop(){
   if(!homeContact||!bottom||mobile.matches||reduce||!top.isConnected)return;
-  function dock(fallback,kind){const d=document.createElement('span');d.className='rk-dock motion-dock motion-'+kind;const slot=document.createElement('span');slot.className='rk-slot rk-slot-'+kind;slot.setAttribute('aria-hidden','true');slot.textContent=kind==='h'?(en?'Discuss a project':'Обсудить проект'):label;fallback.replaceWith(d);d.append(slot);return {dock:d,slot}}
+  function dock(fallback,kind){const d=document.createElement('span');d.className='rk-dock motion-dock motion-'+kind;const slot=document.createElement('span');slot.className='rk-slot rk-slot-'+kind;slot.setAttribute('aria-hidden','true');slot.textContent=kind==='h'?(en?'Discuss a project':'Обсудить проект'):(!en&&document.body.classList.contains('ff')?'Обсудить проект':label);fallback.replaceWith(d);d.append(slot);return {dock:d,slot}}
   const h=dock(top,'h'),f=dock(bottom,'f');motion.scrollCTA({getHeader:()=>h,dockF:f.dock,slotF:f.slot,onClick:(mode,btn)=>openContact(btn)});
  }
  mobile.addEventListener('change',()=>{if(!mobile.matches){if(dialog?.open)dialog.close();clearJourney();contactMode='';screenSignature='';inFooter=false}startDesktop();schedule()});startDesktop();sync();

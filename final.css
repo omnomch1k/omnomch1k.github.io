@@ -623,8 +623,7 @@ body.ff #content a.line:not(.hero *,.privacy-map-bar *)::after{ bottom:auto!impo
 /* Главная: подписи и подвал */
 body.ff .hero a.caption .page-marker-text{ background-image:linear-gradient(rgba(209,227,75,.7),rgba(209,227,75,.7))!important }
 body.ff .foot .tight-dl{ letter-spacing:inherit }
-body.ff .foot.big .mega.mega-brand .rk-fdot:not(.alt,.lilac){ background:var(--li) }
-body.ff .foot.big .mega.mega-brand .rk-fdot.alt{ background:var(--ff-lav) }
+@media(prefers-reduced-motion:reduce){ body.ff .foot.big .mega.mega-brand .rk-fdot:not(.lilac){ background:var(--li) } }
 
 body.ff .hero .star .star-drawn{ background:url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat,url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat,url('/assets/accents/v4/spark.png?v=5') center/contain no-repeat!important; filter:drop-shadow(5px 5px 0 var(--ff-plum)) }
 
@@ -778,4 +777,13 @@ body.ff #content #stages :is(.a2-seg.l-support,.a2-leg-support i){ border-top:0!
   body.ff .hero .star .star-drawn{ filter:drop-shadow(3px 3px 0 var(--ff-plum)) }
   body.ff #content :is(.about-join-head,#awards) .rk-sym-head{ overflow-wrap:normal!important; word-break:normal!important; gap:8px!important }
   body.ff #content :is(.about-join-head,#awards) .rk-sym{ width:64px!important; height:64px!important; margin:0!important }
+}
+/* Кнопка «Обсудить проект», которая ездит из шапки в угол и подвал: надпись и размер как в макете */
+@media(min-width:961px){
+  body.ff :is(.rk-slot-h,.rk-slot-f,.rk-slot-c,.rk-lbl-h,.rk-lbl-d){ font:500 15px/17.25px var(--inter)!important; letter-spacing:0!important; text-transform:none!important }
+  body.ff .mast .rk-slot-h{ width:198px; height:46px!important; padding:0!important; box-sizing:border-box }
+  body.ff .foot .rk-slot-f{ width:174px; height:46px!important; padding:0!important; box-sizing:border-box }
+  body.ff .rk-slot-c{ width:174px; padding:0!important; box-sizing:border-box }
+  body.ff .rk-lbl-h{ gap:12px!important }
+  body.ff .rk-lbl-h svg{ width:12px; height:12px; flex:none }
 }
