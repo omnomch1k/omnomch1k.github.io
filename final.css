@@ -797,3 +797,23 @@ body.ff #content .ed-spread-stage:has(> .ed-spread-card + .ed-spread-card) > .ed
 @media(min-width:1201px){
   body.ff #content .ed-spread-stage > .ed-spread-card:nth-child(2) .ed-spread-quote{ max-width:480px!important; padding-right:14px!important }
 }
+
+/* Главная: фраза первого экрана векторная, из Figma. Текст остаётся в разметке прозрачным, точка живёт отдельно */
+body.ff .hero h1{ position:relative!important; color:transparent!important; -webkit-text-fill-color:transparent; white-space:nowrap!important }
+@media(max-width:360px){ body.ff .hero h1{ font-size:8.5vw!important } }
+body.ff .hero h1::before{ content:''; position:absolute; left:.0175em; top:.1475em; width:9.425em; height:2.9625em; background:url('/assets/hero-title.svg') 0 0/100% 100% no-repeat; pointer-events:none }
+
+/* Раздел в разработке: карточка в углу */
+body.ff.sec-dev #content :is(.ffc-arr,.arr-inline){ display:none!important }
+body.ff .rk-dev{ position:fixed; left:clamp(14px,3vw,36px); bottom:calc(clamp(14px,2.5vw,24px) + var(--dev-up,0px)); z-index:98; box-sizing:border-box; width:min(440px,calc(100vw - 28px)); min-height:207px; padding:26px 20px 20px; border:1px solid var(--ff-plum); background:#fff; color:var(--ff-plum); box-shadow:0 12px 32px rgba(49,41,48,.14); animation:rk-dev-in .32s cubic-bezier(.22,1,.36,1) both }
+body.ff .rk-dev::before{ content:''; position:absolute; inset:0 0 auto; height:5px; background:linear-gradient(90deg,#d1e34b 0 46%,#ada0d3 46% 64%,#edf4be 64% 84%,#40313d 84%) }
+body.ff .rk-dev h2{ margin:0 0 12px!important; padding:0!important; font:500 20px/24.4px var(--inter)!important; letter-spacing:normal!important; color:inherit!important }
+body.ff .rk-dev p{ margin:0 0 20px!important; font:400 14px/21px var(--inter)!important; color:inherit!important }
+body.ff .rk-dev button{ box-sizing:border-box; height:40px; padding:0 22px; border:0; border-radius:999px; background:var(--ff-lime); color:var(--ff-plum); font:500 14px/17px var(--inter); cursor:pointer; transition:background .22s ease,color .22s ease }
+body.ff .rk-dev button:is(:hover,:focus-visible){ background:var(--ff-plum); color:#fff }
+body.ff .rk-dev .rk-sym{ position:absolute!important; right:24px; top:55px; margin:0!important; width:100px!important; height:100px!important }
+body.ff .rk-dev.is-again{ animation:rk-dev-again .36s ease }
+@keyframes rk-dev-in{ from{ opacity:0; transform:translateY(16px) } }
+@keyframes rk-dev-again{ 40%{ transform:translateY(-6px) } }
+@media(max-width:430px){ body.ff .rk-dev .rk-sym{ width:66px!important; height:66px!important; top:auto; right:16px; bottom:14px } }
+@media(prefers-reduced-motion:reduce){ body.ff .rk-dev, body.ff .rk-dev.is-again{ animation:none } }
