@@ -4,7 +4,7 @@
 (() => {
   const TXT = {
     projects: ['Страницы проектов ещё собираем.', 'ОК'],
-    blog: ['Статьи ещё дописываем.', 'Ок, удачи, ребята'],
+    blog: ['Статьи ещё дописываем.', 'ОК'],
   };
   const PAGE = /^\/(projects|blog)\/[^/]+\/?$/;
   const here = (location.pathname.match(/^\/(projects|blog)\/$/) || [])[1];
